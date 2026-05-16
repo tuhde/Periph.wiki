@@ -15,11 +15,11 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 
 | Chip | Category | Transports | Python | C++ | Node.js | Node-RED | Rust |
 |------|----------|------------|:------:|:---:|:-------:|:--------:|:----:|
-| BMP180 | Pressure | I²C | ✓ | ✓ | ✓ | ✓ | ✓ |
-| INA219 | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ |
-| INA226 | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ |
-| INA3221 | Power monitor (3-ch) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ |
-| MCP4725 | 12-bit DAC | I²C | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[Chip-BMP180\|BMP180]] | Pressure | I²C | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[Chip-INA219\|INA219]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[Chip-INA226\|INA226]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[Chip-INA3221\|INA3221]] | Power monitor (3-ch) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[Chip-MCP4725\|MCP4725]] | 12-bit DAC | I²C | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 More chips are tracked in the [open issues](https://github.com/tuhde/Periph/issues).
 
