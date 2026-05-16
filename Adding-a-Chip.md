@@ -8,6 +8,8 @@ Step 1: You — open a GitHub issue
 Step 2: ClaudeCode — process the issue (datasheet + spec + wiki page)
     ↓
 Step 3: OpenCode — process the issue (implementation + tests + PR)
+    ↓
+Step 4 (optional): OpenCode — reimplement with a different model for comparison
 ```
 
 ---
@@ -40,10 +42,18 @@ The spec includes the register map, bit fields, initialization sequence, convers
 
 Tell OpenCode to process the issue. It will find the "Ready for implementation" comment and:
 
-5. Create a feature branch (`feature/<chipname>`)
-6. Implement all platforms against the spec (Python, C++, Node.js, Node-RED, Rust) including drivers, examples, and inline documentation
-7. Write hardware tests for all platforms
-8. Open a PR — one commit per stage (Minimal, then Full), with every box in the spec's `## Implementation Checklist` ticked
+1. Create a feature branch (`feature/<chipname>`)
+2. Implement all platforms against the spec (Python, C++, Node.js, Node-RED, Rust) including drivers, examples, and inline documentation
+3. Write hardware tests for all platforms
+4. Open a PR — one commit per stage (Minimal, then Full), with every box in the spec's `## Implementation Checklist` ticked
+
+---
+
+## Step 4 (optional) — OpenCode: Reimplement with a different model
+
+Run a second OpenCode session against the same spec using a different model to produce an independent implementation on a separate branch. Useful for comparing output quality, completeness, or documentation style across models.
+
+Tell OpenCode to process the same issue on a new branch (e.g. `feature/<chipname>-alt`) and open a separate PR. Review the two PRs side by side.
 
 ---
 
