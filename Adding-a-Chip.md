@@ -23,7 +23,7 @@ Label the issue `needs-spec`.
 
 ---
 
-## Steps 2–4 — ClaudeCode: Process Issue #xx
+## Step 2 — ClaudeCode: Process Issue #xx
 
 Tell Claude Code to process the issue. It will:
 
@@ -36,7 +36,7 @@ The spec includes the register map, bit fields, initialization sequence, convers
 
 ---
 
-## Steps 5–8 — OpenCode: Process Issue #xx
+## Step 3 — OpenCode: Process Issue #xx
 
 Tell OpenCode to process the issue. It will find the "Ready for implementation" comment and:
 
