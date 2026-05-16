@@ -8,7 +8,6 @@
 - [[Contributing]]
 
 **Chips**
-- [[Supported-Chips|All chips]]
 - [[BMP180]]
 - [[INA219]]
 - [[INA226]]
