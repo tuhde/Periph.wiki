@@ -5,9 +5,9 @@
 ```
 Step 1: You — open a GitHub issue
     ↓
-Steps 2–3: ClaudeCode — process the issue (datasheet + spec)
+Steps 2–4: ClaudeCode — process the issue (datasheet + spec + wiki page)
     ↓
-Steps 4–7: OpenCode — process the issue (implementation + tests + PR)
+Steps 5–8: OpenCode — process the issue (implementation + tests + PR)
 ```
 
 ---
@@ -23,27 +23,27 @@ Label the issue `needs-spec`.
 
 ---
 
-## Steps 2–3 — ClaudeCode: Process Issue #xx
+## Steps 2–4 — ClaudeCode: Process Issue #xx
 
 Tell Claude Code to process the issue. It will:
 
 1. Download and commit the datasheet to `datasheets/<category>/<chipname>.pdf`
 2. Read the datasheet and write a complete spec at `specs/<category>/<chipname>.md` using `specs/_template_chip.md`
-3. Post a "Ready for implementation" comment on the issue
-4. Remove the `needs-spec` label and add `needs-implementation` and all relevant `transport:*` labels
+3. Create a wiki page `<ChipName>.md` with key parameters, address table, quick-start snippets, and platform matrix; add it to the sidebar and link it from [[Supported-Chips]] and [[Home]]
+4. Post a "Ready for implementation" comment on the issue; remove `needs-spec` and add `needs-implementation` and all relevant `transport:*` labels
 
 The spec includes the register map, bit fields, initialization sequence, conversion formulas, Minimal and Full API tables, a demo scenario, and the implementation checklist. It is the single source of truth — implementation may not deviate from it.
 
 ---
 
-## Steps 4–7 — OpenCode: Process Issue #xx
+## Steps 5–8 — OpenCode: Process Issue #xx
 
 Tell OpenCode to process the issue. It will find the "Ready for implementation" comment and:
 
-4. Create a feature branch (`feature/<chipname>`)
-5. Implement all platforms against the spec (Python, C++, Node.js, Node-RED, Rust) including drivers, examples, and inline documentation
-6. Write hardware tests for all platforms
-7. Open a PR — one commit per stage (Minimal, then Full), with every box in the spec's `## Implementation Checklist` ticked
+5. Create a feature branch (`feature/<chipname>`)
+6. Implement all platforms against the spec (Python, C++, Node.js, Node-RED, Rust) including drivers, examples, and inline documentation
+7. Write hardware tests for all platforms
+8. Open a PR — one commit per stage (Minimal, then Full), with every box in the spec's `## Implementation Checklist` ticked
 
 ---
 
