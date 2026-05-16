@@ -7,7 +7,8 @@
 - [[Testing]]
 - [[Contributing]]
 
-**[[Supported-Chips|Chips]]**
+**Chips**
+- [[Supported-Chips|All chips]]
 - [[Chip-BMP180|BMP180]]
 - [[Chip-INA219|INA219]]
 - [[Chip-INA226|INA226]]
