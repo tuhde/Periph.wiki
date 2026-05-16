@@ -5,9 +5,9 @@
 ```
 Step 1: You — open a GitHub issue
     ↓
-Steps 2–4: ClaudeCode — process the issue (datasheet + spec + wiki page)
+Step 2: ClaudeCode — process the issue (datasheet + spec + wiki page)
     ↓
-Steps 5–8: OpenCode — process the issue (implementation + tests + PR)
+Step 3: OpenCode — process the issue (implementation + tests + PR)
 ```
 
 ---
