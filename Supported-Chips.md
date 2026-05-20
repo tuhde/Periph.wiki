@@ -7,7 +7,10 @@
 | [[INA226]] | `power` | I²C, SMBus | 36V 16-bit current/voltage/power monitor with hardware averaging |
 | [[INA3221]] | `power` | I²C, SMBus | 26V 3-channel current/voltage monitor |
 | [[MCP4725]] | `adc_dac` | I²C | 12-bit DAC with EEPROM power-up restore |
+| [[PCF8574]] | `io_expander` | I²C | Remote 8-bit quasi-bidirectional I/O expander, up to 16 devices (PCF8574 + PCF8574A) |
 | [[PCF8575]] | `io_expander` | I²C | Remote 16-bit quasi-bidirectional I/O expander, Fast mode 400 kHz |
+| [[SK6812RGBW]] | `led` | NeoPixel | Addressable RGBW LED, 32-bit per pixel, single-wire cascade |
+| [[WS2812B]] | `led` | NeoPixel | Addressable RGB LED, 24-bit per pixel, single-wire cascade |
 
 All chips are implemented across Python (MicroPython, CircuitPython, Linux), C++ (Arduino, Linux GCC, Zephyr), Node.js, Node-RED, and Rust.
 
