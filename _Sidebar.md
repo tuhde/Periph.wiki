@@ -8,6 +8,7 @@
 - [[Contributing]]
 
 **Chips**
+- [[APDS9960]]
 - [[BMP180]]
 - [[BMP581]]
 - [[LPS22DF]]
