@@ -3,6 +3,7 @@
 | Chip | Category | Transports | Description |
 |------|----------|------------|-------------|
 | [[BMP180]] | `pressure` | I²C | Barometric pressure + temperature, 300–1100 hPa |
+| [[BMP581]] | `pressure` | I²C, SPI | Barometric pressure + temperature, 30–125 kPa, 24-bit, IIR filter, FIFO |
 | [[LPS22DF]] | `pressure` | I²C, SPI | MEMS barometric pressure + temperature, 260–1260 hPa, 24-bit, embedded FIFO |
 | [[INA219]] | `power` | I²C, SMBus | 26V 12-bit current/voltage/power monitor |
 | [[INA226]] | `power` | I²C, SMBus | 36V 16-bit current/voltage/power monitor with hardware averaging |
