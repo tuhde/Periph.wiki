@@ -1,0 +1,87 @@
+# LPS33HW — Water-resistant MEMS pressure + temperature
+
+**Manufacturer:** STMicroelectronics  
+**Category:** `pressure`  
+**Transports:** I²C, SPI  
+**Datasheet:** `datasheets/pressure/lps33hw.pdf`  
+**Spec:** `specs/pressure/lps33hw.md`
+
+Water-resistant piezoresistive MEMS absolute pressure and temperature sensor in a hermetically sealed CCLGA-10L package (3.3 × 3.3 × 2.9 mm) rated IPx8. 260–1260 hPa pressure range, 24-bit factory-calibrated output, 16-bit temperature output. No user calibration required. Embedded 32-slot FIFO buffers pressure and temperature pairs. ODR 1–75 Hz or one-shot. I²C addresses 0x5C/0x5D; SPI up to 10 MHz. Typical applications: drones, wearables, outdoor weather stations, and any application exposed to water or moisture.
+
+## Key parameters
+
+| Parameter | Value |
+|-----------|-------|
+| Pressure range | 260–1260 hPa (26 000–126 000 Pa) |
+| Pressure resolution | 1/4096 hPa ≈ 0.244 Pa |
+| Pressure accuracy | ±0.1 hPa (800–1100 hPa, 0–+65 °C) |
+| Temperature range | −40 to +85 °C |
+| Temperature resolution | 0.01 °C |
+| ODR | 1, 10, 25, 50, 75 Hz; one-shot |
+| I²C addresses | `0x5C` (SA0=0) / `0x5D` (SA0=1) |
+| I²C max clock | 400 kHz |
+| SPI max clock | 10 MHz |
+| Supply voltage | 1.7–3.6 V |
+| Supply current (1 Hz, normal) | 15 µA |
+| Supply current (1 Hz, LC_EN=1) | 3 µA |
+| Supply current (power-down) | 1 µA |
+| FIFO depth | 32 slots (pressure + temperature per slot) |
+| WHO_AM_I | `0xB1` |
+| Package | CCLGA-10L, 3.3 × 3.3 × 2.9 mm (IPx8) |
+
+## ODR selection
+
+| ODR[2:0] | Rate |
+|----------|------|
+| `000` | Power-down / one-shot |
+| `001` | 1 Hz |
+| `010` | 10 Hz |
+| `011` | 25 Hz |
+| `100` | 50 Hz |
+| `101` | 75 Hz |
+
+## Quick start
+
+**Python (MicroPython)**
+```python
+from machine import I2C, Pin
+from periph.transport.i2c_micropython import I2CTransport
+from periph.chips.pressure.lps33hw import Lps33hwMinimal
+
+i2c = I2C(0, sda=Pin(8), scl=Pin(9), freq=400_000)
+transport = I2CTransport(i2c, 0x5C)
+sensor = Lps33hwMinimal(transport)
+print(sensor.pressure(), "Pa")
+print(sensor.temperature(), "°C")
+```
+
+**C++ (Arduino)**
+```cpp
+#include <Wire.h>
+#include "I2CTransport.h"
+#include "Lps33hw.h"
+
+Wire.begin(8, 9, 400000);
+I2CTransport transport(Wire, 0x5C);
+Lps33hwMinimal sensor(transport);
+sensor.begin();
+Serial.println(sensor.pressure());
+Serial.println(sensor.temperature());
+```
+
+**Rust**
+```rust
+use linux_embedded_hal::I2cdev;
+use periph::chips::pressure::Lps33hwMinimal;
+
+let dev = I2cdev::new("/dev/i2c-1").unwrap();
+let mut sensor = Lps33hwMinimal::new(dev, 0x5C).unwrap();
+println!("{} Pa", sensor.pressure().unwrap());
+println!("{} °C", sensor.temperature().unwrap());
+```
+
+## Platform support
+
+| Python | C++ | Node.js | Node-RED | Rust | JVM |
+|:------:|:---:|:-------:|:--------:|:----:|:---:|
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
