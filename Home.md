@@ -16,6 +16,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | Chip | Category | Transports | Python | C++ | Node.js | Node-RED | Rust | JVM | Sigrok |
 |------|----------|------------|:------:|:---:|:-------:|:--------:|:----:|:---:|:------:|
 | [[BMP180]] | Pressure | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[HMC5883L]] | Magnetometer | I²C | | | | | | | |
 | [[INA219]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[INA226]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[INA3221]] | Power monitor (3-ch) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
