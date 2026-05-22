@@ -10,6 +10,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | **C++** | Arduino, Linux GCC, Zephyr RTOS |
 | **Node.js / Node-RED** | Linux, any Node.js host |
 | **Rust** | Linux (`linux-embedded-hal`), any `embedded-hal` target |
+| **JVM** | Java, Kotlin, Groovy — Raspberry Pi via Pi4J |
 
 ## Supported chips
 
@@ -26,6 +27,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[MCP2515]] | CAN 2.0B controller | SPI | | | | | | | |
 | [[MCP4725]] | 12-bit DAC | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8574]] | IO expander (8-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[PCF8575]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SK6812RGBW]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[WS2812B]] | LED (RGB) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
