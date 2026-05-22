@@ -29,9 +29,9 @@ cpp/
     <Chip>_Minimal/     # .ino (dir name = filename)
     <Chip>_Complete/
     <Chip>_Demo/
-zephyr/
-  src/transport/        # Zephyr transport headers (header-only)
-  examples/<Chip>_*/    # src/main.cpp, CMakeLists.txt, prj.conf
+    <Chip>_Minimal_Zephyr/  # src/main.cpp, CMakeLists.txt, prj.conf
+    <Chip>_Complete_Zephyr/
+    <Chip>_Demo_Zephyr/
 nodejs/
   packages/
     periph/             # Plain JS driver package
@@ -46,8 +46,24 @@ rust/
   periph/src/
     transport/
     chips/<category>/   # no_std, generic over embedded-hal traits
-  examples/<chip>_*/    # Linux host examples
+  examples/<chip>_*/    # Linux host examples (one Cargo crate per tier)
   tests/<category>/<chip>_test/     # Linux integration test crate
+jvm/
+  periph-transport/     # Java transport library (Pi4J I²C/SPI)
+  periph-java/          # Java chip drivers
+    src/main/java/it/uhde/periph/chips/<category>/
+  periph-kotlin/        # Kotlin chip drivers
+    src/main/kotlin/it/uhde/periph/chips/<category>/
+  periph-groovy/        # Groovy chip drivers
+    src/main/groovy/it/uhde/periph/chips/<category>/
+  examples/
+    java/<category>/<chip>/    # Minimal.java, Complete.java, Demo.java  (JBang scripts)
+    kotlin/<category>/<chip>/  # Minimal.kt, Complete.kt, Demo.kt
+    groovy/<category>/<chip>/  # Minimal.groovy, Complete.groovy, Demo.groovy
+  tests/<category>/<chip>/     # <Chip>Test.java  (JBang script, Raspberry Pi)
+sigrok/
+  <chip>/               # pd.py + __init__.py  (protocol decoder)
+  tests/<chip>/         # <Chip>-Test.sr  (captured session for manual verification)
 ```
 
 ## Chip categories
@@ -70,6 +86,7 @@ rust/
 | `led` | LED drivers |
 | `light` | Light and UV sensors |
 | `magnetometer` | Magnetometers |
+| `memory` | Memory chips (EEPROM, Flash, FRAM, SRAM) |
 | `motor` | Motor drivers |
 | `power` | Power management / monitoring |
 | `pressure` | Standalone pressure sensors |
@@ -129,15 +146,41 @@ use linux_embedded_hal::I2cdev;  // implements embedded-hal I2c trait
 // Driver is generic over any embedded-hal I2c impl
 ```
 
+**JVM (Java / Kotlin / Groovy)**
+```java
+// Java
+import it.uhde.periph.transport.I2CTransport;
+try (var transport = new I2CTransport(1, 0x40)) { ... }
+```
+```kotlin
+// Kotlin
+import it.uhde.periph.transport.I2CTransport
+I2CTransport(1, 0x40).use { transport -> ... }
+```
+```groovy
+// Groovy
+import it.uhde.periph.transport.I2CTransport
+def transport = new I2CTransport(1, 0x40)
+try { ... } finally { transport.close() }
+```
+
+The JVM transport is a Java library (`periph-transport`) shared by all three languages. It wraps Pi4J's I²C provider and exposes the same `write` / `read` / `writeRead` interface. All methods throw `IOException` on bus error.
+
 ## Examples
 
 Three tiers per chip per language:
 
 | Tier | File | Class | Purpose |
 |------|------|-------|---------|
-| minimal | `minimal.{py,js,cpp,rs}` | `*Minimal` | Construct, read primary values in a loop |
-| complete | `complete.*` | `*Full` | Every method exercised |
-| demo | `demo.*` | `*Full` | Real-world scenario with contextual comments |
+| minimal | `minimal.{py,js,rs}` / `Minimal.{java,kt,groovy}` / `<Chip>_Minimal.ino` | `*Minimal` | Construct, read primary values in a loop |
+| complete | `complete.*` / `Complete.*` / `<Chip>_Complete.ino` | `*Full` | Every method exercised |
+| demo | `demo.*` / `Demo.*` / `<Chip>_Demo.ino` | `*Full` | Real-world scenario with contextual comments |
+
+**Node-RED** has one example per chip — `demo.json` only (an importable flow). No minimal or complete flows.
+
+**Sigrok decoders** have no tiered examples — a decoder covers all registers by definition.
+
+See `EXAMPLES.md` in the repository root for run instructions per language and platform.
 
 ### Comment system
 

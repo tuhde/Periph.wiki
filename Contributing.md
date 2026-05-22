@@ -27,7 +27,8 @@ See [[Adding-a-Chip]] for the full step-by-step breakdown.
 |------|---------|
 | `CLAUDE.md` | Repo layout, category list, Minimal/Full pattern, AI workflow |
 | `AGENTS.md` | Detailed code conventions (written for AI agents, useful for humans too) |
-| `TESTING.md` | Per-platform test runners |
+| `TESTING.md` | Per-platform test runners and hardware setup |
+| `EXAMPLES.md` | Example structure and run instructions per language/platform |
 | `specs/<category>/<chip>.md` | Single source of truth for each chip driver |
 | `specs/_template_chip.md` | Template for new chip specs |
 
@@ -64,6 +65,24 @@ Full detail is in `AGENTS.md`.
 - Generic over `embedded-hal::i2c::I2c`; all methods return `Result<T, I2C::Error>`
 - `<Chip>Minimal<I2C>` owns the bus; `<Chip>Full<I2C>` wraps it via composition
 - Add new workspace members to `rust/Cargo.toml`
+
+### JVM (Java / Kotlin / Groovy)
+
+- Three independent language implementations, all sharing the `periph-transport` Java library
+- Java and Groovy use Javadoc/Groovydoc (`/** */`); Kotlin uses KDoc (same syntax, Markdown headers)
+- Java: classical `public` inheritance; Groovy: `@CompileStatic` inheritance; Kotlin: `open class`
+- All methods throw `IOException` — propagate, never swallow
+- Examples and tests are JBang scripts — self-contained, no build step needed
+- Target platform: Raspberry Pi via Pi4J
+
+### Sigrok decoders
+
+- One decoder per chip: `sigrok/<chip>/pd.py` + `sigrok/<chip>/__init__.py`
+- Pure Python, constrained to the `sigrokdecode` API — no external packages
+- Stacks on the `i2c` (or `spi`) sigrok decoder; decodes all registers defined in the chip spec
+- Emit `WARNING` annotations for protocol violations — never raise exceptions
+- All values in annotations use SI units (µV, mV, V, etc.)
+- Tests are `.sr` capture files opened manually in PulseView — no automated runner
 
 ## Reporting issues
 

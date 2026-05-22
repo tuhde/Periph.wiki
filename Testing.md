@@ -29,9 +29,12 @@ Exit codes: 0 = all passed, 1 = any failure, 2 = test did not complete.
    nodejs/test.sh         power/ina226
    rust/test_linux.sh     power/ina226
    rust/test_esp32s3.sh   power/ina226
+   I2C_BUS=1 I2C_ADDR=0x40 jbang jvm/tests/power/ina226/Ina226Test.java
    ```
 
 `testconfig` files are gitignored — never commit them.
+
+The JVM test needs no config file — pass `I2C_BUS` and `I2C_ADDR` directly as environment variables. The sigrok decoder has no automated runner; verification is manual in PulseView (see [Sigrok decoders](#sigrok-decoders) below).
 
 ---
 
@@ -188,6 +191,39 @@ Builds with `cargo build --release` and runs on the host.
 | `SERIAL_TIMEOUT` | Seconds to wait (default 20) |
 
 Builds with the `esp` toolchain, flashes via `cargo espflash flash`, and reads serial output. The ESP32-S3 test crate is standalone (not in the workspace) because it requires the `esp` toolchain.
+
+---
+
+### JVM
+
+**Runner:** `jbang <Chip>Test.java` (no shell runner script)  
+**Prerequisites:** JBang, Java 22+, Pi4J native libraries on Raspberry Pi
+
+| Variable | Description |
+|----------|-------------|
+| `I2C_BUS` | I²C bus number (default `1`) |
+| `I2C_ADDR` | Device address in hex (default chip-specific) |
+
+Tests run directly on Raspberry Pi hardware. No config file — pass variables inline:
+
+```bash
+I2C_BUS=1 I2C_ADDR=0x40 jbang jvm/tests/power/ina226/Ina226Test.java
+```
+
+JBang resolves Maven dependencies on first run. The test file is a self-contained JBang script (`///usr/bin/env jbang "$0" "$@" ; exit $?`); it can also be run with `./Ina226Test.java` after `chmod +x`.
+
+---
+
+### Sigrok decoders
+
+**Runner:** PulseView (manual)  
+**Prerequisites:** PulseView with the decoder installed
+
+1. Open `sigrok/tests/<chip>/<Chip>-Test.sr` in PulseView.
+2. Add the chip's decoder stacked on the `I2C` decoder.
+3. Confirm that register annotations match the expected values.
+
+The `.sr` session file is committed alongside the decoder. No automated runner exists.
 
 ---
 

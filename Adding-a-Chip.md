@@ -43,9 +43,9 @@ The spec includes the register map, bit fields, initialization sequence, convers
 Tell OpenCode to process the issue. It will find the "Ready for implementation" comment and:
 
 1. Create a feature branch (`feature/<chipname>`)
-2. Implement all platforms against the spec (Python, C++, Node.js, Node-RED, Rust) including drivers, examples, and inline documentation
-3. Write hardware tests for all platforms
-4. Open a PR — one commit per stage (Minimal, then Full), with every box in the spec's `## Implementation Checklist` ticked
+2. Implement all platforms against the spec — Python (MicroPython, CircuitPython, Linux), C++ (Arduino, Linux GCC, Zephyr), Node.js, Node-RED, Rust, JVM (Java, Kotlin, Groovy), and the sigrok protocol decoder — including drivers, examples, and inline documentation
+3. Write hardware tests for all platforms (Arduino, Linux GCC, Zephyr, MicroPython, CircuitPython, Linux Python, Node.js, Rust Linux, Rust ESP32-S3, JVM); commit the sigrok `.sr` capture file
+4. Open a PR — one commit per stage per platform, with every box in the spec's `## Implementation Checklist` ticked
 
 ---
 

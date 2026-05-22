@@ -30,6 +30,7 @@ Two-wire bus (SDA + SCL). Multiple devices share the bus, addressed by 7-bit add
 | Zephyr RTOS | `I2CTransportZephyr` | `I2CTransportZephyr.h` |
 | Node.js | `I2CTransport` | `periph/src/transport/i2c` |
 | Rust | generic over `embedded-hal::i2c::I2c` | any `embedded-hal` impl |
+| JVM (Java / Kotlin / Groovy) | `I2CTransport` | `it.uhde.periph.transport.I2CTransport` |
 
 ### Construction
 
@@ -65,6 +66,17 @@ use linux_embedded_hal::I2cdev;
 let dev = I2cdev::new("/dev/i2c-1").unwrap();
 // Pass dev directly to the chip constructor
 ```
+
+**JVM (Java)**
+```java
+import it.uhde.periph.transport.I2CTransport;
+
+try (var transport = new I2CTransport(1, 0x40)) {  // bus 1, address 0x40
+    // use transport
+}
+```
+
+All JVM transport methods throw `IOException`. Use try-with-resources (Java), `Closeable.use {}` (Kotlin), or an explicit `finally` block (Groovy) to ensure the I²C file descriptor is closed.
 
 ### Error handling
 
