@@ -19,7 +19,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[INA219]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[INA226]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[INA3221]] | Power monitor (3-ch) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[L3G4200D]] | Gyroscope | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[L3G4200D]] | Gyroscope | I²C, SPI | | | | | | | |
 | [[MCP23017]] | IO expander (16-bit) | I²C | | | | | | | |
 | [[MCP2515]] | CAN 2.0B controller | SPI | | | | | | | |
 | [[MCP4725]] | 12-bit DAC | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
