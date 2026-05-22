@@ -18,6 +18,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 |------|----------|------------|:------:|:---:|:-------:|:--------:|:----:|:---:|:------:|
 | [[BMP085]] | Pressure | I²C | | | | | | | |
 | [[BMP180]] | Pressure | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[BMP280]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[HMC5883L]] | Magnetometer | I²C | | | | | | | |
 | [[INA219]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[INA226]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
