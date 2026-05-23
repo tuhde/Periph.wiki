@@ -26,6 +26,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[L3G4200D]] | Gyroscope | I²C, SPI | | | | | | | |
 | [[MCP23017]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP2515]] | CAN 2.0B controller | SPI | | | | | | | |
+| [[NEO-6]] | GNSS / GPS | UART, I²C, SPI | | | | | | | |
 | [[MCP4725]] | 12-bit DAC | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8574]] | IO expander (8-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8575]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

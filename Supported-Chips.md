@@ -14,6 +14,7 @@
 | [[LPS33HW]] | `pressure` | I²C, SPI | Water-resistant MEMS pressure + temperature, 260–1260 hPa, 24-bit, IPx8 sealed |
 | [[MCP23017]] | `io_expander` | I²C | 16-bit bidirectional IO expander, dual-port, per-pin pull-ups and interrupts |
 | [[MCP2515]] | `comms` | SPI | Stand-alone CAN 2.0B controller; 3 TX + 2 RX buffers; 6 filters; up to 1 Mbit/s |
+| [[NEO-6]] | `gnss` | UART, I²C, SPI | u-blox 6 50-channel GPS receiver; 2.5 m accuracy; –162 dBm tracking; NMEA + UBX |
 | [[MCP4725]] | `adc_dac` | I²C | 12-bit DAC with EEPROM power-up restore |
 | [[MPR121]] | `other` | I²C | 12-electrode capacitive touch controller, IRQ interrupt, configurable address 0x5A–0x5D |
 | [[PCF8574]] | `io_expander` | I²C | Remote 8-bit quasi-bidirectional I/O expander, up to 16 devices (PCF8574 + PCF8574A) |
