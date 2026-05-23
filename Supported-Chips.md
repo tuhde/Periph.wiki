@@ -12,6 +12,7 @@
 | [[INA219]] | `power` | I²C, SMBus | 26V 12-bit current/voltage/power monitor |
 | [[INA226]] | `power` | I²C, SMBus | 36V 16-bit current/voltage/power monitor with hardware averaging |
 | [[INA3221]] | `power` | I²C, SMBus | 26V 3-channel current/voltage monitor |
+| [[L3GD20H]] | `gyroscope` | I²C, SPI | 3-axis MEMS gyroscope, ±250/±500/±2000 dps, 16-bit, 32-slot FIFO, 95–760 Hz ODR; also supports L3GD20 (WHO_AM_I 0xD4) |
 | [[LPS33HW]] | `pressure` | I²C, SPI | Water-resistant MEMS pressure + temperature, 260–1260 hPa, 24-bit, IPx8 sealed |
 | [[MCP23017]] | `io_expander` | I²C | 16-bit bidirectional IO expander, dual-port, per-pin pull-ups and interrupts |
 | [[MCP2515]] | `comms` | SPI | Stand-alone CAN 2.0B controller; 3 TX + 2 RX buffers; 6 filters; up to 1 Mbit/s |
