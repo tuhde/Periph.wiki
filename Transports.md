@@ -205,3 +205,111 @@ The transport sends bytes as-is — color ordering is the caller's responsibilit
 ### Compatible chips
 
 WS2811, WS2812, WS2812B, WS2812S, SK6812, and most "NeoPixel"-branded variants.
+
+---
+
+## UART
+
+Two-wire asynchronous serial transport (TX, RX). Each transport instance represents one remote device. Used when a chip datasheet specifies UART as a supported interface.
+
+**Spec:** `specs/transport_uart.md`
+
+### RS-485 variant
+
+RS-485 is a differential-signalling variant of UART that supports multi-point buses. Pass a DE (direction-enable) pin at construction to activate RS-485 mode — the transport asserts DE before transmitting and deasserts it only after the TX buffer is confirmed empty. The `write`, `read`, and `write_read` interface is identical in both modes.
+
+DE polarity is active-high on all platforms. The transport tries kernel-level RS-485 mode first (`TIOCSRS485` / `serial.rs485`) and falls back to GPIO toggling when the kernel driver does not support it.
+
+### Implementations
+
+| Platform | Class | Import / include |
+|----------|-------|-----------------|
+| MicroPython | `UARTTransport` | `periph.transport.uart_micropython` |
+| CircuitPython | `UARTTransport` | `periph.transport.uart_circuitpython` |
+| Linux (Python) | `UARTTransport` | `periph.transport.uart_linux` |
+| Arduino | `UARTTransport` | `UARTTransport.h` |
+| Linux GCC | `UARTTransportLinux` | `UARTTransportLinux.h` |
+| Zephyr RTOS | `UARTTransportZephyr` | `UARTTransportZephyr.h` |
+| Node.js | `UARTTransport` | `periph/src/transport/uart` |
+| Rust | generic over `embedded_io::Read + Write` | any `embedded-io` impl |
+| JVM (Java / Kotlin / Groovy) | `UARTTransport` | `it.uhde.periph.transport.UARTTransport` |
+
+### Construction
+
+**Python (Linux)**
+```python
+from periph.transport.uart_linux import UARTTransport
+
+transport = UARTTransport('/dev/ttyS0', baudrate=9600)
+```
+
+**Python (MicroPython)**
+```python
+from machine import UART, Pin
+from periph.transport.uart_micropython import UARTTransport
+
+uart = UART(1, baudrate=9600, tx=Pin(4), rx=Pin(5), timeout=1000)
+transport = UARTTransport(uart, baudrate=9600)
+```
+
+**C++ (Arduino)**
+```cpp
+#include "UARTTransport.h"
+
+Serial1.begin(9600);
+Serial1.setTimeout(1000);
+UARTTransport transport(Serial1);
+```
+
+**C++ (Linux GCC)**
+```cpp
+#include "UARTTransportLinux.h"
+
+UARTTransportLinux transport("/dev/ttyS0", 9600);
+```
+
+**Node.js**
+```js
+const { UARTTransport } = require('periph/src/transport/uart');
+
+const transport = new UARTTransport('/dev/ttyS0', { baudRate: 9600 });
+await transport.open();
+```
+
+**Rust (Linux)**
+```rust
+use periph::transport::uart_linux::LinuxUart;
+
+let uart = LinuxUart::open("/dev/ttyS0", 9600)?;
+// pass uart to any chip driver generic over embedded_io::Read + Write
+```
+
+**JVM (Java)**
+```java
+import it.uhde.periph.transport.UARTTransport;
+
+try (var transport = new UARTTransport("/dev/ttyS0", 9600, 8, 1.0, 'N', 1000, -1)) {
+    // use transport
+}
+```
+
+### Configuration parameters
+
+| Parameter | Platforms | Default | Description |
+|-----------|-----------|---------|-------------|
+| `port` / `path` | Linux, Node.js, JVM | — | Serial device path (e.g. `/dev/ttyS0`) |
+| `baudrate` / `baudRate` | all | 9600 | Baud rate |
+| `data_bits` / `dataBits` | Linux, JVM | 8 | Data bits (5–8) |
+| `stop_bits` / `stopBits` | Linux, JVM | 1 | Stop bits (1, 1.5, or 2) |
+| `parity` | Linux, JVM | `'N'` | `'N'` none, `'E'` even, `'O'` odd |
+| `timeout_s` / `timeoutMs` | Linux, JVM | 1.0 s / 1000 ms | Read timeout |
+| `de_pin` / `de_pin_num` / `dePinNum` | all | `None` / `-1` | RS-485 DE pin; enables RS-485 mode when set |
+
+For embedded platforms (MicroPython, CircuitPython, Arduino, Zephyr, Rust), the caller constructs and configures the UART peripheral before passing it to the transport.
+
+### Error handling
+
+| Condition | Behavior |
+|-----------|----------|
+| Read timeout | Raise `OSError` / throw `IOException` / return error |
+| Write failure | Raise `OSError` / throw `IOException` / return error |

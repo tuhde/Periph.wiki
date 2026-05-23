@@ -1,6 +1,6 @@
 # Periph
 
-A multi-language library of drivers for peripheral chips — sensors, actuators, and other ICs connected via SPI, I²C, SMBus, or other transports.
+A multi-language library of drivers for peripheral chips — sensors, actuators, and other ICs connected via I²C, SPI, SMBus, UART, NeoPixel, or other transports.
 
 ## Implementations
 
@@ -41,7 +41,8 @@ More chips are tracked in the [open issues](https://github.com/tuhde/Periph/issu
 | I²C | Implemented |
 | SPI | Implemented |
 | SMBus | Implemented |
-| NeoPixel (WS2812B) | Spec ready, implementation pending |
+| NeoPixel (WS2812B / single-wire NZR) | Implemented |
+| UART (+ RS-485 variant) | Implemented |
 
 ## Quick start
 
