@@ -21,6 +21,7 @@
 | [[PCF8575]] | `io_expander` | I²C | Remote 16-bit quasi-bidirectional I/O expander, Fast mode 400 kHz |
 | [[SK6812RGBW]] | `led` | NeoPixel | Addressable RGBW LED, 32-bit per pixel, single-wire cascade |
 | [[WS2812B]] | `led` | NeoPixel | Addressable RGB LED, 24-bit per pixel, single-wire cascade |
+| [[WS2814]] | `led` | NeoPixel | Addressable RGBW LED, 32-bit per pixel, RGBW wire order, 12 V/24 V supply, dual input |
 
 All chips are implemented across Python (MicroPython, CircuitPython, Linux), C++ (Arduino, Linux GCC, Zephyr), Node.js, Node-RED, and Rust.
 

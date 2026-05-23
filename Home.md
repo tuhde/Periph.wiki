@@ -32,6 +32,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[PCF8575]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SK6812RGBW]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[WS2812B]] | LED (RGB) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[WS2814]] | LED (RGBW) | NeoPixel | | | | | | | |
 
 More chips are tracked in the [open issues](https://github.com/tuhde/Periph/issues).
 
