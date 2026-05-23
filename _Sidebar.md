@@ -8,6 +8,7 @@
 - [[Contributing]]
 
 **Chips**
+- [[APA102]]
 - [[APDS9960]]
 - [[AS5600]]
 - [[BMP085]]

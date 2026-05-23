@@ -16,6 +16,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 
 | Chip | Category | Transports | Python | C++ | Node.js | Node-RED | Rust | JVM | Sigrok |
 |------|----------|------------|:------:|:---:|:-------:|:--------:|:----:|:---:|:------:|
+| [[APA102]] | LED (RGB) | SPI | | | | | | | |
 | [[BMP085]] | Pressure | I²C | | | | | | | |
 | [[BMP180]] | Pressure | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMP280]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
