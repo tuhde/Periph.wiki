@@ -26,10 +26,10 @@ cpp/
     transport/          # I2CTransport.h, I2CTransportLinux.h, I2CTransportZephyr.h, SPI variants
     chips/<category>/   # One header + source per chip
   examples/
-    <Chip>_Minimal/     # .ino (dir name = filename)
+    <Chip>_Minimal/     # .ino (Arduino; dir name = filename)
     <Chip>_Complete/
     <Chip>_Demo/
-    <Chip>_Minimal_Zephyr/  # src/main.cpp, CMakeLists.txt, prj.conf
+    <Chip>_Minimal_Zephyr/  # src/main.cpp, CMakeLists.txt, prj.conf  (Zephyr)
     <Chip>_Complete_Zephyr/
     <Chip>_Demo_Zephyr/
 nodejs/
@@ -49,7 +49,7 @@ rust/
   examples/<chip>_*/    # Linux host examples (one Cargo crate per tier)
   tests/<category>/<chip>_test/     # Linux integration test crate
 jvm/
-  periph-transport/     # Java transport library (Pi4J I²C/SPI)
+  periph-transport/     # Java transport library (Linux i2c-dev via FFM)
   periph-java/          # Java chip drivers
     src/main/java/it/uhde/periph/chips/<category>/
   periph-kotlin/        # Kotlin chip drivers
@@ -60,7 +60,7 @@ jvm/
     java/<category>/<chip>/    # Minimal.java, Complete.java, Demo.java  (JBang scripts)
     kotlin/<category>/<chip>/  # Minimal.kt, Complete.kt, Demo.kt
     groovy/<category>/<chip>/  # Minimal.groovy, Complete.groovy, Demo.groovy
-  tests/<category>/<chip>/     # <Chip>Test.java  (JBang script, Raspberry Pi)
+  tests/<category>/<chip>/     # <Chip>Test.java  (JBang script, Linux)
 sigrok/
   <chip>/               # pd.py + __init__.py  (protocol decoder)
   tests/<chip>/         # <Chip>-Test.sr  (captured session for manual verification)
@@ -164,7 +164,8 @@ def transport = new I2CTransport(1, 0x40)
 try { ... } finally { transport.close() }
 ```
 
-The JVM transport is a Java library (`periph-transport`) shared by all three languages. It wraps Pi4J's I²C provider and exposes the same `write` / `read` / `writeRead` interface. All methods throw `IOException` on bus error.
+The JVM transport is a Java library (`periph-transport`) shared by all three languages. It accesses `/dev/i2c-N` directly via the Java FFM API (no native libraries required). All methods throw `IOException` on bus error.
+
 
 ## Examples
 
@@ -192,4 +193,4 @@ Each tier adds to the one below:
 
 ## Specs as documentation
 
-The spec file (`specs/<category>/<chip>.md`) is the single source of truth: register maps, bit fields, initialization sequences, conversion formulas, and the full API surface. Source files carry inline documentation (docstrings / Doxygen / JSDoc / Rust `///`) derived from the spec. No separate `docs/` directory exists.
+The spec file (`specs/<category>/<chip>.md`) is the single source of truth: register maps, bit fields, initialization sequences, conversion formulas, and the full API surface. Source files carry inline documentation (docstrings / Doxygen / JSDoc / Rust `///` / Javadoc / KDoc / Groovydoc) derived from the spec. No separate `docs/` directory exists.

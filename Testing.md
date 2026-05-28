@@ -16,6 +16,7 @@ Exit codes: 0 = all passed, 1 = any failure, 2 = test did not complete.
    cp nodejs/testconfig.example      nodejs/testconfig
    cp rust/testconfig.example        rust/testconfig
    cp rust/testconfig_esp32s3.example rust/testconfig_esp32s3
+   cp jvm/testconfig.example          jvm/testconfig
    ```
 2. Fill in your board's values (pins, port, bus number).
 3. Run the relevant runner:
@@ -29,7 +30,7 @@ Exit codes: 0 = all passed, 1 = any failure, 2 = test did not complete.
    nodejs/test.sh         power/ina226
    rust/test_linux.sh     power/ina226
    rust/test_esp32s3.sh   power/ina226
-   I2C_BUS=1 I2C_ADDR=0x40 jbang jvm/tests/power/ina226/Ina226Test.java
+   jvm/test.sh            power/ina226
    ```
 
 `testconfig` files are gitignored — never commit them.
@@ -196,19 +197,17 @@ Builds with the `esp` toolchain, flashes via `cargo espflash flash`, and reads s
 
 ### JVM
 
-**Runner:** `jbang <Chip>Test.java` (no shell runner script)  
-**Prerequisites:** JBang, Java 22+, Pi4J native libraries on Raspberry Pi
+**Runner:** `jvm/test.sh`  
+**Prerequisites:** JBang, Java 22+
+
+**Config:** `jvm/testconfig`
 
 | Variable | Description |
 |----------|-------------|
 | `I2C_BUS` | I²C bus number (default `1`) |
 | `I2C_ADDR` | Device address in hex (default chip-specific) |
 
-Tests run directly on Raspberry Pi hardware. No config file — pass variables inline:
-
-```bash
-I2C_BUS=1 I2C_ADDR=0x40 jbang jvm/tests/power/ina226/Ina226Test.java
-```
+Runs JBang scripts directly on the host via Linux i2c-dev (FFM). No board required. Tests are in `jvm/tests/<category>/<chip>/` as `<Chip>Test.java` (or `.kt` / `.groovy`).
 
 JBang resolves Maven dependencies on first run. The test file is a self-contained JBang script (`///usr/bin/env jbang "$0" "$@" ; exit $?`); it can also be run with `./Ina226Test.java` after `chmod +x`.
 

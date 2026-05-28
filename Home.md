@@ -10,7 +10,8 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | **C++** | Arduino, Linux GCC, Zephyr RTOS |
 | **Node.js / Node-RED** | Linux, any Node.js host |
 | **Rust** | Linux (`linux-embedded-hal`), any `embedded-hal` target |
-| **JVM** | Java, Kotlin, Groovy — Raspberry Pi via Pi4J |
+| **Java / Kotlin / Groovy** | Linux (`/dev/i2c-N` via FFM, no native libraries) |
+| **Sigrok** | Protocol decoders for PulseView / sigrok-cli |
 
 ## Supported chips
 

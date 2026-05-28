@@ -71,12 +71,13 @@ let dev = I2cdev::new("/dev/i2c-1").unwrap();
 ```java
 import it.uhde.periph.transport.I2CTransport;
 
-try (var transport = new I2CTransport(1, 0x40)) {  // bus 1, address 0x40
+try (var transport = new I2CTransport(1, 0x40)) {  // /dev/i2c-1, addr 0x40
     // use transport
 }
 ```
 
 All JVM transport methods throw `IOException`. Use try-with-resources (Java), `Closeable.use {}` (Kotlin), or an explicit `finally` block (Groovy) to ensure the I²C file descriptor is closed.
+
 
 ### Error handling
 
