@@ -8,6 +8,7 @@
 - [[Contributing]]
 
 **Chips**
+- [[24AA02UID]]
 - [[APA102]]
 - [[APDS9960]]
 - [[AS5600]]
