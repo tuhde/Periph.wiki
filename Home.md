@@ -18,19 +18,23 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | Chip | Category | Transports | Python | C++ | Node.js | Node-RED | Rust | JVM | Sigrok |
 |------|----------|------------|:------:|:---:|:-------:|:--------:|:----:|:---:|:------:|
 | [[24AA02UID]] | Memory (EEPROM) | I²C | | | | | | | |
+| [[AHT21]] | Temperature/humidity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[APA102]] | LED (RGB) | SPI | | | | | | | |
+| [[APDS9960]] | Proximity/ALS/gesture | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AS5600]] | Magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMP085]] | Pressure | I²C | | | | | | | |
 | [[BMP180]] | Pressure | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMP280]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[ENS160]] | Gas (multi-gas AQI) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[HMC5883L]] | Magnetometer | I²C | | | | | | | |
+| [[HX711]] | 24-bit ADC (load cell) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | | ✓ |
 | [[INA219]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[INA226]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[INA3221]] | Power monitor (3-ch) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[L3G4200D]] | Gyroscope | I²C, SPI | | | | | | | |
 | [[L3GD20H]] | Gyroscope | I²C, SPI | | | | | | | |
 | [[MCP23017]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[MPU-6050]] | IMU (6-axis) | I²C, SPI | | | | | | | |
+| [[MPU-6050]] | IMU (6-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MPU-9250]] | IMU (9-axis) | I²C, SPI | | | | | | | |
 | [[MCP2515]] | CAN 2.0B controller | SPI | | | | | | | |
 | [[NEO-6]] | GNSS / GPS | UART, I²C, SPI | | | | | | | |

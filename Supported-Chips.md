@@ -2,12 +2,15 @@
 
 | Chip | Category | Transports | Description |
 |------|----------|------------|-------------|
+| [[AHT21]] | `environmental` | I²C | Calibrated temperature + humidity, fixed 0x38, command-based protocol |
 | [[APA102]] | `led` | SPI | Addressable RGB LED, 32-bit per pixel, 5-bit hardware brightness, BGR wire order, 2-wire synchronous SPI |
 | [[APDS9960]] | `light` | I²C | Digital proximity, 16-bit RGBC ambient light, and 4-directional gesture sensor, fixed 0x39 |
 | [[AS5600]] | `magnetometer` | I²C | 12-bit contactless magnetic rotary position sensor, 0.088°/LSB, fixed 0x36 |
 | [[BMP180]] | `pressure` | I²C | Barometric pressure + temperature, 300–1100 hPa |
 | [[BMP280]] | `pressure` | I²C, SPI | Barometric pressure + temperature, 300–1100 hPa, configurable oversampling ×1–×16, IIR filter |
 | [[BMP581]] | `pressure` | I²C, SPI | Barometric pressure + temperature, 30–125 kPa, 24-bit, IIR filter, FIFO |
+| [[ENS160]] | `gas` | I²C, SPI | Digital multi-gas sensor: TVOC, eCO2, AQI-UBA (1–5), automatic baseline correction |
+| [[HX711]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells, gain 128/64/32, custom 2-wire protocol |
 | [[LPS22DF]] | `pressure` | I²C, SPI | MEMS barometric pressure + temperature, 260–1260 hPa, 24-bit, embedded FIFO |
 | [[INA219]] | `power` | I²C, SMBus | 26V 12-bit current/voltage/power monitor |
 | [[INA226]] | `power` | I²C, SMBus | 36V 16-bit current/voltage/power monitor with hardware averaging |
@@ -27,6 +30,6 @@
 | [[WS2812B]] | `led` | NeoPixel | Addressable RGB LED, 24-bit per pixel, single-wire cascade |
 | [[WS2814]] | `led` | NeoPixel | Addressable RGBW LED, 32-bit per pixel, RGBW wire order, 12 V/24 V supply, dual input |
 
-All chips are implemented across Python (MicroPython, CircuitPython, Linux), C++ (Arduino, Linux GCC, Zephyr), Node.js, Node-RED, and Rust.
+This table lists every chip with a spec, not just implemented ones — see the [[Home]] page for the per-platform implementation matrix.
 
 More chips are tracked in the [open issues](https://github.com/tuhde/Periph/issues).

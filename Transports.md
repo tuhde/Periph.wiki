@@ -173,8 +173,7 @@ transport = SPITransport(bus_num=0, device_num=0, mode=0, max_speed_hz=1_000_000
 
 Single-wire write-only NZR protocol at 800 Kbps. Used for WS2812B-compatible addressable LEDs.
 
-**Spec:** `specs/transport_neopixel.md`  
-**Status:** Spec complete; implementation pending.
+**Spec:** `specs/transport_neopixel.md`
 
 ### SPI encoding
 

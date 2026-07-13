@@ -1,0 +1,75 @@
+# AHT21 — Temperature and Humidity Sensor
+
+**Manufacturer:** ASAIR (Guangzhou Aosong Electronics)  
+**Category:** `environmental`  
+**Transports:** I²C  
+**Datasheet:** `datasheets/environmental/aht21.pdf`  
+**Spec:** `specs/environmental/aht21.md`
+
+Fully calibrated digital temperature and humidity sensor in a 3×3×0.8 mm SMD package. An on-chip ASIC processes raw MEMS capacitive humidity and temperature elements and outputs calibrated values directly over I²C — no host-side calibration required. Fixed I²C address 0x38, command-based protocol (no register map).
+
+> Measures temperature and humidity only (no pressure). Placed in `environmental` as the closest fit for a combined T+RH sensor.
+
+## Key parameters
+
+| Parameter | Value |
+|-----------|-------|
+| I²C address | `0x38` (fixed) |
+| I²C max clock | 400 kHz (Fast mode) |
+| Humidity range | 0–100 %RH |
+| Humidity resolution | 0.024 %RH |
+| Temperature range | −40–120 °C (sensor spec); raw range −50–150 °C |
+| Temperature resolution | ~0.01 °C |
+| Humidity response time (τ63) | ~8 s at 25 °C, 1 m/s airflow |
+| Supply voltage | 2.2–5.5 V |
+| Package | 3 × 3 × 0.8 mm |
+
+## Quick start
+
+**Python (Linux)**
+```python
+from periph.transport.i2c_auto import I2CTransport
+from periph.chips.environmental.aht21 import AHT21Minimal
+
+transport = I2CTransport(0x38)
+aht = AHT21Minimal(transport)
+r = aht.read()
+print(r['temperature_c'], r['humidity_pct'])
+```
+
+**C++ (Arduino)**
+```cpp
+#include <Wire.h>
+#include "I2CTransport.h"
+#include "AHT21.h"
+
+I2CTransport transport(Wire, 0x38);
+AHT21Minimal aht(transport);
+
+void setup() {
+    Wire.begin();
+}
+void loop() {
+    float t, h;
+    aht.read(t, h);
+    Serial.print(t); Serial.print(" C  "); Serial.print(h); Serial.println(" %RH");
+}
+```
+
+**Rust**
+```rust
+use linux_embedded_hal::{I2cdev, Delay};
+use periph::chips::environmental::Aht21Minimal;
+
+let dev = I2cdev::new("/dev/i2c-1").unwrap();
+let mut delay = Delay;
+let mut chip = Aht21Minimal::new(dev, 0x38, &mut delay).unwrap();
+let (t, h) = chip.read(&mut delay).unwrap();
+println!("T={:.2} C  H={:.2} %RH", t, h);
+```
+
+## Platform support
+
+| Python | C++ | Node.js | Node-RED | Rust | JVM | Sigrok |
+|:------:|:---:|:-------:|:--------:|:----:|:---:|:------:|
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
