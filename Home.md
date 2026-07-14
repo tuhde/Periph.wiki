@@ -24,7 +24,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[AS5600]] | Magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMP085]] | Pressure | I²C | | | | | | | |
 | [[BMP180]] | Pressure | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[BME680]] | Environmental (T/P/H/gas) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | — |
+| [[BME680]] | Environmental (T/P/H/gas) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMP280]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ENS160]] | Gas (multi-gas AQI) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[HMC5883L]] | Magnetometer | I²C | | | | | | | |
