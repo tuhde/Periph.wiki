@@ -43,43 +43,42 @@ The 24AA02UID has no address pins; its I²C address is fixed.
 
 ## Quick start
 
-**Python (MicroPython)**
+**Python**
 ```python
-from machine import I2C, Pin
-from periph.transport.i2c_micropython import I2CTransport
-from periph.chips.memory.24aa02uid import Chip24AA02UIDMinimal
+from periph.transport.i2c_auto import I2CTransport
+from periph.chips.memory._24aa02uid import EEPROM24AA02UIDMinimal
 
-i2c = I2C(0, sda=Pin(8), scl=Pin(9), freq=400_000)
-transport = I2CTransport(i2c, 0x50)
-chip = Chip24AA02UIDMinimal(transport)
-uid = chip.read_uid()
-print(uid.hex())              # e.g. 'a1b2c3d4'
-chip.write_byte(0x00, 0x42)
-print(chip.read_byte(0x00))  # 66
+transport = I2CTransport(0x50)
+eeprom = EEPROM24AA02UIDMinimal(transport)
+uid = eeprom.read_uid()
+print(uid.hex())               # e.g. 'a1b2c3d4'
+eeprom.write_byte(0x00, 0x42)
+print(eeprom.read_byte(0x00))  # 66
 ```
 
 **C++ (Arduino)**
 ```cpp
 #include <Wire.h>
 #include "I2CTransport.h"
-#include "24aa02uid.h"
+#include "24AA02UID.h"
 
-Wire.begin(8, 9, 400000);
 I2CTransport transport(Wire, 0x50);
-Chip24AA02UIDMinimal chip(transport);
-chip.begin();
-auto uid = chip.readUid();   // returns std::array<uint8_t, 4>
-chip.writeByte(0x00, 0x42);
-Serial.println(chip.readByte(0x00));
+EEPROM24AA02UIDMinimal eeprom(transport);
+
+Wire.begin();
+uint8_t uid[4];
+eeprom.read_uid(uid);
+eeprom.write_byte(0x00, 0x42);
+Serial.println(eeprom.read_byte(0x00));
 ```
 
 **Rust**
 ```rust
 use linux_embedded_hal::I2cdev;
-use periph::chips::memory::Chip24AA02UIDMinimal;
+use periph::chips::memory::Eeprom24Aa02UidMinimal;
 
 let dev = I2cdev::new("/dev/i2c-1").unwrap();
-let mut chip = Chip24AA02UIDMinimal::new(dev, 0x50).unwrap();
+let mut chip = Eeprom24Aa02UidMinimal::new(dev, 0x50);
 let uid = chip.read_uid().unwrap();
 println!("{}", hex::encode(uid));
 chip.write_byte(0x00, 0x42).unwrap();
@@ -90,4 +89,4 @@ println!("{}", chip.read_byte(0x00).unwrap());
 
 | Python | C++ | Node.js | Node-RED | Rust | JVM | Sigrok |
 |:------:|:---:|:-------:|:--------:|:----:|:---:|:------:|
-| | | | | | | |
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

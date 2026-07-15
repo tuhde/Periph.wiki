@@ -2,6 +2,7 @@
 
 | Chip | Category | Transports | Description |
 |------|----------|------------|-------------|
+| [[24AA02UID]] | `memory` | I²C | 2 Kbit (256-byte) EEPROM with factory-programmed 32-bit unique serial number, fixed 0x50 |
 | [[AHT21]] | `environmental` | I²C | Calibrated temperature + humidity, fixed 0x38, command-based protocol |
 | [[APA102]] | `led` | SPI | Addressable RGB LED, 32-bit per pixel, 5-bit hardware brightness, BGR wire order, 2-wire synchronous SPI |
 | [[APDS9960]] | `light` | I²C | Digital proximity, 16-bit RGBC ambient light, and 4-directional gesture sensor, fixed 0x39 |

@@ -17,7 +17,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 
 | Chip | Category | Transports | Python | C++ | Node.js | Node-RED | Rust | JVM | Sigrok |
 |------|----------|------------|:------:|:---:|:-------:|:--------:|:----:|:---:|:------:|
-| [[24AA02UID]] | Memory (EEPROM) | I²C | | | | | | | |
+| [[24AA02UID]] | Memory (EEPROM) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AHT21]] | Temperature/humidity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[APA102]] | LED (RGB) | SPI | | | | | | | |
 | [[APDS9960]] | Proximity/ALS/gesture | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
