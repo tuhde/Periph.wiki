@@ -44,6 +44,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[MCP4728]] | 12-bit DAC (4-ch) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8574]] | IO expander (8-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8575]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[RDA5807M]] | FM radio tuner | I²C | | | | | | | |
 | [[SK6812RGBW]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[WS2812B]] | LED (RGB) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[WS2814]] | LED (RGBW) | NeoPixel | | | | | | | |
