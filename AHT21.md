@@ -68,6 +68,17 @@ let (t, h) = chip.read(&mut delay).unwrap();
 println!("T={:.2} C  H={:.2} %RH", t, h);
 ```
 
+## Sigrok decoder
+
+Decoder `aht21` (`sigrok/aht21/`) stacks on the `i2c` decoder and recognizes the fixed address `0x38`. See [[Sigrok]] for installing and running decoders in PulseView / sigrok-cli.
+
+| Row | Annotation | Meaning |
+|-----|------------|---------|
+| Data | `cmd-write` | Command byte written (trigger measurement, soft reset, init) |
+| Data | `status-read` | Single-byte status read (busy/calibrated flags) |
+| Data | `data-read` | 6-byte measurement read, decoded to temperature and humidity |
+| Warnings | `warning` | Unexpected read/write length or unrecognized command |
+
 ## Platform support
 
 | Python | C++ | Node.js | Node-RED | Rust | JVM | Sigrok |

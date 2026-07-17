@@ -56,8 +56,17 @@ let mut strip = SK6812RGBWMinimal::new(spi, 8);
 strip.fill(0, 0, 0, 255).unwrap();         // warm white via W channel
 ```
 
+## Sigrok decoder
+
+Decoder `sk6812rgbw` (`sigrok/sk6812rgbw/`) stacks on the `neopixel` decoder (which decodes single-wire NZR bit timing from a raw `logic` channel into a byte stream) — no I²C/SPI address involved. It groups the byte stream into 32-bit GRBW pixels. See [[Sigrok]] for installing and running decoders in PulseView / sigrok-cli, including the three-level stack (`logic` → `neopixel` → `sk6812rgbw`).
+
+| Row | Annotation | Meaning |
+|-----|------------|---------|
+| Pixels | `pixel` | One decoded pixel, with its position in the chain and decoded G/R/B/W values |
+| Warnings | `warning` | Byte count not a multiple of 4, or a reset gap in the wrong place |
+
 ## Platform support
 
-| Python | C++ | Node.js | Node-RED | Rust | JVM |
-|:------:|:---:|:-------:|:--------:|:----:|:---:|
-| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Python | C++ | Node.js | Node-RED | Rust | JVM | Sigrok |
+|:------:|:---:|:-------:|:--------:|:----:|:---:|:------:|
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

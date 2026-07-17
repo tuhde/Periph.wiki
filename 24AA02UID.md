@@ -85,6 +85,17 @@ chip.write_byte(0x00, 0x42).unwrap();
 println!("{}", chip.read_byte(0x00).unwrap());
 ```
 
+## Sigrok decoder
+
+Decoder `24aa02uid` (`sigrok/24aa02uid/`) stacks on the `i2c` decoder and recognizes addresses `0x50`–`0x57` (the 24xx EEPROM address block; this device is hardwired to `0x50`). See [[Sigrok]] for installing and running decoders in PulseView / sigrok-cli.
+
+| Row | Annotation | Meaning |
+|-----|------------|---------|
+| Data | `mem-write` | Byte/page write, with the target memory address |
+| Data | `mem-read` | Byte/sequential read, with the source memory address |
+| Data | `ptr-write` | Address pointer set (write with no following data) |
+| Warnings | `warning` | Unexpected address/length; reads at `0xFA`/`0xFB` are also flagged if the manufacturer/device code doesn't match `0x29`/`0x41` |
+
 ## Platform support
 
 | Python | C++ | Node.js | Node-RED | Rust | JVM | Sigrok |

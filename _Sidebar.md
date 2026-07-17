@@ -5,6 +5,7 @@
 - [[Transports]]
 - [[Adding-a-Chip]]
 - [[Testing]]
+- [[Sigrok]]
 - [[Contributing]]
 
 **Chips**

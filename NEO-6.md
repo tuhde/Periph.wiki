@@ -107,8 +107,18 @@ if gps.update().unwrap() {
 }
 ```
 
+## Sigrok decoder
+
+Decoder `neo6` (`sigrok/neo6/`) stacks on the built-in `uart` decoder — set the `uart` decoder's `baudrate` option to match the module's configured rate (9600 by default). It only covers the UART transport; I²C/SPI traffic needs the generic `i2c`/`spi` decoders without chip-specific annotation. See [[Sigrok]] for installing and running decoders in PulseView / sigrok-cli.
+
+| Row | Annotation | Meaning |
+|-----|------------|---------|
+| Sentences | `sentence` | One complete NMEA sentence or UBX message, labeled with its type (e.g. `$GPGGA`, `UBX-NAV-POSLLH`) |
+| Fields | `field` | Each decoded field within a sentence/message (position, time, fix status, etc.) |
+| Warnings | `warning` | Checksum mismatch, malformed frame, or unrecognized sentence/message ID |
+
 ## Platform support
 
-| Python | C++ | Node.js | Node-RED | Rust | JVM |
-|:------:|:---:|:-------:|:--------:|:----:|:---:|
-| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Python | C++ | Node.js | Node-RED | Rust | JVM | Sigrok |
+|:------:|:---:|:-------:|:--------:|:----:|:---:|:------:|
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

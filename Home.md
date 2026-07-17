@@ -112,6 +112,7 @@ println!("{} V", sensor.voltage().unwrap());
 - [[Supported-Chips]] — per-chip details, address tables, conversion formulas
 - [[Adding-a-Chip]] — workflow for adding a new chip driver
 - [[Testing]] — per-platform test runners and hardware setup
+- [[Sigrok]] — using protocol decoders and annotations in PulseView and sigrok-cli
 - [[Contributing]] — code conventions and PR guidelines
 
 `EXAMPLES.md` in the repository root describes the example structure and run instructions for every language and platform.
