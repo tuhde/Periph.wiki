@@ -42,6 +42,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[NEO-6]] | GNSS / GPS | UART, I²C, SPI | | | | | | | |
 | [[MCP4725]] | 12-bit DAC | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP4728]] | 12-bit DAC (4-ch) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[MFRC522]] | RFID/NFC (MIFARE, NTAG) | SPI, I²C, UART | | | | | | | |
 | [[PCF8574]] | IO expander (8-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8575]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[RDA5807M]] | FM radio tuner | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
