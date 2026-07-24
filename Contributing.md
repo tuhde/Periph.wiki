@@ -73,7 +73,7 @@ Full detail is in `AGENTS.md`.
 - Java: classical `public` inheritance; Groovy: `@CompileStatic` inheritance; Kotlin: `open class`
 - All methods throw `IOException` — propagate, never swallow
 - Examples and tests are JBang scripts — self-contained, no build step needed
-- Target platform: Raspberry Pi via Pi4J
+- Target platform: Linux host via i2c-dev / FFM
 
 ### Sigrok decoders
 
