@@ -66,6 +66,15 @@ Full detail is in `AGENTS.md`.
 - `<Chip>Minimal<I2C>` owns the bus; `<Chip>Full<I2C>` wraps it via composition
 - Add new workspace members to `rust/Cargo.toml`
 
+### Go
+
+- Two targets share one driver file: Linux host (`go build`) and TinyGo embedded (`tinygo build -target=pico-w`)
+- Struct embedding for Full: `type <Chip>Full struct { <Chip>Minimal }` — promotes Minimal's methods automatically
+- Every fallible method returns `(T, error)`; constructors return `(*Chip, error)`
+- Struct names follow Go initialism convention: `INA226Minimal`, not `Ina226Minimal`
+- Examples and tests come in pairs: `*_linux` (build tag `linux && !tinygo`) and `*_tinygo` (build tag `tinygo`)
+- Transport constructor signature differs by target: Linux returns `(*I2CTransport, error)`; TinyGo takes a `machine.I2C` and returns `*I2CTransport`
+
 ### JVM (Java / Kotlin / Groovy)
 
 - Three independent language implementations, all sharing the `periph-transport` Java library

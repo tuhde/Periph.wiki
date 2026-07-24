@@ -10,45 +10,48 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | **C++** | Arduino, Linux GCC, Zephyr RTOS |
 | **Node.js / Node-RED** | Linux, any Node.js host |
 | **Rust** | Linux (`linux-embedded-hal`), any `embedded-hal` target |
+| **Go** | Linux (`go build`, `golang.org/x/sys/unix`) and TinyGo (Raspberry Pi Pico W) |
 | **Java / Kotlin / Groovy** | Linux (`/dev/i2c-N` via FFM, no native libraries) |
 | **Sigrok** | Protocol decoders for PulseView / sigrok-cli |
 
 ## Supported chips
 
-| Chip | Category | Transports | Python | C++ | Node.js | Node-RED | Rust | JVM | Sigrok |
-|------|----------|------------|:------:|:---:|:-------:|:--------:|:----:|:---:|:------:|
-| [[24AA02UID]] | Memory (EEPROM) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[AHT21]] | Temperature/humidity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[APA102]] | LED (RGB) | SPI | | | | | | | |
-| [[APDS9960]] | Proximity/ALS/gesture | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[AS5600]] | Magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[BMP085]] | Pressure | I²C | | | | | | | |
-| [[BME280]] | Environmental (T/P/H) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[BMP180]] | Pressure | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[BME680]] | Environmental (T/P/H/gas) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[BMP280]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[ENS160]] | Gas (multi-gas AQI) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[HMC5883L]] | Magnetometer | I²C | | | | | | | |
-| [[HX711]] | 24-bit ADC (load cell) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | | ✓ |
-| [[INA219]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[INA226]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[INA3221]] | Power monitor (3-ch) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[L3G4200D]] | Gyroscope | I²C, SPI | | | | | | | |
-| [[L3GD20H]] | Gyroscope | I²C, SPI | | | | | | | |
-| [[MCP23017]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[MPU-6050]] | IMU (6-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[MPU-9250]] | IMU (9-axis) | I²C, SPI | | | | | | | |
-| [[MCP2515]] | CAN 2.0B controller | SPI | | | | | | | |
-| [[NEO-6]] | GNSS / GPS | UART, I²C, SPI | | | | | | | |
-| [[MCP4725]] | 12-bit DAC | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[MCP4728]] | 12-bit DAC (4-ch) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[MFRC522]] | RFID/NFC (MIFARE, NTAG) | SPI, I²C, UART | | | | | | | |
-| [[PCF8574]] | IO expander (8-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[PCF8575]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[RDA5807M]] | FM radio tuner | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[SK6812RGBW]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[WS2812B]] | LED (RGB) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[WS2814]] | LED (RGBW) | NeoPixel | | | | | | | |
+| Chip | Category | Transports | Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
+|------|----------|------------|:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
+| [[24AA02UID]] | Memory (EEPROM) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[AHT21]] | Temperature/humidity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[APA102]] | LED (RGB) | SPI | | | | | | | | |
+| [[APDS9960]] | Proximity/ALS/gesture | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[AS5600]] | Magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[BMP085]] | Pressure | I²C | | | | | | | | |
+| [[BME280]] | Environmental (T/P/H) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[BMP180]] | Pressure | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[BME680]] | Environmental (T/P/H/gas) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[BMP280]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[DHT11]] | Temperature/humidity (single-wire) | DHTxx | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[ENS160]] | Gas (multi-gas AQI) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[HMC5883L]] | Magnetometer | I²C | | | | | | | | |
+| [[HX711]] | 24-bit ADC (load cell) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | ✓ |
+| [[INA219]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[INA226]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[INA3221]] | Power monitor (3-ch) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[L3G4200D]] | Gyroscope | I²C, SPI | | | | | | | | |
+| [[L3GD20H]] | Gyroscope | I²C, SPI | | | | | | | | |
+| [[MCP23017]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[MFRC522]] | RFID/NFC (MIFARE, NTAG) | SPI, I²C, UART | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[MCP2515]] | CAN 2.0B controller | SPI | | | | | | | | |
+| [[MPU-6050]] | IMU (6-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[MPU-9250]] | IMU (9-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[NEO-6]] | GNSS / GPS | UART, I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[MCP4725]] | 12-bit DAC | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[MCP4728]] | 12-bit DAC (4-ch) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[PCF8574]] | IO expander (8-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[PCF8575]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[PCF8576]] | LCD segment driver (40×4) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[RDA5807M]] | FM radio tuner | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[SK6812RGBW]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[WS2812B]] | LED (RGB) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[WS2814]] | LED (RGBW) | NeoPixel | | | | | | | | |
 
 More chips are tracked in the [open issues](https://github.com/tuhde/Periph/issues).
 
@@ -61,6 +64,8 @@ More chips are tracked in the [open issues](https://github.com/tuhde/Periph/issu
 | SMBus | Implemented |
 | NeoPixel (WS2812B / single-wire NZR) | Implemented |
 | UART (+ RS-485 variant) | Implemented |
+| HX711 (2-wire bit-bang) | Implemented |
+| DHTxx (single-wire bit-bang) | Implemented |
 
 ## Quick start
 
@@ -104,6 +109,31 @@ use periph::chips::power::Ina226Minimal;
 let dev = I2cdev::new("/dev/i2c-1").unwrap();
 let mut sensor = Ina226Minimal::new(dev, 0x40, 0.1, 2.0).unwrap();
 println!("{} V", sensor.voltage().unwrap());
+```
+
+**Go (Linux)**
+```go
+import (
+    "github.com/tuhde/Periph/go/periph/transport"
+    "github.com/tuhde/Periph/go/periph/chips/power"
+)
+tr, _ := transport.NewI2CTransport(1, 0x40)
+chip, _ := power.NewINA226Minimal(tr, 0.1, 2.0)
+v, _ := chip.Voltage()
+fmt.Printf("%.3f V\n", v)
+```
+
+**Go (TinyGo / Pico W)**
+```go
+import (
+    "machine"
+    "github.com/tuhde/Periph/go/periph/transport"
+    "github.com/tuhde/Periph/go/periph/chips/power"
+)
+tr := transport.NewI2CTransport(machine.I2C1, 0x40)
+chip, _ := power.NewINA226Minimal(tr, 0.1, 2.0)
+v, _ := chip.Voltage()
+fmt.Printf("%.3f V\n", v)
 ```
 
 ## Wiki pages
