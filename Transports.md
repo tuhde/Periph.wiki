@@ -307,7 +307,7 @@ try (var transport = new UARTTransport("/dev/ttyS0", 9600, 8, 1.0, 'N', 1000, -1
 | `stop_bits` / `stopBits` | Linux, JVM | 1 | Stop bits (1, 1.5, or 2) |
 | `parity` | Linux, JVM | `'N'` | `'N'` none, `'E'` even, `'O'` odd |
 | `timeout_s` / `timeoutMs` | Linux, JVM | 1.0 s / 1000 ms | Read timeout |
-| `de_pin` / `de_pin_num` / `dePinNum` | all | `None` / `-1` | RS-485 DE pin; enables RS-485 mode when set |
+| `de_pin` / `de_pin_num` / `dePinNum` / `de_gpio` | all | `None` / `-1` / `null` | RS-485 DE pin; enables RS-485 mode when set. Node.js takes `{chip, line}` (`de_gpio`) rather than a single pin number. |
 
 For embedded platforms (MicroPython, CircuitPython, Arduino, Zephyr, Rust), the caller constructs and configures the UART peripheral before passing it to the transport.
 
