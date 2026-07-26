@@ -28,6 +28,8 @@ Two-wire bus (SDA + SCL). Multiple devices share the bus, addressed by 7-bit add
 | Arduino | `I2CTransport` | `I2CTransport.h` |
 | Linux GCC | `I2CTransportLinux` | `I2CTransportLinux.h` |
 | Zephyr RTOS | `I2CTransportZephyr` | `I2CTransportZephyr.h` |
+| ESP-IDF | `I2CTransportESPIDF` | `I2CTransportESPIDF.h` |
+| Raspberry Pi Pico SDK | `I2CTransportPicoSDK` | `I2CTransportPicoSDK.h` |
 | Node.js | `I2CTransport` | `periph/src/transport/i2c` |
 | Rust | generic over `embedded-hal::i2c::I2c` | any `embedded-hal` impl |
 | JVM (Java / Kotlin / Groovy) | `I2CTransport` | `it.uhde.periph.transport.I2CTransport` |
@@ -230,6 +232,8 @@ DE polarity is active-high on all platforms. The transport tries kernel-level RS
 | Arduino | `UARTTransport` | `UARTTransport.h` |
 | Linux GCC | `UARTTransportLinux` | `UARTTransportLinux.h` |
 | Zephyr RTOS | `UARTTransportZephyr` | `UARTTransportZephyr.h` |
+| ESP-IDF | `UARTTransportESPIDF` | `UARTTransportESPIDF.h` |
+| Raspberry Pi Pico SDK | `UARTTransportPicoSDK` | `UARTTransportPicoSDK.h` |
 | Node.js | `UARTTransport` | `periph/src/transport/uart` |
 | Rust | generic over `embedded_io::Read + Write` | any `embedded-io` impl |
 | JVM (Java / Kotlin / Groovy) | `UARTTransport` | `it.uhde.periph.transport.UARTTransport` |

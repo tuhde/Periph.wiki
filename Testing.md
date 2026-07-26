@@ -12,6 +12,8 @@ Exit codes: 0 = all passed, 1 = any failure, 2 = test did not complete.
    ```bash
    cp cpp/testconfig.example         cpp/testconfig
    cp cpp/testconfig_zephyr.example  cpp/testconfig_zephyr
+   cp cpp/testconfig_espidf.example  cpp/testconfig_espidf
+   cp cpp/testconfig_picosdk.example cpp/testconfig_picosdk
    cp python/testconfig.example      python/testconfig
    cp nodejs/testconfig.example      nodejs/testconfig
    cp rust/testconfig.example        rust/testconfig
@@ -24,6 +26,8 @@ Exit codes: 0 = all passed, 1 = any failure, 2 = test did not complete.
    cpp/test_arduino.sh    power/ina226
    cpp/test_linux.sh      power/ina226
    cpp/test_zephyr.sh     power/ina226
+   cpp/test_espidf.sh     power/ina226
+   cpp/test_picosdk.sh    power/ina226
    python/test_mp.sh      power/ina226
    python/test_cp.sh      power/ina226
    python/test_linux.sh   power/ina226
@@ -45,6 +49,8 @@ The JVM test needs no config file — pass `I2C_BUS` and `I2C_ADDR` directly as 
 cpp/test_arduino.sh  --compile-only power/ina226
 cpp/test_linux.sh    --compile-only power/ina226
 cpp/test_zephyr.sh   --compile-only power/ina226
+cpp/test_espidf.sh   --compile-only power/ina226
+cpp/test_picosdk.sh  --compile-only power/ina226
 rust/test_linux.sh   --compile-only power/ina226
 ```
 
@@ -159,6 +165,43 @@ Runs directly on the host. No board required.
 | `SERIAL_TIMEOUT` | Seconds to wait (default 20) |
 
 Calls `west build`, `west flash`, then reads serial. Uses `DT_NODELABEL(i2c0)` by default. For boards with a different I²C node label, add a board overlay at `cpp/tests/<category>/<chip>_test_zephyr/boards/<board>.overlay`.
+
+---
+
+### ESP-IDF
+
+**Runner:** `cpp/test_espidf.sh`  
+**Prerequisites:** ESP-IDF ≥5.2 (`IDF_PATH` exported or `export.sh` sourced), `idf.py` on `PATH`, `pyserial`
+
+**Config:** `cpp/testconfig_espidf`
+
+| Variable | Description |
+|----------|-------------|
+| `IDF_TARGET` | Target chip — `esp32` (default), `esp32s2`, `esp32s3`, `esp32c3`, `esp32c6`, `esp32h2` |
+| `ESPIDF_PORT` | USB-CDC serial port |
+| `I2C_ADDR` | Device I²C address (hex) |
+| `SERIAL_TIMEOUT` | Seconds to wait (default 20) |
+
+Builds each test as a standalone ESP-IDF project, flashes with `idf.py -p <port> flash`, and reads the USB-CDC serial output. Default I²C pins are `GPIO21` SDA / `GPIO22` SCL on `I2C_NUM_0`; SPI uses `MOSI=GPIO13`, `SCK=GPIO14` on `SPI2_HOST`.
+
+---
+
+### Raspberry Pi Pico SDK
+
+**Runner:** `cpp/test_picosdk.sh`  
+**Prerequisites:** pico-sdk (`PICO_SDK_PATH` set or auto-discovered), `picotool` on `PATH`, `pyserial`
+
+**Config:** `cpp/testconfig_picosdk`
+
+| Variable | Description |
+|----------|-------------|
+| `PICO_SDK_PATH` | Path to a local pico-sdk checkout (auto-discovered if unset) |
+| `PICO_BOARD` | Board identifier — `pico` (RP2040, default), `picow`, `pico2`, `pico2_w` |
+| `PICOSDK_PORT` | USB-CDC serial port |
+| `I2C_ADDR` | Device I²C address (hex) |
+| `SERIAL_TIMEOUT` | Seconds to wait (default 20) |
+
+Builds each test as a standalone pico-sdk CMake project, flashes the resulting UF2 via `picotool load -x`, and reads the USB-CDC serial output. Default I²C pins are `GP4` SDA / `GP5` SCL on `i2c0`; SPI uses `GP3` MOSI on `spi0`.
 
 ---
 

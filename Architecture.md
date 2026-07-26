@@ -23,15 +23,40 @@ python/
   tests/
 cpp/
   src/
-    transport/          # I2CTransport.h, I2CTransportLinux.h, I2CTransportZephyr.h, SPI variants
-    chips/<category>/   # One header + source per chip
+    transport/          # I2CTransport.h + Linux/Zephyr/ESPIDF/PicoSDK variants, SPI/UART/NeoPixel/HX711/SiPo/DHTxx equivalents
+    chips/<category>/   # One header + source per chip, shared across all five C++ targets
   examples/
-    <Chip>_Minimal/     # .ino (Arduino; dir name = filename)
-    <Chip>_Complete/
-    <Chip>_Demo/
-    <Chip>_Minimal_Zephyr/  # src/main.cpp, CMakeLists.txt, prj.conf  (Zephyr)
-    <Chip>_Complete_Zephyr/
-    <Chip>_Demo_Zephyr/
+    arduino/<category>/<Chip>/    # minimal/, complete/, demo/  →  <tier>.ino (dir name = filename)
+    linux/<category>/<Chip>/      # minimal/, complete/, demo/  →  main.cpp (built with g++ directly)
+    zephyr/<category>/<Chip>/     # minimal/, complete/, demo/  →  main.cpp, CMakeLists.txt, prj.conf
+    espidf/<category>/<Chip>/     # minimal/, complete/, demo/  →  CMakeLists.txt, main/CMakeLists.txt, main/main.cpp, sdkconfig.defaults
+    picosdk/<category>/<Chip>/    # minimal/, complete/, demo/  →  CMakeLists.txt, src/main.cpp
+  tests/<category>/
+    <chip>_test/          # Arduino
+    <chip>_test_linux/    # Linux GCC
+    <chip>_test_zephyr/   # Zephyr RTOS
+    <chip>_test_espidf/   # ESP-IDF
+    <chip>_test_picosdk/  # Raspberry Pi Pico SDK
+rust/
+  periph/src/
+    transport/          # embedded-hal wrappers (NeoPixel, etc.)
+    chips/<category>/   # no_std, generic over embedded-hal 1.0 traits
+  examples/
+    linux/<category>/<chip>/            # minimal/, complete/, demo/  (in the Cargo workspace)
+    embedded/esp32s3/<category>/<chip>/ # minimal/, complete/, demo/  (excluded from workspace; own toolchain)
+  tests/<category>/
+    <chip>_test/            # Linux integration test crate
+    <chip>_test_esp32s3/    # ESP32-S3 smoke test (excluded from workspace)
+go/
+  periph/
+    transport/          # Transport interface + <transport>_linux.go / <transport>_tinygo.go pairs
+    chips/<category>/   # One file per chip
+  examples/
+    linux/<category>/<chip>/   # minimal/minimal.go, complete/complete.go, demo/demo.go
+    tinygo/<category>/<chip>/  # same tiers, built with `tinygo build -target=pico-w`
+  tests/<category>/
+    <chip>_test/          # Linux host
+    <chip>_test_tinygo/   # Raspberry Pi Pico W smoke test
 nodejs/
   packages/
     periph/             # Plain JS driver package
@@ -133,6 +158,8 @@ from periph.transport.i2c_linux         import I2CTransport  # /dev/i2c-N via sm
 #include "I2CTransport.h"         // Arduino Wire
 #include "I2CTransportLinux.h"    // Linux ioctl
 #include "I2CTransportZephyr.h"   // Zephyr RTOS I2C subsystem
+#include "I2CTransportESPIDF.h"   // ESP-IDF driver-ng i2c_master_dev_handle_t
+#include "I2CTransportPicoSDK.h"  // Raspberry Pi Pico SDK hardware_i2c
 ```
 
 **Node.js**
@@ -173,9 +200,9 @@ Three tiers per chip per language:
 
 | Tier | File | Class | Purpose |
 |------|------|-------|---------|
-| minimal | `minimal.{py,js,rs}` / `Minimal.{java,kt,groovy}` / `<Chip>_Minimal.ino` | `*Minimal` | Construct, read primary values in a loop |
-| complete | `complete.*` / `Complete.*` / `<Chip>_Complete.ino` | `*Full` | Every method exercised |
-| demo | `demo.*` / `Demo.*` / `<Chip>_Demo.ino` | `*Full` | Real-world scenario with contextual comments |
+| minimal | `minimal.{py,js,rs,go,ino,cpp}` / `Minimal.{java,kt,groovy}` | `*Minimal` | Construct, read primary values in a loop |
+| complete | `complete.*` | `*Full` | Every method exercised |
+| demo | `demo.*` | `*Full` | Real-world scenario with contextual comments |
 
 **Node-RED** has one example per chip — `demo.json` only (an importable flow). No minimal or complete flows.
 
