@@ -69,28 +69,28 @@ More chips are tracked in the [open issues](https://github.com/tuhde/Periph/issu
 
 ## Quick start
 
-Each driver is platform-agnostic — pick the transport for your target:
+Each driver is platform-agnostic — pick the connection for your target:
 
 **Python (MicroPython)**
 ```python
 from machine import I2C, Pin
-from periph.transport.i2c_micropython import I2CTransport
+from periph.connection.i2c_micropython import I2CConnection
 from periph.chips.power.ina226 import Ina226Minimal
 
 i2c = I2C(0, sda=Pin(8), scl=Pin(9), freq=400_000)
-transport = I2CTransport(i2c, 0x40)
-sensor = Ina226Minimal(transport, shunt_ohms=0.1, max_amps=2.0)
+connection = I2CConnection(i2c, 0x40)
+sensor = Ina226Minimal(connection, shunt_ohms=0.1, max_amps=2.0)
 print(sensor.voltage(), "V")
 ```
 
 **C++ (Arduino)**
 ```cpp
 #include <Wire.h>
-#include "I2CTransport.h"
+#include "I2CConnection.h"
 #include "Ina226.h"
 
-I2CTransport transport(Wire, 0x40);
-Ina226Minimal sensor(transport, 0.1f, 2.0f);
+I2CConnection connection(Wire, 0x40);
+Ina226Minimal sensor(connection, 0.1f, 2.0f);
 
 void setup() {
     Wire.begin(8, 9, 400000);
@@ -114,10 +114,10 @@ println!("{} V", sensor.voltage().unwrap());
 **Go (Linux)**
 ```go
 import (
-    "github.com/tuhde/Periph/go/periph/transport"
+    "github.com/tuhde/Periph/go/periph/connection"
     "github.com/tuhde/Periph/go/periph/chips/power"
 )
-tr, _ := transport.NewI2CTransport(1, 0x40)
+tr, _ := connection.NewI2CConnection(1, 0x40)
 chip, _ := power.NewINA226Minimal(tr, 0.1, 2.0)
 v, _ := chip.Voltage()
 fmt.Printf("%.3f V\n", v)
@@ -127,10 +127,10 @@ fmt.Printf("%.3f V\n", v)
 ```go
 import (
     "machine"
-    "github.com/tuhde/Periph/go/periph/transport"
+    "github.com/tuhde/Periph/go/periph/connection"
     "github.com/tuhde/Periph/go/periph/chips/power"
 )
-tr := transport.NewI2CTransport(machine.I2C1, 0x40)
+tr := connection.NewI2CConnection(machine.I2C1, 0x40)
 chip, _ := power.NewINA226Minimal(tr, 0.1, 2.0)
 v, _ := chip.Voltage()
 fmt.Printf("%.3f V\n", v)
@@ -138,7 +138,7 @@ fmt.Printf("%.3f V\n", v)
 
 ## Wiki pages
 
-- [[Architecture]] — repo layout, Minimal/Full pattern, transport abstraction
+- [[Architecture]] — repo layout, Minimal/Full pattern, connection abstraction
 - [[Transports]] — I²C, SPI, SMBus, NeoPixel details
 - [[Supported-Chips]] — per-chip details, address tables, conversion formulas
 - [[Adding-a-Chip]] — workflow for adding a new chip driver

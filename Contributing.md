@@ -38,7 +38,7 @@ Full detail is in `AGENTS.md`.
 
 ### All platforms
 
-- Drivers depend only on the transport interface — never on a concrete transport class
+- Drivers depend only on the connection interface — never on a concrete connection class
 - Two classes per chip: `<Chip>Minimal` (base) and `<Chip>Full` (extends Minimal, never duplicates)
 - All values use SI units — meters, Pascals, Celsius/Kelvin, volts, amperes, ohms, etc.
 - Only comment the *why* when non-obvious; names explain the *what*
@@ -73,11 +73,11 @@ Full detail is in `AGENTS.md`.
 - Every fallible method returns `(T, error)`; constructors return `(*Chip, error)`
 - Struct names follow Go initialism convention: `INA226Minimal`, not `Ina226Minimal`
 - Examples and tests come in pairs: `*_linux` (build tag `linux && !tinygo`) and `*_tinygo` (build tag `tinygo`)
-- Transport constructor signature differs by target: Linux returns `(*I2CTransport, error)`; TinyGo takes a `machine.I2C` and returns `*I2CTransport`
+- Connection constructor signature differs by target: Linux returns `(*I2CConnection, error)`; TinyGo takes a `machine.I2C` and returns `*I2CConnection`
 
 ### JVM (Java / Kotlin / Groovy)
 
-- Three independent language implementations, all sharing the `periph-transport` Java library
+- Three independent language implementations, all sharing the `periph-connection` Java library
 - Java and Groovy use Javadoc/Groovydoc (`/** */`); Kotlin uses KDoc (same syntax, Markdown headers)
 - Java: classical `public` inheritance; Groovy: `@CompileStatic` inheritance; Kotlin: `open class`
 - All methods throw `IOException` — propagate, never swallow

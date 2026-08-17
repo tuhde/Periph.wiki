@@ -15,7 +15,7 @@ datasheets/
   <category>/           # Mirrors specs/ category structure
 python/
   periph/
-    transport/          # i2c_micropython.py, i2c_circuitpython.py, i2c_linux.py, spi_*.py ...
+    connection/         # i2c_micropython.py, i2c_circuitpython.py, i2c_linux.py, spi_*.py ...
     chips/
       <category>/       # One module per chip
   examples/
@@ -23,7 +23,7 @@ python/
   tests/
 cpp/
   src/
-    transport/          # I2CTransport.h + Linux/Zephyr/ESPIDF/PicoSDK variants, SPI/UART/NeoPixel/HX711/SiPo/DHTxx equivalents
+    connection/         # I2CConnection.h + Linux/Zephyr/ESPIDF/PicoSDK variants, SPI/UART/NeoPixel/HX711/SiPo/DHTxx equivalents
     chips/<category>/   # One header + source per chip, shared across all five C++ targets
   examples/
     arduino/<category>/<Chip>/    # minimal/, complete/, demo/  →  <tier>.ino (dir name = filename)
@@ -39,7 +39,7 @@ cpp/
     <chip>_test_picosdk/  # Raspberry Pi Pico SDK
 rust/
   periph/src/
-    transport/          # embedded-hal wrappers (NeoPixel, etc.)
+    connection/         # embedded-hal wrappers (NeoPixel, etc.)
     chips/<category>/   # no_std, generic over embedded-hal 1.0 traits
   examples/
     linux/<category>/<chip>/            # minimal/, complete/, demo/  (in the Cargo workspace)
@@ -49,7 +49,7 @@ rust/
     <chip>_test_esp32s3/    # ESP32-S3 smoke test (excluded from workspace)
 go/
   periph/
-    transport/          # Transport interface + <transport>_linux.go / <transport>_tinygo.go pairs
+    connection/         # Connection interface + <protocol>_linux.go / <protocol>_tinygo.go pairs
     chips/<category>/   # One file per chip
   examples/
     linux/<category>/<chip>/   # minimal/minimal.go, complete/complete.go, demo/demo.go
@@ -61,7 +61,7 @@ nodejs/
   packages/
     periph/             # Plain JS driver package
       src/
-        transport/
+        connection/
         chips/<category>/
       examples/<category>/<chip>/   # minimal.js, complete.js, demo.js
     node-red-contrib-periph-<category>/
@@ -69,12 +69,12 @@ nodejs/
       examples/<chip>/demo.json
 rust/
   periph/src/
-    transport/
+    connection/
     chips/<category>/   # no_std, generic over embedded-hal traits
   examples/<chip>_*/    # Linux host examples (one Cargo crate per tier)
   tests/<category>/<chip>_test/     # Linux integration test crate
 jvm/
-  periph-transport/     # Java transport library (Linux i2c-dev via FFM)
+  periph-connection/    # Java connection library (Linux i2c-dev via FFM)
   periph-java/          # Java chip drivers
     src/main/java/it/uhde/periph/chips/<category>/
   periph-kotlin/        # Kotlin chip drivers
@@ -127,14 +127,14 @@ Every chip is implemented in two stages:
 
 | Stage | Class | Purpose |
 |-------|-------|---------|
-| **Minimal** | `<Chip>Minimal` | Primary use case only; sensible defaults baked in; no configuration required beyond the transport |
+| **Minimal** | `<Chip>Minimal` | Primary use case only; sensible defaults baked in; no configuration required beyond the connection |
 | **Full** | `<Chip>Full` | Complete chip functionality; extends Minimal — never duplicates |
 
 `<Chip>Full` inherits `<Chip>Minimal` and adds the remaining methods. A user who only needs the primary measurement constructs `<Chip>Minimal`; a user who needs full configuration constructs `<Chip>Full`.
 
-## Transport abstraction
+## Connection abstraction
 
-Every driver depends only on a transport interface — never on a concrete bus class. The interface exposes three operations:
+Every driver depends only on a connection interface — never on a concrete bus class. The interface exposes three operations:
 
 | Operation | Description |
 |-----------|-------------|
@@ -142,29 +142,29 @@ Every driver depends only on a transport interface — never on a concrete bus c
 | `read(n)` | Receive n bytes from the device |
 | `write_read(data, n)` | Write then read without releasing the bus (repeated start / CS hold) |
 
-Chip drivers call only these three methods. Swapping I²C for SPI (or Linux for MicroPython) requires only changing which transport object is constructed — the driver code is unchanged.
+Chip drivers call only these three methods. Swapping I²C for SPI (or Linux for MicroPython) requires only changing which connection object is constructed — the driver code is unchanged.
 
-### Transport implementations
+### Connection implementations
 
 **Python**
 ```python
-from periph.transport.i2c_micropython   import I2CTransport  # machine.I2C
-from periph.transport.i2c_circuitpython import I2CTransport  # busio.I2C
-from periph.transport.i2c_linux         import I2CTransport  # /dev/i2c-N via smbus2
+from periph.connection.i2c_micropython   import I2CConnection  # machine.I2C
+from periph.connection.i2c_circuitpython import I2CConnection  # busio.I2C
+from periph.connection.i2c_linux         import I2CConnection  # /dev/i2c-N via smbus2
 ```
 
 **C++**
 ```cpp
-#include "I2CTransport.h"         // Arduino Wire
-#include "I2CTransportLinux.h"    // Linux ioctl
-#include "I2CTransportZephyr.h"   // Zephyr RTOS I2C subsystem
-#include "I2CTransportESPIDF.h"   // ESP-IDF driver-ng i2c_master_dev_handle_t
-#include "I2CTransportPicoSDK.h"  // Raspberry Pi Pico SDK hardware_i2c
+#include "I2CConnection.h"         // Arduino Wire
+#include "I2CConnectionLinux.h"    // Linux ioctl
+#include "I2CConnectionZephyr.h"   // Zephyr RTOS I2C subsystem
+#include "I2CConnectionESPIDF.h"   // ESP-IDF driver-ng i2c_master_dev_handle_t
+#include "I2CConnectionPicoSDK.h"  // Raspberry Pi Pico SDK hardware_i2c
 ```
 
 **Node.js**
 ```js
-const { I2CTransport } = require('periph/src/transport/i2c');  // i2c-bus
+const { I2CConnection } = require('periph/src/connection/i2c');  // i2c-bus
 ```
 
 **Rust**
@@ -176,22 +176,22 @@ use linux_embedded_hal::I2cdev;  // implements embedded-hal I2c trait
 **JVM (Java / Kotlin / Groovy)**
 ```java
 // Java
-import it.uhde.periph.transport.I2CTransport;
-try (var transport = new I2CTransport(1, 0x40)) { ... }
+import it.uhde.periph.connection.I2CConnection;
+try (var connection = new I2CConnection(1, 0x40)) { ... }
 ```
 ```kotlin
 // Kotlin
-import it.uhde.periph.transport.I2CTransport
-I2CTransport(1, 0x40).use { transport -> ... }
+import it.uhde.periph.connection.I2CConnection
+I2CConnection(1, 0x40).use { connection -> ... }
 ```
 ```groovy
 // Groovy
-import it.uhde.periph.transport.I2CTransport
-def transport = new I2CTransport(1, 0x40)
-try { ... } finally { transport.close() }
+import it.uhde.periph.connection.I2CConnection
+def connection = new I2CConnection(1, 0x40)
+try { ... } finally { connection.close() }
 ```
 
-The JVM transport is a Java library (`periph-transport`) shared by all three languages. It accesses `/dev/i2c-N` directly via the Java FFM API (no native libraries required). All methods throw `IOException` on bus error.
+The JVM connection library is a Java library (`periph-connection`) shared by all three languages. It accesses `/dev/i2c-N` directly via the Java FFM API (no native libraries required). All methods throw `IOException` on bus error.
 
 
 ## Examples

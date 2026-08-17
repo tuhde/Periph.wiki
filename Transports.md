@@ -8,7 +8,7 @@ All transports expose the same three-method interface:
 | `read` | `n: int` | `bytes` | Receive n bytes |
 | `write_read` | `data: bytes, n: int` | `bytes` | Write then read (repeated start / CS hold) |
 
-Chip drivers use only these three methods — the transport is the only thing that changes between platforms.
+Chip drivers use only these three methods — the connection is the only thing that changes between platforms.
 
 ---
 
@@ -22,43 +22,43 @@ Two-wire bus (SDA + SCL). Multiple devices share the bus, addressed by 7-bit add
 
 | Platform | Class | Import path |
 |----------|-------|-------------|
-| MicroPython | `I2CTransport` | `periph.transport.i2c_micropython` |
-| CircuitPython | `I2CTransport` | `periph.transport.i2c_circuitpython` |
-| Linux kernel | `I2CTransport` | `periph.transport.i2c_linux` |
-| Arduino | `I2CTransport` | `I2CTransport.h` |
-| Linux GCC | `I2CTransportLinux` | `I2CTransportLinux.h` |
-| Zephyr RTOS | `I2CTransportZephyr` | `I2CTransportZephyr.h` |
-| ESP-IDF | `I2CTransportESPIDF` | `I2CTransportESPIDF.h` |
-| Raspberry Pi Pico SDK | `I2CTransportPicoSDK` | `I2CTransportPicoSDK.h` |
-| Node.js | `I2CTransport` | `periph/src/transport/i2c` |
+| MicroPython | `I2CConnection` | `periph.connection.i2c_micropython` |
+| CircuitPython | `I2CConnection` | `periph.connection.i2c_circuitpython` |
+| Linux kernel | `I2CConnection` | `periph.connection.i2c_linux` |
+| Arduino | `I2CConnection` | `I2CConnection.h` |
+| Linux GCC | `I2CConnectionLinux` | `I2CConnectionLinux.h` |
+| Zephyr RTOS | `I2CConnectionZephyr` | `I2CConnectionZephyr.h` |
+| ESP-IDF | `I2CConnectionESPIDF` | `I2CConnectionESPIDF.h` |
+| Raspberry Pi Pico SDK | `I2CConnectionPicoSDK` | `I2CConnectionPicoSDK.h` |
+| Node.js | `I2CConnection` | `periph/src/connection/i2c` |
 | Rust | generic over `embedded-hal::i2c::I2c` | any `embedded-hal` impl |
-| JVM (Java / Kotlin / Groovy) | `I2CTransport` | `it.uhde.periph.transport.I2CTransport` |
+| JVM (Java / Kotlin / Groovy) | `I2CConnection` | `it.uhde.periph.connection.I2CConnection` |
 
 ### Construction
 
 **Python (MicroPython)**
 ```python
 from machine import I2C, Pin
-from periph.transport.i2c_micropython import I2CTransport
+from periph.connection.i2c_micropython import I2CConnection
 
 i2c = I2C(0, sda=Pin(8), scl=Pin(9), freq=400_000)
-transport = I2CTransport(i2c, 0x40)
+connection = I2CConnection(i2c, 0x40)
 ```
 
 **C++ (Arduino)**
 ```cpp
 #include <Wire.h>
-#include "I2CTransport.h"
+#include "I2CConnection.h"
 
 Wire.begin(8, 9, 400000);
-I2CTransport transport(Wire, 0x40);
+I2CConnection connection(Wire, 0x40);
 ```
 
 **Linux (Python)**
 ```python
-from periph.transport.i2c_linux import I2CTransport
+from periph.connection.i2c_linux import I2CConnection
 
-transport = I2CTransport(bus=1, addr=0x40)  # /dev/i2c-1
+connection = I2CConnection(bus=1, addr=0x40)  # /dev/i2c-1
 ```
 
 **Rust**
@@ -71,14 +71,14 @@ let dev = I2cdev::new("/dev/i2c-1").unwrap();
 
 **JVM (Java)**
 ```java
-import it.uhde.periph.transport.I2CTransport;
+import it.uhde.periph.connection.I2CConnection;
 
-try (var transport = new I2CTransport(1, 0x40)) {  // /dev/i2c-1, addr 0x40
-    // use transport
+try (var connection = new I2CConnection(1, 0x40)) {  // /dev/i2c-1, addr 0x40
+    // use connection
 }
 ```
 
-All JVM transport methods throw `IOException`. Use try-with-resources (Java), `Closeable.use {}` (Kotlin), or an explicit `finally` block (Groovy) to ensure the I²C file descriptor is closed.
+All JVM connection methods throw `IOException`. Use try-with-resources (Java), `Closeable.use {}` (Kotlin), or an explicit `finally` block (Groovy) to ensure the I²C file descriptor is closed.
 
 
 ### Error handling
@@ -105,29 +105,29 @@ A strict subset of I²C with optional PEC (Packet Error Code / CRC-8) and reserv
 
 **Python (MicroPython)**
 ```python
-from periph.transport.smbus_micropython import SMBusTransport
+from periph.connection.smbus_micropython import SMBusConnection
 
-transport = SMBusTransport(i2c, addr=0x40, pec=False)
+connection = SMBusConnection(i2c, addr=0x40, pec=False)
 ```
 
 **C++ (Arduino)**
 ```cpp
-#include "SMBusTransport.h"
+#include "SMBusConnection.h"
 
-SMBusTransport transport(Wire, 0x40, /*pec=*/false);
+SMBusConnection connection(Wire, 0x40, /*pec=*/false);
 ```
 
 ---
 
 ## SPI
 
-Four-wire full-duplex bus (MOSI, MISO, SCK, CS). Each transport instance owns one CS pin and represents one device.
+Four-wire full-duplex bus (MOSI, MISO, SCK, CS). Each connection instance owns one CS pin and represents one device.
 
 **Spec:** `specs/transport_spi.md`
 
 ### CS management
 
-CS is managed internally — callers never touch it. The transport asserts CS before every transfer and deasserts it after.
+CS is managed internally — callers never touch it. The connection asserts CS before every transfer and deasserts it after.
 
 ### Full-duplex note
 
@@ -138,26 +138,26 @@ SPI is full-duplex: every byte sent has a simultaneous received byte. For `write
 **Python (MicroPython)**
 ```python
 from machine import SPI, Pin
-from periph.transport.spi_micropython import SPITransport
+from periph.connection.spi_micropython import SPIConnection
 
 spi = SPI(1, baudrate=1_000_000, polarity=0, phase=0)
 cs  = Pin(5, Pin.OUT, value=1)
-transport = SPITransport(spi, cs)
+connection = SPIConnection(spi, cs)
 ```
 
 **C++ (Arduino)**
 ```cpp
 #include <SPI.h>
-#include "SPITransport.h"
+#include "SPIConnection.h"
 
-SPITransport transport(SPI, /*cs_pin=*/5, SPISettings(1000000, MSBFIRST, SPI_MODE0));
+SPIConnection connection(SPI, /*cs_pin=*/5, SPISettings(1000000, MSBFIRST, SPI_MODE0));
 ```
 
 **Linux (Python)**
 ```python
-from periph.transport.spi_linux import SPITransport
+from periph.connection.spi_linux import SPIConnection
 
-transport = SPITransport(bus_num=0, device_num=0, mode=0, max_speed_hz=1_000_000)
+connection = SPIConnection(bus_num=0, device_num=0, mode=0, max_speed_hz=1_000_000)
 ```
 
 ### Configuration parameters
@@ -202,7 +202,7 @@ Data is MSB-first per byte. The reset pulse is always appended after the last by
 | WS2812B | 3 | GRB |
 | SK6812 RGBW | 4 | GRBW |
 
-The transport sends bytes as-is — color ordering is the caller's responsibility.
+The connection sends bytes as-is — color ordering is the caller's responsibility.
 
 ### Compatible chips
 
@@ -212,77 +212,77 @@ WS2811, WS2812, WS2812B, WS2812S, SK6812, and most "NeoPixel"-branded variants.
 
 ## UART
 
-Two-wire asynchronous serial transport (TX, RX). Each transport instance represents one remote device. Used when a chip datasheet specifies UART as a supported interface.
+Two-wire asynchronous serial transport (TX, RX). Each connection instance represents one remote device. Used when a chip datasheet specifies UART as a supported interface.
 
 **Spec:** `specs/transport_uart.md`
 
 ### RS-485 variant
 
-RS-485 is a differential-signalling variant of UART that supports multi-point buses. Pass a DE (direction-enable) pin at construction to activate RS-485 mode — the transport asserts DE before transmitting and deasserts it only after the TX buffer is confirmed empty. The `write`, `read`, and `write_read` interface is identical in both modes.
+RS-485 is a differential-signalling variant of UART that supports multi-point buses. Pass a DE (direction-enable) pin at construction to activate RS-485 mode — the connection asserts DE before transmitting and deasserts it only after the TX buffer is confirmed empty. The `write`, `read`, and `write_read` interface is identical in both modes.
 
-DE polarity is active-high on all platforms. The transport tries kernel-level RS-485 mode first (`TIOCSRS485` / `serial.rs485`) and falls back to GPIO toggling when the kernel driver does not support it.
+DE polarity is active-high on all platforms. The connection tries kernel-level RS-485 mode first (`TIOCSRS485` / `serial.rs485`) and falls back to GPIO toggling when the kernel driver does not support it.
 
 ### Implementations
 
 | Platform | Class | Import / include |
 |----------|-------|-----------------|
-| MicroPython | `UARTTransport` | `periph.transport.uart_micropython` |
-| CircuitPython | `UARTTransport` | `periph.transport.uart_circuitpython` |
-| Linux (Python) | `UARTTransport` | `periph.transport.uart_linux` |
-| Arduino | `UARTTransport` | `UARTTransport.h` |
-| Linux GCC | `UARTTransportLinux` | `UARTTransportLinux.h` |
-| Zephyr RTOS | `UARTTransportZephyr` | `UARTTransportZephyr.h` |
-| ESP-IDF | `UARTTransportESPIDF` | `UARTTransportESPIDF.h` |
-| Raspberry Pi Pico SDK | `UARTTransportPicoSDK` | `UARTTransportPicoSDK.h` |
-| Node.js | `UARTTransport` | `periph/src/transport/uart` |
+| MicroPython | `UARTConnection` | `periph.connection.uart_micropython` |
+| CircuitPython | `UARTConnection` | `periph.connection.uart_circuitpython` |
+| Linux (Python) | `UARTConnection` | `periph.connection.uart_linux` |
+| Arduino | `UARTConnection` | `UARTConnection.h` |
+| Linux GCC | `UARTConnectionLinux` | `UARTConnectionLinux.h` |
+| Zephyr RTOS | `UARTConnectionZephyr` | `UARTConnectionZephyr.h` |
+| ESP-IDF | `UARTConnectionESPIDF` | `UARTConnectionESPIDF.h` |
+| Raspberry Pi Pico SDK | `UARTConnectionPicoSDK` | `UARTConnectionPicoSDK.h` |
+| Node.js | `UARTConnection` | `periph/src/connection/uart` |
 | Rust | generic over `embedded_io::Read + Write` | any `embedded-io` impl |
-| JVM (Java / Kotlin / Groovy) | `UARTTransport` | `it.uhde.periph.transport.UARTTransport` |
+| JVM (Java / Kotlin / Groovy) | `UARTConnection` | `it.uhde.periph.connection.UARTConnection` |
 
 ### Construction
 
 **Python (Linux)**
 ```python
-from periph.transport.uart_linux import UARTTransport
+from periph.connection.uart_linux import UARTConnection
 
-transport = UARTTransport('/dev/ttyS0', baudrate=9600)
+connection = UARTConnection('/dev/ttyS0', baudrate=9600)
 ```
 
 **Python (MicroPython)**
 ```python
 from machine import UART, Pin
-from periph.transport.uart_micropython import UARTTransport
+from periph.connection.uart_micropython import UARTConnection
 
 uart = UART(1, baudrate=9600, tx=Pin(4), rx=Pin(5), timeout=1000)
-transport = UARTTransport(uart, baudrate=9600)
+connection = UARTConnection(uart, baudrate=9600)
 ```
 
 **C++ (Arduino)**
 ```cpp
-#include "UARTTransport.h"
+#include "UARTConnection.h"
 
 Serial1.begin(9600);
 Serial1.setTimeout(1000);
-UARTTransport transport(Serial1);
+UARTConnection connection(Serial1);
 ```
 
 **C++ (Linux GCC)**
 ```cpp
-#include "UARTTransportLinux.h"
+#include "UARTConnectionLinux.h"
 
-UARTTransportLinux transport("/dev/ttyS0", 9600);
+UARTConnectionLinux connection("/dev/ttyS0", 9600);
 ```
 
 **Node.js**
 ```js
-const { UARTTransport } = require('periph/src/transport/uart');
+const { UARTConnection } = require('periph/src/connection/uart');
 
-const transport = new UARTTransport('/dev/ttyS0', { baudRate: 9600 });
-await transport.open();
+const connection = new UARTConnection('/dev/ttyS0', { baudRate: 9600 });
+await connection.open();
 ```
 
 **Rust (Linux)**
 ```rust
-use periph::transport::uart_linux::LinuxUart;
+use periph::connection::uart_linux::LinuxUart;
 
 let uart = LinuxUart::open("/dev/ttyS0", 9600)?;
 // pass uart to any chip driver generic over embedded_io::Read + Write
@@ -290,10 +290,10 @@ let uart = LinuxUart::open("/dev/ttyS0", 9600)?;
 
 **JVM (Java)**
 ```java
-import it.uhde.periph.transport.UARTTransport;
+import it.uhde.periph.connection.UARTConnection;
 
-try (var transport = new UARTTransport("/dev/ttyS0", 9600, 8, 1.0, 'N', 1000, -1)) {
-    // use transport
+try (var connection = new UARTConnection("/dev/ttyS0", 9600, 8, 1.0, 'N', 1000, -1)) {
+    // use connection
 }
 ```
 
@@ -309,7 +309,7 @@ try (var transport = new UARTTransport("/dev/ttyS0", 9600, 8, 1.0, 'N', 1000, -1
 | `timeout_s` / `timeoutMs` | Linux, JVM | 1.0 s / 1000 ms | Read timeout |
 | `de_pin` / `de_pin_num` / `dePinNum` / `de_gpio` | all | `None` / `-1` / `null` | RS-485 DE pin; enables RS-485 mode when set. Node.js takes `{chip, line}` (`de_gpio`) rather than a single pin number. |
 
-For embedded platforms (MicroPython, CircuitPython, Arduino, Zephyr, Rust), the caller constructs and configures the UART peripheral before passing it to the transport.
+For embedded platforms (MicroPython, CircuitPython, Arduino, Zephyr, Rust), the caller constructs and configures the UART peripheral before passing it to the connection.
 
 ### Error handling
 
