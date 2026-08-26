@@ -6,7 +6,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 
 | Language | Platforms |
 |----------|-----------|
-| **Python** | MicroPython, CircuitPython, Linux (`/dev/i2c-N` via `smbus2`) |
+| **Python** | MicroPython, CircuitPython, Linux (`/dev/i2c-N` via `smbus2`), M5Stack UIFlow 2 (Blockly custom blocks) |
 | **C++** | Arduino, Linux GCC, Zephyr RTOS, ESP-IDF, Raspberry Pi Pico SDK |
 | **Node.js / Node-RED** | Linux, any Node.js host |
 | **Rust** | Linux (`linux-embedded-hal`), any `embedded-hal` target |
@@ -140,6 +140,7 @@ fmt.Printf("%.3f V\n", v)
 
 - [[Architecture]] — repo layout, Minimal/Full pattern, connection abstraction
 - [[Transports]] — I²C, SPI, SMBus, NeoPixel details
+- [[UIFlow-2]] — M5Stack UIFlow 2 Blockly custom blocks
 - [[Supported-Chips]] — per-chip details, address tables, conversion formulas
 - [[Adding-a-Chip]] — workflow for adding a new chip driver
 - [[Testing]] — per-platform test runners and hardware setup
