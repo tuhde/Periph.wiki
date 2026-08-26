@@ -2,13 +2,16 @@
 
 Blockly custom-block definitions that wrap Periph's MicroPython chip drivers for
 [M5Stack UIFlow 2](https://uiflow2.m5stack.com/). Each supported chip gets its own folder under
-`python/uiflow/<category>/<chip>/` containing a `<chip>.json` manifest plus one MicroPython file per
-block, following the format used by the [UIFlow Block Maker](http://block-maker.m5stack.com/) and the
-community [uiflow-custom-block-generator](https://github.com/3110/uiflow-custom-block-generator) tool.
+`python/uiflow/<category>/<chip>/` containing a `<chip>.json` manifest, one MicroPython file per block,
+and a generated `<chip>.m5b` — the importable block package — following the format used by the
+[UIFlow Block Maker](http://block-maker.m5stack.com/) and the community
+[uiflow-custom-block-generator](https://github.com/3110/uiflow-custom-block-generator) tool.
 
-This is source-level integration only — no `.m5b` binaries are committed to the repo, and nothing is
-pre-bundled into UIFlow's palette. Anyone can generate and import a chip's blocks into their own project
-(see [Using these blocks](#using-these-blocks) below).
+The `.m5b` files are committed to the repo — download one and import it straight into UIFlow 2, no local
+Python tooling required (see [Using these blocks](#using-these-blocks) below). They're deterministic
+(byte-for-byte reproducible from their manifest and block files) and regenerated via
+[`python/uiflow/generate.sh`](https://github.com/tuhde/Periph/blob/main/python/uiflow/generate.sh), which
+CI runs in `--check` mode to catch anyone forgetting to regenerate after an edit.
 
 > UIFlow 2 is not a fourth Python target alongside MicroPython, CircuitPython, and Linux — see [[Architecture]].
 > The generated block code calls the same `periph.connection.<transport>_auto` factories as any other
@@ -82,12 +85,17 @@ Full source (all 27 chips) is in [`python/uiflow/`](https://github.com/tuhde/Per
 
 ## Using these blocks
 
-**Option A — UIFlow Block Maker.** Open [block-maker.m5stack.com](http://block-maker.m5stack.com/), create
+**Option A — import the committed `.m5b`.** Download a chip's `<chip>.m5b` from
+[`python/uiflow/`](https://github.com/tuhde/Periph/tree/main/python/uiflow) (e.g.
+[`environmental/aht21/aht21.m5b`](https://github.com/tuhde/Periph/blob/main/python/uiflow/environmental/aht21/aht21.m5b))
+and import it into your UIFlow 2 project via **Extension → Import**. No local tooling required.
+
+**Option B — UIFlow Block Maker.** Open [block-maker.m5stack.com](http://block-maker.m5stack.com/), create
 a block using the same `category`/`color`/`params` as the chip's `<chip>.json`, and paste in the matching
 `.py` file's contents for each block's code field.
 
-**Option B — uiflow-custom-block-generator.** Install the generator and point it at a chip's `<chip>.json`
-to produce an importable `.m5b` file:
+**Option C — uiflow-custom-block-generator.** Install the generator and point it at a chip's `<chip>.json`
+to reproduce the committed `.m5b` yourself:
 
 ```sh
 pip install git+https://github.com/3110/uiflow-custom-block-generator
@@ -97,7 +105,4 @@ python -m uiflow_custom_block_generator python/uiflow/environmental/aht21/aht21.
 Then import the generated `.m5b` into your UIFlow 2 project via **Extension → Import**.
 
 Either way, the `periph` package must be present on the device's filesystem (or frozen into the firmware)
-for the generated blocks to import it at runtime.
-
-Verified end-to-end against the real generator: all 27 manifests produce valid `.m5b` files with matching
-block counts, and the generated Blockly/Python codegen correctly wires up each block's params.
+for the blocks to import it at runtime.
