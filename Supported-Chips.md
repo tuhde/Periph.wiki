@@ -6,6 +6,7 @@
 | [[ADXL345]] | `accelerometer` | I²C, SPI | 3-axis MEMS accelerometer, ±2–±16 g, 13-bit, 32-level FIFO, tap/activity/free-fall detection |
 | [[AHT21]] | `environmental` | I²C | Calibrated temperature + humidity, fixed 0x38, command-based protocol |
 | [[APA102]] | `led` | SPI | Addressable RGB LED, 32-bit per pixel, 5-bit hardware brightness, BGR wire order, 2-wire synchronous SPI |
+| [[APDS-9930]] | `light` | I²C | Digital ambient light (dual-channel, IR-compensated) and proximity sensor, factory-calibrated to 100 mm, fixed 0x39 |
 | [[APDS9960]] | `light` | I²C | Digital proximity, 16-bit RGBC ambient light, and 4-directional gesture sensor, fixed 0x39 |
 | [[AS5600]] | `magnetometer` | I²C | 12-bit contactless magnetic rotary position sensor, 0.088°/LSB, fixed 0x36 |
 | [[BME280]] | `environmental` | I²C, SPI | Combined humidity + pressure + temperature; BMP280 + humidity front-end; ±3 %RH, ±1 hPa, ±1 °C; forced and normal modes; IIR filter |
