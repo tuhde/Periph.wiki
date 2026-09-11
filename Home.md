@@ -52,6 +52,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[PCF8575]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8576]] | LCD segment driver (40×4) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[RDA5807M]] | FM radio tuner | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[RFM9x]] | LoRa transceiver | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | | ✓ | ✓ |
 | [[SK6812RGBW]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[WS2812B]] | LED (RGB) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[WS2814]] | LED (RGBW) | NeoPixel | | | | | | | | |
