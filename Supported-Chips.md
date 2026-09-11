@@ -3,6 +3,7 @@
 | Chip | Category | Transports | Description |
 |------|----------|------------|-------------|
 | [[24AA02UID]] | `memory` | I²C | 2 Kbit (256-byte) EEPROM with factory-programmed 32-bit unique serial number, fixed 0x50 |
+| [[AD7705]] | `adc_dac` | SPI | 2-channel, 16-bit sigma-delta ADC, programmable gain 1–128, self-/system-calibration, fully external reference |
 | [[ADXL345]] | `accelerometer` | I²C, SPI | 3-axis MEMS accelerometer, ±2–±16 g, 13-bit, 32-level FIFO, tap/activity/free-fall detection |
 | [[AHT21]] | `environmental` | I²C | Calibrated temperature + humidity, fixed 0x38, command-based protocol |
 | [[APA102]] | `led` | SPI | Addressable RGB LED, 32-bit per pixel, 5-bit hardware brightness, BGR wire order, 2-wire synchronous SPI |
