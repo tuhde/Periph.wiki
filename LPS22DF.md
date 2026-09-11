@@ -25,45 +25,52 @@ Low-power, high-precision piezoresistive absolute pressure sensor. 260–1260 hP
 
 ## ODR and averaging
 
-| ODR[3:0] | Rate | AVG[2:0] | Samples |
-|----------|------|----------|---------|
-| `0000` | Power-down / one-shot | `000` | 4 |
-| `0001` | 1 Hz | `001` | 8 |
-| `0010` | 4 Hz | `010` | 16 |
-| `0011` | 10 Hz | `011` | 32 |
-| `0100` | 25 Hz | `100` | 64 |
-| `0101` | 50 Hz | `101` | 128 |
-| `0110` | 75 Hz | `111` | 512 |
-| `0111` | 100 Hz | | |
-| `1xxx` | 200 Hz | | |
+| ODR[3:0] | Rate |
+|----------|------|
+| `0000` | Power-down / one-shot |
+| `0001` | 1 Hz |
+| `0010` | 4 Hz |
+| `0011` | 10 Hz |
+| `0100` | 25 Hz |
+| `0101` | 50 Hz |
+| `0110` | 75 Hz |
+| `0111` | 100 Hz |
+| `1xxx` | 200 Hz |
+
+| AVG[2:0] | Samples averaged |
+|----------|-------------------|
+| `000` | 4 |
+| `001` | 8 |
+| `010` | 16 |
+| `011` | 32 |
+| `100` | 64 |
+| `101` | 128 |
+| `111` | 512 |
 
 ## Quick start
 
-**Python (MicroPython)**
+**Python (MicroPython/CircuitPython/Linux)**
 ```python
-from machine import I2C, Pin
-from periph.transport.i2c_micropython import I2CTransport
-from periph.chips.pressure.lps22df import Lps22dfMinimal
+from periph.connection.i2c_auto import I2CConnection
+from periph.chips.pressure.lps22df import LPS22DFMinimal
 
-i2c = I2C(0, sda=Pin(8), scl=Pin(9), freq=400_000)
-transport = I2CTransport(i2c, 0x5C)
-sensor = Lps22dfMinimal(transport)
-print(sensor.pressure(), "Pa")
-print(sensor.temperature(), "°C")
+connection = I2CConnection(0x5C)
+lps = LPS22DFMinimal(connection)
+print(lps.pressure(), "Pa")
+print(lps.temperature(), "°C")
 ```
 
 **C++ (Arduino)**
 ```cpp
 #include <Wire.h>
-#include "I2CTransport.h"
+#include "I2CConnection.h"
 #include "LPS22DF.h"
 
-Wire.begin(8, 9, 400000);
-I2CTransport transport(Wire, 0x5C);
-Lps22dfMinimal sensor(transport);
-sensor.begin();
-Serial.println(sensor.pressure());
-Serial.println(sensor.temperature());
+Wire.begin(SDA, SCL, 400000);
+I2CConnection connection(Wire, 0x5C);
+LPS22DFMinimal lps(connection);
+Serial.println(lps.pressure());
+Serial.println(lps.temperature());
 ```
 
 **Rust**
@@ -72,13 +79,32 @@ use linux_embedded_hal::I2cdev;
 use periph::chips::pressure::Lps22dfMinimal;
 
 let dev = I2cdev::new("/dev/i2c-1").unwrap();
-let mut sensor = Lps22dfMinimal::new(dev, 0x5C).unwrap();
-println!("{} Pa", sensor.pressure().unwrap());
-println!("{} °C", sensor.temperature().unwrap());
+let mut lps = Lps22dfMinimal::new(dev, 0x5C, false).unwrap();
+println!("{} Pa", lps.pressure().unwrap());
+println!("{} °C", lps.temperature().unwrap());
+```
+
+**Go**
+```go
+conn, _ := connection.NewI2CConnection(1, 0x5C, nil, nil)
+chip, _ := pressure.NewLPS22DFMinimal(conn, false)
+p, _ := chip.Pressure()
+t, _ := chip.Temperature()
+```
+
+**JVM (Java)**
+```java
+import it.uhde.periph.connection.I2CConnection;
+import it.uhde.periph.chips.pressure.Lps22dfMinimal;
+
+var connection = new I2CConnection(1, 0x5C);
+var lps = new Lps22dfMinimal(connection);
+System.out.println(lps.pressure());
+System.out.println(lps.temperature());
 ```
 
 ## Platform support
 
-| Python | C++ | Node.js | Node-RED | Rust | JVM |
-|:------:|:---:|:-------:|:--------:|:----:|:---:|
-| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
+|:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
