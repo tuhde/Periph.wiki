@@ -6,6 +6,7 @@
 | [[AD7705]] | `adc_dac` | SPI | 2-channel, 16-bit sigma-delta ADC, programmable gain 1–128, self-/system-calibration, fully external reference |
 | [[AD7706]] | `adc_dac` | SPI | 3-channel pseudo-differential (shared COMMON), 16-bit sigma-delta ADC, programmable gain 1–128, self-/system-calibration, fully external reference |
 | [[ADXL345]] | `accelerometer` | I²C, SPI | 3-axis MEMS accelerometer, ±2–±16 g, 13-bit, 32-level FIFO, tap/activity/free-fall detection |
+| [[ADXL362]] | `accelerometer` | SPI | Ultralow-power 3-axis MEMS accelerometer, ±2–±8 g, 12-bit, 512-sample FIFO, 270 nA autonomous wake-up mode |
 | [[AHT21]] | `environmental` | I²C | Calibrated temperature + humidity, fixed 0x38, command-based protocol |
 | [[APA102]] | `led` | SPI | Addressable RGB LED, 32-bit per pixel, 5-bit hardware brightness, BGR wire order, 2-wire synchronous SPI |
 | [[APDS-9930]] | `light` | I²C | Digital ambient light (dual-channel, IR-compensated) and proximity sensor, factory-calibrated to 100 mm, fixed 0x39 |

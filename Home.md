@@ -22,6 +22,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[AD7705]] | ADC (2-channel, 16-bit sigma-delta) | SPI | | | | | | | | |
 | [[AD7706]] | ADC (3-channel, 16-bit sigma-delta) | SPI | | | | | | | | |
 | [[ADXL345]] | Accelerometer | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[ADXL362]] | Accelerometer | SPI | | | | | | | | |
 | [[AHT21]] | Temperature/humidity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[APA102]] | LED (RGB) | SPI | | | | | | | | |
 | [[APDS-9930]] | Ambient light/proximity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
