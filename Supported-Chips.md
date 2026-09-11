@@ -13,6 +13,7 @@
 | [[BMP180]] | `pressure` | I²C | Barometric pressure + temperature, 300–1100 hPa |
 | [[BME680]] | `environmental` | I²C | 4-in-1 environmental sensor: temperature, pressure, humidity, and MOx gas resistance; 10-slot heater profile; outputs raw Ω |
 | [[BMP280]] | `pressure` | I²C, SPI | Barometric pressure + temperature, 300–1100 hPa, configurable oversampling ×1–×16, IIR filter |
+| [[BMP384]] | `pressure` | I²C, SPI | High-precision barometric pressure + temperature, 300–1250 hPa, configurable oversampling ×1–×32, IIR filter, FIFO |
 | [[BMP581]] | `pressure` | I²C, SPI | Barometric pressure + temperature, 30–125 kPa, 24-bit, IIR filter, FIFO |
 | [[ENS160]] | `gas` | I²C, SPI | Digital multi-gas sensor: TVOC, eCO2, AQI-UBA (1–5), automatic baseline correction |
 | [[HX711]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells, gain 128/64/32, custom 2-wire protocol |
