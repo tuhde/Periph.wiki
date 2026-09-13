@@ -53,6 +53,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[MCP2515]] | CAN 2.0B controller | SPI | | | | | | | | |
 | [[MPU-6050]] | IMU (6-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MPU-9250]] | IMU (9-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[MPU-9255]] | IMU (9-axis) | I²C, SPI | | | | | | | | |
 | [[NEO-6]] | GNSS / GPS | UART, I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP4725]] | 12-bit DAC | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP4728]] | 12-bit DAC (4-ch) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
