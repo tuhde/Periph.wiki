@@ -52,14 +52,16 @@ Most decoders in this repo stack directly on the built-in `i2c` decoder. A few a
 
 ## Annotations
 
-Every decoder in this repo defines two annotation rows:
+Every decoder in this repo organizes its annotations into up to four rows, always in this order (a row is omitted if the decoder has nothing for it — see `specs/sigrok_annotations.md` for the full convention):
 
 | Row | Contents |
 |---|---|
-| **Data** | One annotation per register write/read (or per pixel/message, for the transport-level decoders), with the register name and decoded value — e.g. `Bus 0x1F40 = 2000.00 mV (2.0000 V)` |
+| **Data** | One annotation per register write/read (or per pixel/message/bit/byte, for the transport-level decoders), with the register name and decoded value — e.g. `Bus 0x1F40 = 2000.00 mV (2.0000 V)`. Some decoders split this into named sub-rows where the protocol has natural substructure (e.g. `Bits`/`Bytes`/`Resets` for NeoPixel). |
+| **Status** | Discrete state/flag content split out of Data so it can be scanned as its own timeline — chip mode, ready/busy, error/overflow flags — on decoders where that's meaningful (not every chip has one). |
+| **Timing** | Start/end (or single-span) markers backing this chip's HIL-conformance timing checks (see the [[Testing]] page) — e.g. a wake-from-power-down or measurement-trigger marker. Only present on chips with at least one conformance-checked timing constraint. |
 | **Warnings** | Malformed transactions: unknown register addresses, wrong read/write lengths, invalid protocol sequences |
 
-Each annotation carries both a long and a short string; sigrok picks whichever fits the available pixel width, so a narrow zoom level might show `0x02=2.0V` where a wider one shows the full `Bus 0x1F40 = 2000.00 mV (2.0000 V)`. Zoom in on a transaction (or widen the row) to see the full text, or hover over an annotation block for a tooltip.
+Each annotation carries multiple strings ordered longest to shortest (three or more, for Data/Status/Warnings); sigrok picks whichever fits the available pixel width, so a narrow zoom level might show a 2–8 character abbreviation where a wider one shows the full decoded text. Zoom in on a transaction (or widen the row) to see the full text, or hover over an annotation block for a tooltip. Timing-row markers are the one exception: their longest string always contains a fixed `check_name` token (matched by the conformance checker), so what shrinks at narrow zoom is the human-readable description around that token, not the token itself.
 
 ## Installing decoders
 
