@@ -21,6 +21,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[24AA02UID]] | Memory (EEPROM) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AD7705]] | ADC (2-channel, 16-bit sigma-delta) | SPI | | | | | | | | |
 | [[AD7706]] | ADC (3-channel, 16-bit sigma-delta) | SPI | | | | | | | | |
+| [[ADE7953]] | Power monitor (energy metering) | SPI, I²C, UART | | | | | | | | |
 | [[ADXL345]] | Accelerometer | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ADXL362]] | Accelerometer | SPI | | | | | | | | |
 | [[AHT21]] | Temperature/humidity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

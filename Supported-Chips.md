@@ -5,6 +5,7 @@
 | [[24AA02UID]] | `memory` | I²C | 2 Kbit (256-byte) EEPROM with factory-programmed 32-bit unique serial number, fixed 0x50 |
 | [[AD7705]] | `adc_dac` | SPI | 2-channel, 16-bit sigma-delta ADC, programmable gain 1–128, self-/system-calibration, fully external reference |
 | [[AD7706]] | `adc_dac` | SPI | 3-channel pseudo-differential (shared COMMON), 16-bit sigma-delta ADC, programmable gain 1–128, self-/system-calibration, fully external reference |
+| [[ADE7953]] | `power` | SPI, I²C, UART | Single-phase multifunction metering IC: active/reactive/apparent energy, RMS voltage/current, power factor, neutral-current tamper detection, autodetected transport |
 | [[ADXL345]] | `accelerometer` | I²C, SPI | 3-axis MEMS accelerometer, ±2–±16 g, 13-bit, 32-level FIFO, tap/activity/free-fall detection |
 | [[ADXL362]] | `accelerometer` | SPI | Ultralow-power 3-axis MEMS accelerometer, ±2–±8 g, 12-bit, 512-sample FIFO, 270 nA autonomous wake-up mode |
 | [[AHT21]] | `environmental` | I²C | Calibrated temperature + humidity, fixed 0x38, command-based protocol |
