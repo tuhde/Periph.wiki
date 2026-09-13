@@ -37,7 +37,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[DHT11]] | Temperature/humidity (single-wire) | DHTxx | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ENS160]] | Gas (multi-gas AQI) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[HMC5883L]] | Magnetometer | I²C | | | | | | | | |
-| [[HX710A]] | 24-bit ADC (load cell + temp) | GPIO bit-bang | | | | | | | | |
+| [[HX710A]] | 24-bit ADC (load cell + temp) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | ✓ |
 | [[HX710B]] | 24-bit ADC (load cell + battery-diff) | GPIO bit-bang | | | | | | | | |
 | [[HX711]] | 24-bit ADC (load cell) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | ✓ |
 | [[INA219]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
