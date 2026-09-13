@@ -64,6 +64,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[RDA5807M]] | FM radio tuner | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[RFM9x]] | LoRa transceiver | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | | ✓ | ✓ |
 | [[SK6812RGBW]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[TPIC6B595]] | IO expander (8-bit, power/shift register) | SiPo | | | | | | | | |
 | [[WS2812B]] | LED (RGB) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[WS2814]] | LED (RGBW) | NeoPixel | | | | | | | | |
 
@@ -80,6 +81,7 @@ More chips are tracked in the [open issues](https://github.com/tuhde/Periph/issu
 | UART (+ RS-485 variant) | Implemented |
 | HX711 (2-wire bit-bang) | Implemented |
 | DHTxx (single-wire bit-bang) | Implemented |
+| SiPo (serial-in, parallel-out shift register) | Implemented |
 
 ## Quick start
 
