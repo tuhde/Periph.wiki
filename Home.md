@@ -66,7 +66,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[SK6812RGBW]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[TPIC6B595]] | IO expander (8-bit, power/shift register) | SiPo | | | | | | | | |
 | [[WS2812B]] | LED (RGB) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[WS2814]] | LED (RGBW) | NeoPixel | | | | | | | | |
+| [[WS2814]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 More chips are tracked in the [open issues](https://github.com/tuhde/Periph/issues).
 
