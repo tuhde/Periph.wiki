@@ -38,9 +38,9 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[DHT11]] | Temperature/humidity (single-wire) | DHTxx | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ENS160]] | Gas (multi-gas AQI) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[HMC5883L]] | Magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[HX710A]] | 24-bit ADC (load cell + temp) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | [^jvm-hx71x] | ✓ |
-| [[HX710B]] | 24-bit ADC (load cell + battery-diff) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | [^jvm-hx71x] | ✓ |
-| [[HX711]] | 24-bit ADC (load cell) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | [^jvm-hx71x] | ✓ |
+| [[HX710A]] | 24-bit ADC (load cell + temp) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |
+| [[HX710B]] | 24-bit ADC (load cell + battery-diff) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |
+| [[HX711]] | 24-bit ADC (load cell) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |
 | [[INA219]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[INA226]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[INA3221]] | Power monitor (3-ch) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -69,7 +69,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[WS2812B]] | LED (RGB) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[WS2814]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
-[^jvm-hx71x]: Not implemented on JVM. `specs/transport_hx711.md` (the shared HX711 bit-bang transport used by HX710A, HX710B, and HX711) has no JVM row in its Interface Contract / Configuration Parameters — there is no `HX711Connection` equivalent for the JVM target. The transport's timing constraints (PD_SCK high time capped at 50 µs, or the chip misreads the pulse as a power-down command) are tight enough that extending it to JVM needs its own sysfs/FFM bit-bang implementation and verification, which hasn't been done yet. Extending the transport spec to cover JVM is tracked as future work; until then, HX710A/HX710B/HX711 stay JVM-unimplemented by design, not by oversight.
+†: Not implemented on JVM. `specs/transport_hx711.md` (the shared HX711 bit-bang transport used by HX710A, HX710B, and HX711) has no JVM row in its Interface Contract / Configuration Parameters — there is no `HX711Connection` equivalent for the JVM target. The transport's timing constraints (PD_SCK high time capped at 50 µs, or the chip misreads the pulse as a power-down command) are tight enough that extending it to JVM needs its own sysfs/FFM bit-bang implementation and verification, which hasn't been done yet. Extending the transport spec to cover JVM is tracked as future work; until then, HX710A/HX710B/HX711 stay JVM-unimplemented by design, not by oversight.
 
 More chips are tracked in the [open issues](https://github.com/tuhde/Periph/issues).
 
