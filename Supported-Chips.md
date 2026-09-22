@@ -21,6 +21,7 @@
 | [[BMP384]] | `pressure` | I²C, SPI | High-precision barometric pressure + temperature, 300–1250 hPa, configurable oversampling ×1–×32, IIR filter, FIFO |
 | [[BMP581]] | `pressure` | I²C, SPI | Barometric pressure + temperature, 30–125 kPa, 24-bit, IIR filter, FIFO |
 | [[DHT11]] | `humidity` | DHTxx | Low-cost temperature + humidity, single-wire protocol, ±2 °C / ±5 %RH, 2 s min sampling interval |
+| [[DS3231]] | `rtc` | I²C | Extremely accurate RTC with integrated TCXO/crystal, ±2 ppm (±3.5 ppm industrial), 2 alarms, digital temp sensor, fixed 0x68 |
 | [[ENS160]] | `gas` | I²C, SPI | Digital multi-gas sensor: TVOC, eCO2, AQI-UBA (1–5), automatic baseline correction |
 | [[HX710A]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells with built-in temperature sensor, fixed gain 128, HX711 2-wire protocol |
 | [[HX710B]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells with DVDD−AVDD battery-voltage-difference detection, fixed gain 128, HX711 2-wire protocol |
