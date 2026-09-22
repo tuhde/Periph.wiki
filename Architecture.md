@@ -20,8 +20,10 @@ python/
       <category>/       # One module per chip
   examples/
     <category>/<chip>/  # minimal.py, complete.py, demo.py
-  uiflow/
-    <category>/<chip>/  # <chip>.json + one .py per block — M5Stack UIFlow 2 Blockly custom blocks
+  uiflow1/
+    <category>/<chip>/  # <chip>.json + one .py per block + generated <chip>.m5b — M5Stack UIFlow 1 Blockly custom blocks
+  uiflow2/
+    <category>/<chip>/  # <Chip>.py (annotated wrapper class) + <Chip>.m5b2 — M5Stack UIFlow 2 native custom blocks
   tests/
 cpp/
   src/
@@ -155,7 +157,7 @@ from periph.connection.i2c_circuitpython import I2CConnection  # busio.I2C
 from periph.connection.i2c_linux         import I2CConnection  # /dev/i2c-N via smbus2
 ```
 
-UIFlow 2 blocks ([[UIFlow-2]]) are not a fourth connection implementation — the generated code calls the same `periph.connection.<transport>_auto` factories, which resolve to the MicroPython classes above on M5Stack hardware.
+UIFlow 1 blocks ([[UIFlow-1]]) and UIFlow 2 blocks ([[UIFlow-2]]) are not a fourth connection implementation — the generated/wrapper code calls the same `periph.connection.<transport>_auto` factories, which resolve to the MicroPython classes above on M5Stack hardware.
 
 **C++**
 ```cpp

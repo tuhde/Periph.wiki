@@ -6,7 +6,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 
 | Language | Platforms |
 |----------|-----------|
-| **Python** | MicroPython, CircuitPython, Linux (`/dev/i2c-N` via `smbus2`), M5Stack UIFlow 2 (Blockly custom blocks) |
+| **Python** | MicroPython, CircuitPython, Linux (`/dev/i2c-N` via `smbus2`), M5Stack UIFlow 1 and UIFlow 2 (Blockly custom blocks) |
 | **C++** | Arduino, Linux GCC, Zephyr RTOS, ESP-IDF, Raspberry Pi Pico SDK |
 | **Node.js / Node-RED** | Linux, any Node.js host |
 | **Rust** | Linux (`linux-embedded-hal`), any `embedded-hal` target |
@@ -19,17 +19,17 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | Chip | Category | Transports | Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
 |------|----------|------------|:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
 | [[24AA02UID]] | Memory (EEPROM) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[AD7705]] | ADC (2-channel, 16-bit sigma-delta) | SPI | | | | | | | | |
-| [[AD7706]] | ADC (3-channel, 16-bit sigma-delta) | SPI | | | | | | | | |
-| [[ADE7953]] | Power monitor (energy metering) | SPI, I²C, UART | | | | | | | | |
+| [[AD7705]] | ADC (2-channel, 16-bit sigma-delta) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[AD7706]] | ADC (3-channel, 16-bit sigma-delta) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[ADE7953]] | Power monitor (energy metering) | SPI, I²C, UART | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ADXL345]] | Accelerometer | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[ADXL362]] | Accelerometer | SPI | | | | | | | | |
+| [[ADXL362]] | Accelerometer | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AHT21]] | Temperature/humidity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[APA102]] | LED (RGB) | SPI | | | | | | | | |
+| [[APA102]] | LED (RGB) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[APDS-9930]] | Ambient light/proximity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[APDS9960]] | Proximity/ALS/gesture | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AS5600]] | Magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[BMP085]] | Pressure | I²C | | | | | | | | |
+| [[BMP085]] | Pressure | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BME280]] | Environmental (T/P/H) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMP180]] | Pressure | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BME680]] | Environmental (T/P/H/gas) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -37,36 +37,39 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[BMP384]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[DHT11]] | Temperature/humidity (single-wire) | DHTxx | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ENS160]] | Gas (multi-gas AQI) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[HMC5883L]] | Magnetometer | I²C | | | | | | | | |
-| [[HX710A]] | 24-bit ADC (load cell + temp) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | ✓ |
-| [[HX710B]] | 24-bit ADC (load cell + battery-diff) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | ✓ |
-| [[HX711]] | 24-bit ADC (load cell) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | | ✓ |
+| [[HMC5883L]] | Magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[HX710A]] | 24-bit ADC (load cell + temp) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | [^jvm-hx71x] | ✓ |
+| [[HX710B]] | 24-bit ADC (load cell + battery-diff) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | [^jvm-hx71x] | ✓ |
+| [[HX711]] | 24-bit ADC (load cell) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | [^jvm-hx71x] | ✓ |
 | [[INA219]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[INA226]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[INA3221]] | Power monitor (3-ch) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[L3G4200D]] | Gyroscope | I²C, SPI | | | | | | | | |
-| [[L3GD20H]] | Gyroscope | I²C, SPI | | | | | | | | |
+| [[L3G4200D]] | Gyroscope | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[L3GD20H]] | Gyroscope | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[LPS22DF]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[LPS28DFW]] | Pressure | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[LPS33HW]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP23017]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MFRC522]] | RFID/NFC (MIFARE, NTAG) | SPI, I²C, UART | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[MCP2515]] | CAN 2.0B controller | SPI | | | | | | | | |
+| [[MCP2515]] | CAN 2.0B controller | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MPU-6050]] | IMU (6-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MPU-9250]] | IMU (9-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[MPU-9255]] | IMU (9-axis) | I²C, SPI | | | | | | | | |
+| [[MPU-9255]] | IMU (9-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[NEO-6]] | GNSS / GPS | UART, I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP4725]] | 12-bit DAC | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP4728]] | 12-bit DAC (4-ch) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8574]] | IO expander (8-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8575]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8576]] | LCD segment driver (40×4) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[PCF8591]] | ADC/DAC (8-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[RDA5807M]] | FM radio tuner | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[RFM9x]] | LoRa transceiver | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | | ✓ | ✓ |
+| [[RFM9x]] | LoRa transceiver | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SK6812RGBW]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[TPIC6B595]] | IO expander (8-bit, power/shift register) | SiPo | | | | | | | | |
+| [[TPIC6B595]] | IO expander (8-bit, power/shift register) | SiPo | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[WS2812B]] | LED (RGB) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[WS2814]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+
+[^jvm-hx71x]: Not implemented on JVM. `specs/transport_hx711.md` (the shared HX711 bit-bang transport used by HX710A, HX710B, and HX711) has no JVM row in its Interface Contract / Configuration Parameters — there is no `HX711Connection` equivalent for the JVM target. The transport's timing constraints (PD_SCK high time capped at 50 µs, or the chip misreads the pulse as a power-down command) are tight enough that extending it to JVM needs its own sysfs/FFM bit-bang implementation and verification, which hasn't been done yet. Extending the transport spec to cover JVM is tracked as future work; until then, HX710A/HX710B/HX711 stay JVM-unimplemented by design, not by oversight.
 
 More chips are tracked in the [open issues](https://github.com/tuhde/Periph/issues).
 
@@ -156,7 +159,8 @@ fmt.Printf("%.3f V\n", v)
 
 - [[Architecture]] — repo layout, Minimal/Full pattern, connection abstraction
 - [[Transports]] — I²C, SPI, SMBus, NeoPixel details
-- [[UIFlow-2]] — M5Stack UIFlow 2 Blockly custom blocks
+- [[UIFlow-1]] — M5Stack UIFlow 1 Blockly custom blocks (`.m5b`, generated)
+- [[UIFlow-2]] — M5Stack UIFlow 2 Blockly custom blocks (`.m5b2`, hand-built)
 - [[Supported-Chips]] — per-chip details, address tables, conversion formulas
 - [[Adding-a-Chip]] — workflow for adding a new chip driver
 - [[Testing]] — per-platform test runners and hardware setup

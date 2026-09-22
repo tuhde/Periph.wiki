@@ -1,6 +1,6 @@
 # Sigrok
 
-Every chip and transport in this repo that talks a sniffable bus (I²C, UART, or raw single-wire timing) has a matching [sigrok](https://sigrok.org) protocol decoder in `sigrok/<chip>/`. A decoder doesn't capture anything itself — it sits on top of a logic-analyzer capture (or a built-in sigrok decoder) and turns raw bus traffic into labeled annotations: register names, decoded field values, and computed measurements in SI units.
+Every chip and transport in this repo that talks a sniffable bus (I²C, SPI, UART, or raw logic/single-wire timing) has a matching [sigrok](https://sigrok.org) protocol decoder in `sigrok/<chip>/`. A decoder doesn't capture anything itself — it sits on top of a logic-analyzer capture (or a built-in sigrok decoder) and turns raw bus traffic into labeled annotations: register names, decoded field values, and computed measurements in SI units.
 
 This page covers how to load and use these decoders in both PulseView (GUI) and sigrok-cli. For how a decoder is *implemented*, see `AGENTS.md` in the repo root.
 
@@ -10,45 +10,87 @@ sigrok decoders compose in layers. Each decoder declares an `inputs` type it con
 
 ```
 raw channels → i2c (built into sigrok) → ina226        → annotations
+raw channels → spi (built into sigrok) → mcp2515        → annotations
 raw channels → uart (built into sigrok) → neo6          → annotations
+raw channels → logic (raw)              → hx711          → annotations
 raw channels → neopixel (this repo)     → ws2812b        → annotations
                                          → sk6812rgbw     → annotations
+raw channels → logic (raw)              → sipo (this repo) → tpic6b595 → annotations
 ```
 
-Most decoders in this repo stack directly on the built-in `i2c` decoder. A few are different:
+Most decoders in this repo stack directly on the built-in `i2c` or `spi` decoder. A few are different:
 
 - **`neo6`** stacks on the built-in `uart` decoder (the NEO-6 speaks NMEA/UBX over a serial line).
-- **`hx711`** decodes raw `logic` channels directly — HX711 uses a custom 2-wire clock/data protocol, not I²C.
-- **`neopixel`** also decodes raw `logic` channels (single-wire NZR bit timing) and outputs a `neopixel` byte stream. `ws2812b` and `sk6812rgbw` then stack on top of *that* — a three-level stack for LED captures.
+- **`hx710a`, `hx710b`, `hx711`, `dhtxx`** decode raw `logic` channels directly — each uses a custom
+  clock/data or single-wire bit-timing protocol, not I²C or SPI.
+- **`neopixel`** also decodes raw `logic` channels (single-wire NZR bit timing) and outputs a `neopixel`
+  byte stream. `ws2812b`, `sk6812rgbw`, and `ws2814` then stack on top of *that* — a three-level stack for
+  LED captures.
+- **`sipo`** likewise decodes raw `logic` channels (generic serial-in/parallel-out clock/data/latch timing)
+  and `tpic6b595` stacks on top of it — the same two-level pattern as `neopixel`.
+- **`dhtxx`** is a shared single-wire decoder for the whole DHT-family; [[DHT11]] stacks on it (analogous to
+  `neopixel`/`sipo`) rather than having its own base-level decoder.
 
 ## Available decoders
 
 | Decoder | Stacks on | Chip |
 |---|---|---|
 | `24aa02uid` | `i2c` | [[24AA02UID]] |
+| `ad7705` | `spi` | [[AD7705]] |
+| `ad7706` | `spi` | [[AD7706]] |
+| `ade7953` | `i2c` | [[ADE7953]] |
+| `adxl345` | `i2c` | [[ADXL345]] |
+| `adxl362` | `spi` | [[ADXL362]] |
 | `aht21` | `i2c` | [[AHT21]] |
+| `apa102` | `spi` | [[APA102]] |
+| `apds9930` | `i2c` | [[APDS-9930]] |
 | `apds9960` | `i2c` | [[APDS9960]] |
 | `as5600` | `i2c` | [[AS5600]] |
 | `bme280` | `i2c` | [[BME280]] |
 | `bme680` | `i2c` | [[BME680]] |
+| `bmp085` | `i2c` | [[BMP085]] |
 | `bmp180` | `i2c` | [[BMP180]] |
 | `bmp280` | `i2c` | [[BMP280]] |
+| `bmp384` | `i2c` | [[BMP384]] |
+| `bmp581` | `i2c` | [[BMP581]] |
+| `dhtxx` | `logic` (raw) | shared single-wire decoder used by [[DHT11]]; not chip-specific by itself |
 | `ens160` | `i2c` | [[ENS160]] |
+| `hmc5883l` | `i2c` | [[HMC5883L]] |
+| `hx710a` | `logic` (raw) | [[HX710A]] |
+| `hx710b` | `logic` (raw) | [[HX710B]] |
 | `hx711` | `logic` (raw) | [[HX711]] |
 | `ina219` | `i2c` | [[INA219]] |
 | `ina226` | `i2c` | [[INA226]] |
 | `ina3221` | `i2c` | [[INA3221]] |
+| `l3g4200d` | `i2c` | [[L3G4200D]] — decoder source lives at `sigrok/gyroscope/l3g4200d/`, not flat under `sigrok/` like every other decoder; point your search path at `sigrok/gyroscope/` to load it |
+| `l3gd20h` | `i2c` or `spi` | [[L3GD20H]] |
+| `lps22df` | `i2c` | [[LPS22DF]] |
+| `lps28dfw` | `i2c` | [[LPS28DFW]] |
+| `lps33hw` | `i2c` | [[LPS33HW]] |
 | `mcp23017` | `i2c` | [[MCP23017]] |
+| `mcp2515` | `spi` | [[MCP2515]] |
 | `mcp4725` | `i2c` | [[MCP4725]] |
 | `mcp4728` | `i2c` | [[MCP4728]] |
-| `mpu6050` | `i2c` | [[MPU-6050]] |
+| `mfrc522` | `spi` | [[MFRC522]] |
+| `mpr121` | `i2c` | [[MPR121]] |
+| `mpu6050` | `i2c` | [[MPU6050\|MPU-6050]] |
+| `mpu9250` | `i2c` | [[MPU9250\|MPU-9250]] |
+| `mpu9255` | `i2c` | [[MPU9255\|MPU-9255]] |
 | `neo6` | `uart` | [[NEO-6]] |
-| `neopixel` | `logic` (raw) | bit-timing decoder shared by `ws2812b` / `sk6812rgbw`; not chip-specific |
+| `neopixel` | `logic` (raw) | bit-timing decoder shared by `ws2812b` / `sk6812rgbw` / `ws2814`; not chip-specific |
 | `pcf8574` | `i2c` | [[PCF8574]] |
 | `pcf8575` | `i2c` | [[PCF8575]] |
-| `pcf8576` | `i2c` | PCF8576 (40×4 LCD driver) |
+| `pcf8576` | `i2c` | [[PCF8576]] |
+| `pcf8591` | `i2c` | [[PCF8591]] |
+| `rda5807m` | `i2c` | [[RDA5807M]] |
+| `rfm9x` | `spi` | [[RFM9x]] |
+| `sipo` | `logic` (raw) | generic shift-register bit-timing decoder shared by `tpic6b595`; not chip-specific |
 | `sk6812rgbw` | `neopixel` | [[SK6812RGBW]] |
+| `tpic6b595` | `sipo` | [[TPIC6B595]] |
 | `ws2812b` | `neopixel` | [[WS2812B]] |
+| `ws2814` | `neopixel` | [[WS2814]] |
+
+Every chip with a spec has a matching decoder — there are currently no gaps.
 
 ## Annotations
 
@@ -71,8 +113,8 @@ Neither PulseView nor sigrok-cli ship these decoders — both need to be told wh
 
 1. **Preferences → Decoders** → add the absolute path to this repo's `sigrok/` directory to the search paths list, then restart PulseView.
 2. Open a capture — either **File → Open** on a real `.sr` file, or one of the sessions committed under `sigrok/tests/<chip>/` in this repo, or start a live capture from **Device**.
-3. Add the base decoder first via the **Decoders** menu (the "+" icon): search for `I2C`, `UART`, or leave raw channels as `Logic` (for `hx711`/`neopixel` captures), and assign the SCL/SDA (or TX/RX, or data-line) channels.
-4. Add the chip decoder: search for it by name (e.g. `INA226`) — PulseView offers to stack it on the matching row automatically. For the LED chips, add `NeoPixel` first, then stack `WS2812B` or `SK6812RGBW` on top of it.
+3. Add the base decoder first via the **Decoders** menu (the "+" icon): search for `I2C`, `SPI`, `UART`, or leave raw channels as `Logic` (for `hx711`/`hx710a`/`hx710b`/`dhtxx`/`neopixel`/`sipo` captures), and assign the SCL/SDA (or MOSI/MISO/CLK/CS, or TX/RX, or data-line) channels.
+4. Add the chip decoder: search for it by name (e.g. `INA226`) — PulseView offers to stack it on the matching row automatically. For the LED chips, add `NeoPixel` first, then stack `WS2812B`, `SK6812RGBW`, or `WS2814` on top of it. For TPIC6B595, add `SIPO` first, then stack `TPIC6B595` on top of it.
 5. Decoded transactions appear as colored blocks in a new row under the decoder they stack on. Right-click a row to toggle visibility of individual annotation classes (e.g. hide `Warnings`) or to export its annotations to a text file for analysis outside PulseView.
 
 ### sigrok-cli

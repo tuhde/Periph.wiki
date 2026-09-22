@@ -1,0 +1,149 @@
+# UIFlow 1
+
+Blockly custom-block definitions that wrap Periph's MicroPython chip drivers for
+[M5Stack UIFlow 1](http://block-maker.m5stack.com/) and its Block Maker. Each supported chip gets its own
+folder under `python/uiflow1/<category>/<chip>/` containing a `<chip>.json` manifest, one MicroPython file
+per block, and a generated `<chip>.m5b` — the importable block package — following the format used by the
+UIFlow Block Maker and the community
+[uiflow-custom-block-generator](https://github.com/3110/uiflow-custom-block-generator) ("3110") tool.
+
+> **Not the same format as UIFlow 2.** M5Stack's current UIFlow 2 web IDE (uiflow2.m5stack.com) has its
+> own native custom-block format, `.m5b2`, which is structurally different from `.m5b` — see [[UIFlow-2]].
+> The two formats don't interoperate: a `.m5b` does not work in the UIFlow 2 app and a `.m5b2` does not
+> work in UIFlow 1. Both are mandatory, non-optional deliverables for every chip.
+
+The `.m5b` files are committed to the repo — download one and import it straight into UIFlow 1, no local
+Python tooling required (see [Using these blocks](#using-these-blocks) below). They're deterministic
+(byte-for-byte reproducible from their manifest and block files) and regenerated via
+[`python/uiflow1/generate.sh`](https://github.com/tuhde/Periph/blob/main/python/uiflow1/generate.sh), which
+CI runs in `--check` mode to catch anyone forgetting to regenerate after an edit.
+
+> UIFlow 1 is not a fourth Python target alongside MicroPython, CircuitPython, and Linux — see [[Architecture]].
+> The generated block code calls the same `periph.connection.<transport>_auto` factories as any other
+> MicroPython program; on UIFlow 1 hardware these resolve to the platform's `machine` module.
+
+## Layout
+
+```
+python/uiflow1/
+  generate.sh                  # regenerates every <chip>.m5b; --check verifies they're up to date (CI runs this)
+  <category>/
+    <chip>/
+      <chip>.json               # category, color, and block/param definitions
+      <chip>_init.py            # execute block: opens the connection and constructs the driver
+      <chip>_read_<value>.py    # value block(s): return one reading each
+      <chip>.m5b                 # generated — importable UIFlow 1 block package
+```
+
+The manifest is named `<chip>.json`, not `blocks.json` — the generator names its output `.m5b` after the
+manifest's filename, so a shared generic name would silently overwrite one chip's output with another's
+if you batch-generate more than one into the same directory.
+
+All blocks share the `Periph` category and the `#C084FC` color, matching the palette already used by the
+Node-RED nodes and UIFlow 2 blocks so Periph-backed tooling looks consistent across integrations.
+
+Each `<chip>_init` block constructs the driver via the matching `periph.connection.<transport>_auto` factory
+(`i2c_auto`, `spi_auto`, `uart_auto`, `hx711_auto`, `dhtxx_auto`, or `neopixel_auto` — whichever transport the
+chip uses; these all resolve to the platform's `machine` module) and stores it in a module-level global
+(e.g. `_periph_aht21`) that the chip's other blocks reference. Place the init block once, before any other
+block for that chip, in your flow — matching how M5Stack's own device blocks work.
+
+Value blocks call whichever `*Full`-class getter returns a single value, so each block plugs directly into
+a number/string slot elsewhere in the flow rather than returning a dict. Execute blocks (setting a DAC
+voltage, writing an LED pixel, writing an expander pin, …) call the matching `*Full`-class setter with its
+real arguments. Every wrapped method already exists on the underlying driver in
+`python/periph/chips/<category>/<chip>.py` — the blocks add no new logic.
+
+## Supported chips
+
+| Chip | Category | Blocks |
+|------|----------|--------|
+| [[ADXL345]] | `accelerometer` | init, x, y, z |
+| [[ADXL362]] | `accelerometer` | init, awake, set_range, soft_reset, temperature, x, y, z |
+| [[AD7705]] | `adc_dac` | init, configure, get/set_gain_calibration, get/set_offset_calibration, read_raw, read_voltage, reset, self_calibrate, standby, system_calibrate_full, system_calibrate_zero, wakeup |
+| [[AD7706]] | `adc_dac` | init, configure, get/set_gain_calibration, get/set_offset_calibration, read_raw, read_voltage, reset, self_calibrate, standby, system_calibrate_full, system_calibrate_zero, wakeup |
+| [[HX710A]] | `adc_dac` | init, get_offset, get_scale, is_ready, power_down, power_up, read_average, read_raw, read_temperature_raw, read_weight, set_rate, set_scale, tare |
+| [[HX710B]] | `adc_dac` | init, get_offset, get_scale, is_ready, power_down, power_up, read_average, read_raw, read_supply_diff_raw, read_weight, set_rate, set_scale, tare |
+| [[HX711]] | `adc_dac` | init, read_raw, read_weight, set_scale, tare |
+| [[MCP4725]] | `adc_dac` | init, set_raw, set_voltage |
+| [[MCP4728]] | `adc_dac` | init, set_all, set_raw, set_voltage |
+| [[PCF8591]] | `adc_dac` | init, read_channel, read_channel_voltage, set_dac_voltage |
+| [[MCP2515]] | `comms` | init, read_errors, recv, reset, send, set_filter, set_mask, set_mode, set_one_shot |
+| [[RDA5807M]] | `comms` | init, frequency, mute, seek, set_frequency, set_volume |
+| [[RFM9x]] | `comms` | init, configure, last_packet_rssi, last_packet_snr, receive, send, set_tx_power, sleep |
+| [[PCF8576]] | `display` | init, clear, set_digit |
+| [[AHT21]] | `environmental` | init, read_humidity, read_temperature |
+| [[BME280]] | `environmental` | init, humidity, pressure, temperature |
+| [[BME680]] | `environmental` | init, gas_resistance, humidity, pressure, temperature |
+| [[ENS160]] | `gas` | init, read_aqi, read_eco2, read_tvoc |
+| [[NEO-6]] | `gnss` | init, altitude, latitude, longitude, update |
+| [[L3G4200D]] | `gyroscope` | init, data_ready, fifo_samples, read_angular_rate, read_temperature, status, who_am_i |
+| [[L3GD20H]] | `gyroscope` | init, configure, configure_fifo, configure_hp_filter, data_ready, enable_fifo, enable_hp_filter, fifo_level, gyro, gyro_raw, read_fifo, set_power_mode, temperature |
+| [[DHT11]] | `humidity` | init, read_humidity, read_temperature |
+| [[MPU6050|MPU-6050]] | `imu` | init, accel_x/y/z, data_ready, gyro_x/y/z, temperature |
+| [[MPU9250|MPU-9250]] | `imu` | init, accel_x/y/z, data_ready, gyro_x/y/z, temperature |
+| [[MPU9255|MPU-9255]] | `imu` | init, accel_x/y/z, data_ready, gyro_x/y/z, temperature |
+| [[MCP23017]] | `io_expander` | init, read_pin, set_pin_mode, write_pin |
+| [[PCF8574]] | `io_expander` | init, read_pin, set_pin_mode, write_pin |
+| [[PCF8575]] | `io_expander` | init, read_pin, set_pin_mode, write_pin |
+| [[TPIC6B595]] | `io_expander` | init, clear, fill, off, set_output_enable, write_all, write_pin, write_port |
+| [[APA102]] | `led` | init, brightness, fill, fill_hsv, off, rotate, set_brightness, set_pixel, show |
+| [[SK6812RGBW]] | `led` | init, fill, off, set_pixel, show |
+| [[WS2812B]] | `led` | init, fill, off, set_pixel, show |
+| [[WS2814]] | `led` | init, fill, off, set_pixel, show |
+| [[APDS9960]] | `light` | init, color_blue/clear/green/red, enable_proximity, proximity |
+| [[APDS-9930]] | `light` | init, ch0, ch1, clear_interrupt, configure_als, configure_proximity, disable_wait, lux, proximity, set_als_thresholds, set_proximity_offset, set_proximity_thresholds, sleep_after_interrupt |
+| [[AS5600]] | `magnetometer` | init, angle, angle_raw, is_magnet_detected/too_strong/too_weak |
+| [[HMC5883L]] | `magnetometer` | init, configure, data_ready, field_x/y/z, identify_id_a/b/c, self_test_x/y/z, set_gain, set_mode, single_measurement_x/y/z, status |
+| [[24AA02UID]] | `memory` | init, read_byte, read_uid, write_byte |
+| [[MPR121]] | `other` | init, baseline, clear_overcurrent, configure_all_thresholds, configure_debounce, configure_sampling, configure_thresholds, filtered, is_touched, reset, start, stop, touched |
+| [[ADE7953]] | `power` | init, active_energy, active_power, apparent_power, current, current_b, line_frequency, line_period, power_factor, reactive_power, voltage, waveform_sample |
+| [[INA219]] | `power` | init, current, power, shunt_voltage, voltage |
+| [[INA226]] | `power` | init, read_current, read_power, read_voltage |
+| [[INA3221]] | `power` | init, read_current, read_power, read_voltage (each takes a channel param) |
+| [[BMP085]] | `pressure` | init, read_altitude, read_pressure, read_temperature |
+| [[BMP180]] | `pressure` | init, read_altitude, read_pressure, read_temperature |
+| [[BMP280]] | `pressure` | init, read_altitude, read_pressure, read_temperature |
+| [[BMP384]] | `pressure` | init, read_altitude, read_pressure, read_temperature |
+| [[BMP581]] | `pressure` | init, read_altitude, read_pressure, read_temperature |
+| [[LPS22DF]] | `pressure` | init, read_altitude, read_pressure, read_temperature |
+| [[LPS28DFW]] | `pressure` | init, configure, read_pressure, read_temperature, set_threshold |
+| [[LPS33HW]] | `pressure` | init, one_shot, read_pressure, read_temperature |
+| [[MFRC522]] | `rfid` | init, is_card_present, read_uid |
+
+Full source (all 52 chips) is in [`python/uiflow1/`](https://github.com/tuhde/Periph/tree/main/python/uiflow1).
+
+## Using these blocks
+
+**Option A — import the committed `.m5b`.** Download a chip's `<chip>.m5b` from
+[`python/uiflow1/`](https://github.com/tuhde/Periph/tree/main/python/uiflow1) (e.g.
+[`environmental/aht21/aht21.m5b`](https://github.com/tuhde/Periph/blob/main/python/uiflow1/environmental/aht21/aht21.m5b))
+and import it into your UIFlow 1 project via **Extension → Import**. No local tooling required.
+
+**Option B — UIFlow Block Maker.** Open [block-maker.m5stack.com](http://block-maker.m5stack.com/), create
+a block using the same `category`/`color`/`params` as the chip's `<chip>.json`, and paste in the matching
+`.py` file's contents for each block's code field.
+
+**Option C — uiflow-custom-block-generator.** Install the generator and point it at a chip's `<chip>.json`
+to reproduce the committed `.m5b` yourself:
+
+```sh
+pip install git+https://github.com/3110/uiflow-custom-block-generator
+python -m uiflow_custom_block_generator python/uiflow1/environmental/aht21/aht21.json
+```
+
+Then import the generated `.m5b` into your UIFlow 1 project via **Extension → Import**.
+
+Either way, the `periph` package must be present on the device's filesystem (or frozen into the firmware)
+for the blocks to import it at runtime.
+
+## Keeping `.m5b` files in sync
+
+`.m5b` output is deterministic — regenerating from an unchanged manifest and block files always produces
+the same bytes. Whenever you add a chip or edit an existing `<chip>.json` / block `.py` file, regenerate
+before committing:
+
+```sh
+python/uiflow1/generate.sh          # regenerates every <chip>.m5b in place
+python/uiflow1/generate.sh --check  # exits 1 if any .m5b is missing or stale (used in CI)
+```

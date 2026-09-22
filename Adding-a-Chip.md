@@ -43,7 +43,7 @@ The spec includes the register map, bit fields, initialization sequence, convers
 Tell OpenCode to process the issue. It will find the "Ready for implementation" comment and:
 
 1. Create a feature branch (`feature/<chipname>`)
-2. Implement all platforms against the spec — Python (MicroPython, CircuitPython, Linux, UIFlow 2 Blockly blocks — see [[UIFlow-2]]), C++ (Arduino, Linux GCC, Zephyr RTOS, ESP-IDF, Raspberry Pi Pico SDK), Node.js, Node-RED, Rust (Linux, ESP32-S3), Go (Linux, TinyGo), JVM (Java, Kotlin, Groovy), and the sigrok protocol decoder — including drivers, examples, and inline documentation
+2. Implement all platforms against the spec — Python (MicroPython, CircuitPython, Linux, UIFlow 1 and UIFlow 2 Blockly blocks — see [[UIFlow-1]] and [[UIFlow-2]]), C++ (Arduino, Linux GCC, Zephyr RTOS, ESP-IDF, Raspberry Pi Pico SDK), Node.js, Node-RED, Rust (Linux, ESP32-S3), Go (Linux, TinyGo), JVM (Java, Kotlin, Groovy), and the sigrok protocol decoder — including drivers, examples, and inline documentation
 3. Write hardware tests for all platforms (Arduino, Linux GCC, Zephyr, ESP-IDF, Pico SDK, MicroPython, CircuitPython, Linux Python, Node.js, Rust Linux, Rust ESP32-S3, Go Linux, Go TinyGo, JVM); commit the sigrok `.sr` capture file
 4. Open a PR — one commit per stage per platform, with every box in the spec's `## Implementation Checklist` ticked
 
