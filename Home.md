@@ -69,6 +69,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[RDA5807M]] | FM radio tuner | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[RFM9x]] | LoRa transceiver | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SK6812RGBW]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[TMP117]] | Temperature (±0.1°C accuracy, RTD replacement) | I²C, SMBus | | | | | | | | |
 | [[TPIC6B595]] | IO expander (8-bit, power/shift register) | SiPo | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[WS2812B]] | LED (RGB) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[WS2814]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

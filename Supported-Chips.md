@@ -53,6 +53,7 @@
 | [[RDA5807M]] | `comms` | I²C | Single-chip FM stereo radio tuner with RDS/RBDS; 50–115 MHz; fixed-pointer I²C protocol |
 | [[RFM9x]] | `comms` | SPI | RFM95/96/97/98W LoRa transceivers (SX1276); 868/915 or 433/470 MHz, up to +20 dBm, −148 dBm sensitivity |
 | [[SK6812RGBW]] | `led` | NeoPixel | Addressable RGBW LED, 32-bit per pixel, single-wire cascade |
+| [[TMP117]] | `temperature` | I²C, SMBus | ±0.1°C max accuracy RTD-replacement digital temperature sensor, 16-bit/0.0078125°C resolution, EEPROM-persisted config/limits, 4 selectable addresses |
 | [[TPIC6B595]] | `io_expander` | SiPo | Power logic 8-bit shift register, 50V/150mA open-drain outputs, cascadable, avalanche-clamped |
 | [[WS2812B]] | `led` | NeoPixel | Addressable RGB LED, 24-bit per pixel, single-wire cascade |
 | [[WS2814]] | `led` | NeoPixel | Addressable RGBW LED, 32-bit per pixel, RGBW wire order, 12 V/24 V supply, dual input |
