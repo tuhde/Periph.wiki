@@ -165,6 +165,7 @@ fmt.Printf("%.3f V\n", v)
 - [[Adding-a-Chip]] — workflow for adding a new chip driver
 - [[Testing]] — per-platform test runners and hardware setup
 - [[Sigrok]] — using protocol decoders and annotations in PulseView and sigrok-cli
+- [[Statistics]] — line counts per language, platform, category, and chip
 - [[Contributing]] — code conventions and PR guidelines
 
 `EXAMPLES.md` in the repository root describes the example structure and run instructions for every language and platform.

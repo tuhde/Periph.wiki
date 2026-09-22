@@ -8,6 +8,7 @@
 - [[Adding-a-Chip]]
 - [[Testing]]
 - [[Sigrok]]
+- [[Statistics]]
 - [[Contributing]]
 
 **Chips**
