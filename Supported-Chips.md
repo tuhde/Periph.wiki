@@ -13,6 +13,7 @@
 | [[APDS-9930]] | `light` | I²C | Digital ambient light (dual-channel, IR-compensated) and proximity sensor, factory-calibrated to 100 mm, fixed 0x39 |
 | [[APDS9960]] | `light` | I²C | Digital proximity, 16-bit RGBC ambient light, and 4-directional gesture sensor, fixed 0x39 |
 | [[AS5600]] | `magnetometer` | I²C | 12-bit contactless magnetic rotary position sensor, 0.088°/LSB, fixed 0x36 |
+| [[BMP085]] | `pressure` | I²C | Piezo-resistive barometric pressure + temperature, 300–1100 hPa, four oversampling modes, fixed 0x77; BMP180 is the function-compatible successor |
 | [[BME280]] | `environmental` | I²C, SPI | Combined humidity + pressure + temperature; BMP280 + humidity front-end; ±3 %RH, ±1 hPa, ±1 °C; forced and normal modes; IIR filter |
 | [[BMP180]] | `pressure` | I²C | Barometric pressure + temperature, 300–1100 hPa |
 | [[BME680]] | `environmental` | I²C | 4-in-1 environmental sensor: temperature, pressure, humidity, and MOx gas resistance; 10-slot heater profile; outputs raw Ω |
