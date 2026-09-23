@@ -55,6 +55,7 @@
 | [[SK6812RGBW]] | `led` | NeoPixel | Addressable RGBW LED, 32-bit per pixel, single-wire cascade |
 | [[TMP117]] | `temperature` | I²C, SMBus | ±0.1°C max accuracy RTD-replacement digital temperature sensor, 16-bit/0.0078125°C resolution, EEPROM-persisted config/limits, 4 selectable addresses |
 | [[TPIC6B595]] | `io_expander` | SiPo | Power logic 8-bit shift register, 50V/150mA open-drain outputs, cascadable, avalanche-clamped |
+| [[VL53L0X]] | `tof` | I²C | 940 nm Time-of-Flight laser ranging, up to 2 m, 20–200 ms timing budget, 4 ranging profiles, threshold interrupts, programmable (volatile) address, default 0x29 |
 | [[WS2812B]] | `led` | NeoPixel | Addressable RGB LED, 24-bit per pixel, single-wire cascade |
 | [[WS2814]] | `led` | NeoPixel | Addressable RGBW LED, 32-bit per pixel, RGBW wire order, 12 V/24 V supply, dual input |
 
