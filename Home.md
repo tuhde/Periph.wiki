@@ -36,8 +36,8 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[BMP280]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMP384]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[DHT11]] | Temperature/humidity (single-wire) | DHTxx | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[DRV8830]] | Motor driver (brushed DC, PWM voltage regulation) | I²C | | | | | | | | |
-| [[DS3231]] | RTC (extremely accurate, TCXO) | I²C | | | | | | | | |
+| [[DRV8830]] | Motor driver (brushed DC, PWM voltage regulation) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[DS3231]] | RTC (extremely accurate, TCXO) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ENS160]] | Gas (multi-gas AQI) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[HMC5883L]] | Magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[HX710A]] | 24-bit ADC (load cell + temp) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |
@@ -61,7 +61,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[MCP4725]] | 12-bit DAC | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP4728]] | 12-bit DAC (4-ch) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP9808]] | Temperature (±0.5°C accuracy) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[PCF8523]] | RTC (alarm, dual timers, calibration) | I²C | | | | | | | | |
+| [[PCF8523]] | RTC (alarm, dual timers, calibration) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8574]] | IO expander (8-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8575]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8576]] | LCD segment driver (40×4) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
