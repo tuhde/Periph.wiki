@@ -57,15 +57,19 @@ if tof.range_valid():
 #include "I2CConnection.h"
 #include "VL53L0X.h"
 
-I2CConnection connection(Wire, 0x29);
-VL53L0XMinimal tof(connection);
+VL53L0XMinimal* tof = nullptr;
 
 void setup() {
+    Serial.begin(115200);
     Wire.begin();
+    // The constructor runs the full init sequence over I²C, so build it after Wire.begin().
+    static I2CConnection connection(Wire, 0x29);
+    static VL53L0XMinimal instance(connection);
+    tof = &instance;
 }
 void loop() {
-    int d = tof.distance();
-    if (tof.rangeValid()) Serial.println(d);
+    uint16_t d = tof->distance();
+    if (tof->rangeValid()) Serial.println(d);
     delay(100);
 }
 ```
@@ -101,10 +105,10 @@ sigrok-cli.
 | Status | `status` | Interrupt status reads and clears, model/revision ID reads |
 | Private | `private` | Private-bank sequences (stop variable, SPAD info, tuning table) |
 | Timing | `timing` | `single_ranging_start`/`single_ranging_done` pair bounding a single-shot measurement |
-| Warnings | `warning` | Wrong model ID, ranging start without stop-variable write, page ≠ 0 at ranging start |
+| Warnings | `warning` | Wrong model ID, ranging start without stop-variable write, continuous-ranging start written while a private page / power-force bank is selected |
 
 ## Platform support
 
 | Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
 |:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
-| | | | | | | | |
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
