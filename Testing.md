@@ -171,7 +171,7 @@ Calls `west build`, `west flash`, then reads serial. Uses `DT_NODELABEL(i2c0)` b
 ### ESP-IDF
 
 **Runner:** `cpp/test_espidf.sh`  
-**Prerequisites:** ESP-IDF ≥5.2 (`IDF_PATH` exported or `export.sh` sourced), `idf.py` on `PATH`, `pyserial`
+**Prerequisites:** ESP-IDF ≥5.3, CI builds with v6.1 (`IDF_PATH` exported or `export.sh` sourced), `idf.py` on `PATH`, `pyserial`
 
 **Config:** `cpp/testconfig_espidf`
 
