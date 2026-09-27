@@ -123,6 +123,18 @@ const lps = new LPS28DFWMinimal(connection);
 })();
 ```
 
+## Sigrok decoder
+
+Decoder `lps28dfw` (`sigrok/lps28dfw/`) stacks on the `i2c` decoder. See [[Sigrok]] for installing and running decoders in PulseView / sigrok-cli.
+
+| Row | Annotation | Meaning |
+|-----|------------|---------|
+| Data | `ptr-write` | Register pointer written before a data phase |
+| Data | `reg-write` | Register byte written |
+| Data | `reg-read` | Register byte read |
+| Data | `data-read` | Data read |
+| Warnings | `warning` | Unexpected read/write length or unrecognized register |
+
 ## Platform support
 
 | Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |

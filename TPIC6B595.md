@@ -125,6 +125,17 @@ chip = Tpic6b595Full(connection, num_devices=2)   # 16 outputs, SER OUT(0) -> SE
 chip.write_all([0b00000001, 0b10000000])          # device 0 (nearest) = 0x01, device 1 (farthest) = 0x80
 ```
 
+## Sigrok decoder
+
+Decoder `tpic6b595` (`sigrok/tpic6b595/`) stacks on the `sipo` decoder and annotates per-cascaded-device DRAIN0–DRAIN7 ON/OFF state from the shifted-out bit pattern. See [[Sigrok]] for installing and running decoders in PulseView / sigrok-cli.
+
+| Row | Annotation | Meaning |
+|-----|------------|---------|
+| Data | `latch` | Latch pulse (shift register contents committed to outputs) |
+| Data | `drain-on` / `drain-off` | Individual DRAINn output state after a latch |
+| Status | `cleared` | All outputs cleared (SRCLR asserted) |
+| Warnings | `warning` | Malformed shift sequence or unexpected bit count |
+
 ## Platform support
 
 | Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |

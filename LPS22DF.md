@@ -121,6 +121,20 @@ const lps = new LPS22DFMinimal(connection);
 })();
 ```
 
+## Sigrok decoder
+
+Decoder `lps22df` (`sigrok/lps22df/`) stacks on the `i2c` decoder. See [[Sigrok]] for installing and running decoders in PulseView / sigrok-cli.
+
+| Row | Annotation | Meaning |
+|-----|------------|---------|
+| Data | `reg-write` | Register byte written |
+| Data | `reg-read` | Register byte read |
+| Data | `press-read` | Pressure burst read |
+| Data | `temp-read` | Temperature burst read |
+| Data | `fifo-count` | FIFO sample count read |
+| Data | `fifo-read` | FIFO pressure burst read |
+| Warnings | `warning` | Unexpected read/write length or unrecognized register |
+
 ## Platform support
 
 | Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |

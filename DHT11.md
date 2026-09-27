@@ -103,10 +103,21 @@ console.log(r.temperature, '°C', r.humidity, '%RH');
 connection.close();
 ```
 
+## Sigrok decoder
+
+Sigrok decoding is provided by the shared `dhtxx` decoder (`sigrok/dhtxx/`), which stacks under the DHTxx single-wire connection and decodes the protocol framing, bits, and bytes common to the whole DHTxx family. See [[Sigrok]] for installing and running decoders in PulseView / sigrok-cli.
+
+| Row | Annotation | Meaning |
+|-----|------------|---------|
+| Frames | `start` | Host start signal (line pulled low to begin a transaction) |
+| Frames | `response` | Sensor response (presence acknowledgement) |
+| Bits | `bit` | Each decoded data bit |
+| Bytes | `byte` | Decoded byte (humidity/temperature/checksum) |
+| Bytes | `checksum` | Checksum verification result (OK / mismatch) |
+| Warnings | `warning` | Malformed timing or unexpected bit/byte count |
+
 ## Platform support
 
 | Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
 |:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-
-Sigrok decoding is provided by the shared `dhtxx` decoder (stacks under the DHTxx single-wire transport).

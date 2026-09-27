@@ -120,7 +120,20 @@ const gyro = new L3GD20HMinimal(connection);
 })();
 ```
 
-## Platform Matrix
+## Sigrok decoder
+
+Decoder `l3gd20h` (`sigrok/l3gd20h/`) stacks on the `i2c` or `spi` decoder, whichever transport is wired. See [[Sigrok]] for installing and running decoders in PulseView / sigrok-cli.
+
+| Row | Annotation | Meaning |
+|-----|------------|---------|
+| Data | `ptr-write` | Register pointer written before a data phase |
+| Data | `reg-write` | Register byte written |
+| Data | `reg-read` | Register byte read |
+| Warnings | `warning` | Unexpected read/write length or unrecognized register |
+| Timing | `poweron-start` | `CTRL_REG1` write with PD=1 (power-up) |
+| Timing | `poweron-ready` | First register read after power-on |
+
+## Platform support
 
 | Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
 |:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|

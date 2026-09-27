@@ -117,6 +117,19 @@ const lps = new LPS33HWMinimal(connection);
 })();
 ```
 
+## Sigrok decoder
+
+Decoder `lps33hw` (`sigrok/lps33hw/`) stacks on the `i2c` decoder. See [[Sigrok]] for installing and running decoders in PulseView / sigrok-cli.
+
+| Row | Annotation | Meaning |
+|-----|------------|---------|
+| Data | `ptr-write` | Register pointer written before a data phase |
+| Data | `reg-write` | Register byte written |
+| Data | `reg-read` | Register byte read |
+| Data | `burst-read` | Multi-byte burst read |
+| Warnings | `warning` | Unexpected read/write length or unrecognized register |
+| Timing | `one-shot-start` / `one-shot-done` | One-shot conversion bounds |
+
 ## Platform support
 
 | Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |

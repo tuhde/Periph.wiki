@@ -127,6 +127,19 @@ const reader = new MFRC522Minimal(connection);
 })();
 ```
 
+## Sigrok decoder
+
+Decoder `mfrc522` (`sigrok/mfrc522/`) stacks on the `spi` decoder and also decodes ISO/IEC 14443-3 PICC commands carried in FIFO frames. See [[Sigrok]] for installing and running decoders in PulseView / sigrok-cli.
+
+| Row | Annotation | Meaning |
+|-----|------------|---------|
+| Data | `reg-write` | Register byte written |
+| Data | `reg-read` | Register byte read |
+| Data | `cmd-write` | `CommandReg` write (command dispatch) |
+| Data | `fifo-frame` | FIFO frame decoded as a PICC command/response |
+| Warnings | `warning` | Unexpected read/write length or unrecognized register |
+| Timing | `reset-recovery` | Post-reset recovery window |
+
 ## Platform support
 
 | Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
