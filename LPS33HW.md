@@ -45,12 +45,12 @@ Water-resistant piezoresistive MEMS absolute pressure and temperature sensor in 
 **Python (MicroPython)**
 ```python
 from machine import I2C, Pin
-from periph.transport.i2c_micropython import I2CTransport
+from periph.connection.i2c_micropython import I2CConnection
 from periph.chips.pressure.lps33hw import Lps33hwMinimal
 
 i2c = I2C(0, sda=Pin(8), scl=Pin(9), freq=400_000)
-transport = I2CTransport(i2c, 0x5C)
-sensor = Lps33hwMinimal(transport)
+connection = I2CConnection(i2c, 0x5C)
+sensor = Lps33hwMinimal(connection)
 print(sensor.pressure(), "Pa")
 print(sensor.temperature(), "°C")
 ```
@@ -58,12 +58,12 @@ print(sensor.temperature(), "°C")
 **C++ (Arduino)**
 ```cpp
 #include <Wire.h>
-#include "I2CTransport.h"
+#include "I2CConnection.h"
 #include "Lps33hw.h"
 
 Wire.begin(8, 9, 400000);
-I2CTransport transport(Wire, 0x5C);
-Lps33hwMinimal sensor(transport);
+I2CConnection connection(Wire, 0x5C);
+Lps33hwMinimal sensor(connection);
 sensor.begin();
 Serial.println(sensor.pressure());
 Serial.println(sensor.temperature());

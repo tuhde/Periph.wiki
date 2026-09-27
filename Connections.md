@@ -1,6 +1,6 @@
-# Transports
+# Connections
 
-All transports expose the same three-method interface:
+All connections expose the same three-method interface:
 
 | Operation | Parameters | Returns | Notes |
 |-----------|------------|---------|-------|

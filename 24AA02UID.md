@@ -45,11 +45,11 @@ The 24AA02UID has no address pins; its I²C address is fixed.
 
 **Python**
 ```python
-from periph.transport.i2c_auto import I2CTransport
+from periph.connection.i2c_auto import I2CConnection
 from periph.chips.memory._24aa02uid import EEPROM24AA02UIDMinimal
 
-transport = I2CTransport(0x50)
-eeprom = EEPROM24AA02UIDMinimal(transport)
+connection = I2CConnection(0x50)
+eeprom = EEPROM24AA02UIDMinimal(connection)
 uid = eeprom.read_uid()
 print(uid.hex())               # e.g. 'a1b2c3d4'
 eeprom.write_byte(0x00, 0x42)
@@ -59,11 +59,11 @@ print(eeprom.read_byte(0x00))  # 66
 **C++ (Arduino)**
 ```cpp
 #include <Wire.h>
-#include "I2CTransport.h"
+#include "I2CConnection.h"
 #include "24AA02UID.h"
 
-I2CTransport transport(Wire, 0x50);
-EEPROM24AA02UIDMinimal eeprom(transport);
+I2CConnection connection(Wire, 0x50);
+EEPROM24AA02UIDMinimal eeprom(connection);
 
 Wire.begin();
 uint8_t uid[4];

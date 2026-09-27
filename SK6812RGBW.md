@@ -25,11 +25,11 @@ Addressable RGBW LED with integrated control IC in a 5050 SMD package. Extends t
 **Python (MicroPython)**
 ```python
 from machine import Pin
-from periph.transport.neopixel_micropython import NeoPixelTransport
+from periph.connection.neopixel_micropython import NeoPixelConnection
 from periph.chips.led.sk6812rgbw import SK6812RGBWMinimal
 
-transport = NeoPixelTransport(Pin(6), freq=2_400_000)
-strip = SK6812RGBWMinimal(transport, 8)   # 8 pixels
+connection = NeoPixelConnection(Pin(6), freq=2_400_000)
+strip = SK6812RGBWMinimal(connection, 8)   # 8 pixels
 strip.fill(255, 0, 0, 0)                  # all red
 strip.fill(0, 0, 0, 255)                  # warm white via W channel
 strip.off()
@@ -37,11 +37,11 @@ strip.off()
 
 **C++ (Arduino)**
 ```cpp
-#include "NeoPixelTransport.h"
+#include "NeoPixelConnection.h"
 #include "SK6812RGBW.h"
 
-NeoPixelTransport transport(6);            // GPIO pin 6
-SK6812RGBWMinimal strip(transport, 8);
+NeoPixelConnection connection(6);            // GPIO pin 6
+SK6812RGBWMinimal strip(connection, 8);
 strip.begin();
 strip.fill(0, 0, 0, 255);                  // warm white via W channel
 ```

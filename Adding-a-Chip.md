@@ -64,4 +64,4 @@ The workflow is the same — open an issue, then ClaudeCode processes it (spec o
 - **ClaudeCode** writes the spec at `specs/transport_<name>.md` using `specs/_template_transport.md`; no datasheet is committed
 - **OpenCode** implements the transport across all platform layers (not a chip driver); branch is `feature/transport-<name>`
 
-See [[Transports]] for the transport interface contract.
+See [[Connections]] for the connection interface contract.

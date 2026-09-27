@@ -43,12 +43,12 @@ CS must be tied HIGH to select I²C mode.
 **Python (MicroPython)**
 ```python
 from machine import I2C, Pin
-from periph.transport.i2c_micropython import I2CTransport
+from periph.connection.i2c_micropython import I2CConnection
 from periph.chips.gyroscope.l3gd20h import L3gd20hMinimal
 
 i2c = I2C(0, sda=Pin(8), scl=Pin(9), freq=400_000)
-transport = I2CTransport(i2c, 0x6A)
-gyro = L3gd20hMinimal(transport)
+connection = I2CConnection(i2c, 0x6A)
+gyro = L3gd20hMinimal(connection)
 x, y, z = gyro.gyro()
 print(f"ω: x={x:.3f} y={y:.3f} z={z:.3f} rad/s")
 ```
@@ -56,11 +56,11 @@ print(f"ω: x={x:.3f} y={y:.3f} z={z:.3f} rad/s")
 **C++ (Arduino)**
 ```cpp
 #include <Wire.h>
-#include "I2CTransport.h"
+#include "I2CConnection.h"
 #include "L3gd20h.h"
 
-I2CTransport transport(Wire, 0x6A);
-L3gd20hMinimal gyro(transport);
+I2CConnection connection(Wire, 0x6A);
+L3gd20hMinimal gyro(connection);
 
 void setup() {
     Wire.begin(8, 9, 400000);

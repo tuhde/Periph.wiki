@@ -2,7 +2,7 @@
 
 **Manufacturer:** ASAIR (Aosong Electronics)  
 **Category:** `humidity`  
-**Transports:** DHTxx single-wire (see [[Transports]])  
+**Transports:** DHTxx single-wire (see [[Connections]])  
 **Datasheet:** `datasheets/humidity/dht11.pdf`  
 **Spec:** `specs/humidity/dht11.md`
 

@@ -37,11 +37,11 @@ Host interface (SPI/I²C/UART) is auto-detected from pin wiring at power-on/rese
 
 **Python (Linux — SPI)**
 ```python
-from periph.transport.spi_linux import SPITransport
+from periph.connection.spi_linux import SPIConnection
 from periph.chips.rfid.mfrc522 import Mfrc522Minimal
 
-transport = SPITransport(bus_num=0, device_num=0, mode=0, max_speed_hz=1_000_000)
-reader = Mfrc522Minimal(transport)
+connection = SPIConnection(bus_num=0, device_num=0, mode=0, max_speed_hz=1_000_000)
+reader = Mfrc522Minimal(connection)
 while True:
     uid = reader.read_uid()
     if uid:
@@ -51,11 +51,11 @@ while True:
 **C++ (Arduino — SPI)**
 ```cpp
 #include <SPI.h>
-#include "SPITransport.h"
+#include "SPIConnection.h"
 #include "MFRC522.h"
 
-SPITransport transport(SPI, 10, SPISettings(1000000, MSBFIRST, SPI_MODE0));
-MFRC522Minimal reader(transport);
+SPIConnection connection(SPI, 10, SPISettings(1000000, MSBFIRST, SPI_MODE0));
+MFRC522Minimal reader(connection);
 
 void setup() {
     SPI.begin();

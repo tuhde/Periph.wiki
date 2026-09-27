@@ -62,12 +62,12 @@
 **Python (MicroPython — UART)**
 ```python
 from machine import UART
-from periph.transport.uart_micropython import UARTTransport
+from periph.connection.uart_micropython import UARTConnection
 from periph.chips.gnss.neo6 import Neo6Minimal
 
 uart = UART(1, baudrate=9600, tx=4, rx=5)
-transport = UARTTransport(uart)
-gps = Neo6Minimal(transport)
+connection = UARTConnection(uart)
+gps = Neo6Minimal(connection)
 while True:
     if gps.update():
         print(gps.latitude, gps.longitude, gps.altitude)
@@ -76,18 +76,18 @@ while True:
 **Python (Linux — I²C/DDC)**
 ```python
 # swap one line for I²C transport
-from periph.transport.i2c_linux import I2CTransport
-transport = I2CTransport("/dev/i2c-1", 0x42)
+from periph.connection.i2c_linux import I2CConnection
+connection = I2CConnection("/dev/i2c-1", 0x42)
 # driver usage identical
 ```
 
 **C++ (Arduino — UART)**
 ```cpp
-#include "UARTTransport.h"
+#include "UARTConnection.h"
 #include "NEO6.h"
 
-UARTTransport transport(Serial1, 9600);
-Neo6Minimal gps(transport);
+UARTConnection connection(Serial1, 9600);
+Neo6Minimal gps(connection);
 gps.begin();
 if (gps.update()) {
     Serial.println(gps.latitude());

@@ -2,7 +2,7 @@
 
 **General**
 - [[Architecture]]
-- [[Transports]]
+- [[Connections]]
 - [[UIFlow-1]]
 - [[UIFlow-2]]
 - [[Adding-a-Chip]]

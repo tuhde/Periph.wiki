@@ -165,7 +165,7 @@ fmt.Printf("%.3f V\n", v)
 ## Wiki pages
 
 - [[Architecture]] — repo layout, Minimal/Full pattern, connection abstraction
-- [[Transports]] — I²C, SPI, SMBus, NeoPixel details
+- [[Connections]] — I²C, SPI, SMBus, NeoPixel details
 - [[UIFlow-1]] — M5Stack UIFlow 1 Blockly custom blocks (`.m5b`, generated)
 - [[UIFlow-2]] — M5Stack UIFlow 2 Blockly custom blocks (`.m5b2`, hand-built)
 - [[Supported-Chips]] — per-chip details, address tables, conversion formulas

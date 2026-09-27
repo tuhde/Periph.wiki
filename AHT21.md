@@ -28,11 +28,11 @@ Fully calibrated digital temperature and humidity sensor in a 3×3×0.8 mm SMD p
 
 **Python (Linux)**
 ```python
-from periph.transport.i2c_auto import I2CTransport
+from periph.connection.i2c_auto import I2CConnection
 from periph.chips.environmental.aht21 import AHT21Minimal
 
-transport = I2CTransport(0x38)
-aht = AHT21Minimal(transport)
+connection = I2CConnection(0x38)
+aht = AHT21Minimal(connection)
 r = aht.read()
 print(r['temperature_c'], r['humidity_pct'])
 ```
@@ -40,11 +40,11 @@ print(r['temperature_c'], r['humidity_pct'])
 **C++ (Arduino)**
 ```cpp
 #include <Wire.h>
-#include "I2CTransport.h"
+#include "I2CConnection.h"
 #include "AHT21.h"
 
-I2CTransport transport(Wire, 0x38);
-AHT21Minimal aht(transport);
+I2CConnection connection(Wire, 0x38);
+AHT21Minimal aht(connection);
 
 void setup() {
     Wire.begin();
