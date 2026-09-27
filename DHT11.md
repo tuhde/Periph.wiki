@@ -73,8 +73,8 @@ println!("{} C, {} %RH", t, h);
 
 **Go**
 ```go
-conn, _ := connection.NewDHTxxConnection(4, -1, nil)
-dht, _ := humidity.NewDHT11Minimal(conn)
+connection, _ := connection.NewDHTxxConnection(4, -1, nil)
+dht, _ := humidity.NewDHT11Minimal(connection)
 t, h, _ := dht.Read()
 fmt.Printf("T=%.1f C  H=%.1f %%RH\n", t, h)
 ```
@@ -89,6 +89,18 @@ try (var connection = new DHTxxConnection("/dev/gpiochip0", 4)) {
     double[] r = dht.read();   // [t°C, h%RH]
     System.out.println(r[0] + " C, " + r[1] + " %RH");
 }
+```
+
+**Node.js**
+```js
+const { DHTxxConnection } = require('periph/src/connection/dhtxx');
+const { DHT11Minimal } = require('periph/src/chips/humidity/dht11');
+
+const connection = new DHTxxConnection(4);   // GPIO pin 4
+const dht = new DHT11Minimal(connection);
+const r = dht.read();
+console.log(r.temperature, '°C', r.humidity, '%RH');
+connection.close();
 ```
 
 ## Platform support

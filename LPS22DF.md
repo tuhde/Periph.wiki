@@ -86,14 +86,16 @@ println!("{} °C", lps.temperature().unwrap());
 
 **Go**
 ```go
-conn, _ := connection.NewI2CConnection(1, 0x5C, nil, nil)
-chip, _ := pressure.NewLPS22DFMinimal(conn, false)
+connection, _ := connection.NewI2CConnection(1, 0x5C, nil, nil)
+chip, _ := pressure.NewLPS22DFMinimal(connection, false)
 p, _ := chip.Pressure()
 t, _ := chip.Temperature()
+fmt.Printf("%.2f Pa  %.2f °C\n", p, t)
 ```
 
 **JVM (Java)**
 ```java
+//DEPS it.uhde:periph-java:1.0-SNAPSHOT
 import it.uhde.periph.connection.I2CConnection;
 import it.uhde.periph.chips.pressure.Lps22dfMinimal;
 
@@ -101,6 +103,22 @@ var connection = new I2CConnection(1, 0x5C);
 var lps = new Lps22dfMinimal(connection);
 System.out.println(lps.pressure());
 System.out.println(lps.temperature());
+connection.close();
+```
+
+**Node.js**
+```js
+const { I2CConnection } = require('periph/src/connection/i2c');
+const { LPS22DFMinimal } = require('periph/src/chips/pressure/lps22df');
+
+const connection = new I2CConnection(1, 0x5C);
+const lps = new LPS22DFMinimal(connection);
+
+(async () => {
+    console.log(await lps.pressure(), 'Pa');
+    console.log(await lps.temperature(), '°C');
+    await connection.close();
+})();
 ```
 
 ## Platform support

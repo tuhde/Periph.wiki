@@ -35,6 +35,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[BME680]] | Environmental (T/P/H/gas) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMP280]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMP384]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[BMP581]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[DHT11]] | Temperature/humidity (single-wire) | DHTxx | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[DRV8830]] | Motor driver (brushed DC, PWM voltage regulation) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[DS3231]] | RTC (extremely accurate, TCXO) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -54,6 +55,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | [[MCP23017]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MFRC522]] | RFID/NFC (MIFARE, NTAG) | SPI, I²C, UART | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP2515]] | CAN 2.0B controller | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[MPR121]] | Touch sensor (12-electrode capacitive) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MPU-6050]] | IMU (6-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MPU-9250]] | IMU (9-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MPU-9255]] | IMU (9-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -143,8 +145,8 @@ import (
     "github.com/tuhde/Periph/go/periph/connection"
     "github.com/tuhde/Periph/go/periph/chips/power"
 )
-tr, _ := connection.NewI2CConnection(1, 0x40)
-chip, _ := power.NewINA226Minimal(tr, 0.1, 2.0)
+connection, _ := connection.NewI2CConnection(1, 0x40)
+chip, _ := power.NewINA226Minimal(connection, 0.1, 2.0)
 v, _ := chip.Voltage()
 fmt.Printf("%.3f V\n", v)
 ```
@@ -156,8 +158,8 @@ import (
     "github.com/tuhde/Periph/go/periph/connection"
     "github.com/tuhde/Periph/go/periph/chips/power"
 )
-tr := connection.NewI2CConnection(machine.I2C1, 0x40)
-chip, _ := power.NewINA226Minimal(tr, 0.1, 2.0)
+connection := connection.NewI2CConnection(machine.I2C1, 0x40)
+chip, _ := power.NewINA226Minimal(connection, 0.1, 2.0)
 v, _ := chip.Voltage()
 fmt.Printf("%.3f V\n", v)
 ```

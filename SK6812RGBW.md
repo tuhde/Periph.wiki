@@ -56,6 +56,40 @@ let mut strip = SK6812RGBWMinimal::new(spi, 8);
 strip.fill(0, 0, 0, 255).unwrap();         // warm white via W channel
 ```
 
+**Go**
+```go
+connection, _ := connection.NewNeoPixelConnection(0, 0, nil)
+strip, _ := led.NewSK6812RGBWMinimal(connection, 8)
+strip.Fill(0, 0, 0, 255)               // warm white via W channel
+```
+
+**JVM (Java)**
+```java
+//DEPS it.uhde:periph-java:1.0-SNAPSHOT
+import it.uhde.periph.connection.NeoPixelConnection;
+import it.uhde.periph.chips.led.SK6812RGBWMinimal;
+
+var connection = new NeoPixelConnection(0, 0);
+var strip = new SK6812RGBWMinimal(connection, 8);
+strip.fill(0, 0, 0, 255);              // warm white via W channel
+connection.close();
+```
+
+**Node.js**
+```js
+const { NeoPixelConnection } = require('periph/src/connection/neopixel');
+const { SK6812RGBWMinimal } = require('periph/src/chips/led/sk6812rgbw');
+
+const connection = new NeoPixelConnection(0, 0);
+const strip = new SK6812RGBWMinimal(connection, 8);
+
+(async () => {
+    await strip.fill(0, 0, 0, 255);    // warm white via W channel
+    await strip.off();
+    await connection.close();
+})();
+```
+
 ## Sigrok decoder
 
 Decoder `sk6812rgbw` (`sigrok/sk6812rgbw/`) stacks on the `neopixel` decoder (which decodes single-wire NZR bit timing from a raw `logic` channel into a byte stream) — no I²C/SPI address involved. It groups the byte stream into 32-bit GRBW pixels. See [[Sigrok]] for installing and running decoders in PulseView / sigrok-cli, including the three-level stack (`logic` → `neopixel` → `sk6812rgbw`).
@@ -67,6 +101,6 @@ Decoder `sk6812rgbw` (`sigrok/sk6812rgbw/`) stacks on the `neopixel` decoder (wh
 
 ## Platform support
 
-| Python | C++ | Node.js | Node-RED | Rust | JVM | Sigrok |
-|:------:|:---:|:-------:|:--------:|:----:|:---:|:------:|
-| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
+|:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

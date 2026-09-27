@@ -33,7 +33,7 @@ The ADXL362 is an ultralow power, 3-axis MEMS accelerometer that samples the ful
 - **Minimal** — the defaults above. `read()` only (x, y, z in *g*).
 - **Full** — adds range/ODR/bandwidth/noise-mode selection, wake-up mode with autosleep, external clock and external sample-sync trigger, 8-bit low-resolution reads, temperature, referenced/absolute activity and inactivity detection with default/linked/loop linking, 512-sample FIFO configuration and draining, independent INT1/INT2 source mapping and polarity, and self-test.
 
-## Quick Start
+## Quick start
 
 **Python (MicroPython)**
 ```python
@@ -76,6 +76,41 @@ let (x, y, z) = accel.read().unwrap();
 println!("x={:.3} y={:.3} z={:.3} g", x, y, z);
 ```
 
+**Go**
+```go
+connection, _ := connection.NewSPIConnection(0, 0, 0, 8_000_000, nil, nil)
+accel, _ := accelerometer.NewADXL362Minimal(connection)
+x, y, z, _ := accel.Read()
+fmt.Printf("x=%.3f y=%.3f z=%.3f g\n", x, y, z)
+```
+
+**JVM (Java)**
+```java
+//DEPS it.uhde:periph-java:1.0-SNAPSHOT
+import it.uhde.periph.connection.SPIConnection;
+import it.uhde.periph.chips.accelerometer.Adxl362Minimal;
+
+try (var connection = new SPIConnection(0, 0, 0, 8_000_000)) {
+    var accel = new Adxl362Minimal(connection);
+    float[] xyz = accel.read();
+    System.out.printf("x=%.3f y=%.3f z=%.3f g%n", xyz[0], xyz[1], xyz[2]);
+}
+```
+
+**Node.js**
+```js
+const { SPIConnection } = require('periph/src/connection/spi');
+const { ADXL362Minimal } = require('periph/src/chips/accelerometer/adxl362');
+
+(async () => {
+    const connection = new SPIConnection(0, 0, { mode: 0, maxSpeedHz: 8_000_000 });
+    const accel = new ADXL362Minimal(connection);
+    const { x, y, z } = await accel.read();
+    console.log(`x=${x.toFixed(3)} y=${y.toFixed(3)} z=${z.toFixed(3)} g`);
+    await connection.close();
+})();
+```
+
 ## Ultralow-power wake-up mode
 
 The chip's standout feature is autonomous, host-free motion detection: configure activity/inactivity thresholds in loop-linked mode, map the AWAKE status to an INT pin, and enable wake-up mode — the accelerometer then draws ~270 nA while stationary and can drive a power switch or wake a host processor the instant motion is detected, with zero polling required in between. See the spec's Demo section and the datasheet's "Autonomous Motion Switch" application example for the full register sequence.
@@ -88,4 +123,4 @@ Decoder `adxl362` (`sigrok/adxl362/`) stacks on the `spi` decoder, decoding the 
 
 | Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
 |:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
-| | | | | | | | |
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

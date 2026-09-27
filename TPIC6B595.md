@@ -78,6 +78,46 @@ let mut relay = chip.pin(0);
 relay.set_high().unwrap();
 ```
 
+**Go**
+```go
+connection, _ := connection.NewSIPOHardwareSPI(0, 0, 1_000_000, 17, -1, -1, nil)
+chip, _ := ioexpander.NewTPIC6B595Minimal(connection, 1)
+relay := chip.Pin(0)
+relay.Set(true)   // sink current — relay coil energized
+relay.Set(false)  // high-impedance — relay coil de-energized
+```
+
+**JVM (Java)**
+```java
+//DEPS it.uhde:periph-java:1.0-SNAPSHOT
+import it.uhde.periph.connection.SiPoConnection;
+import it.uhde.periph.chips.io_expander.Tpic6b595Minimal;
+
+var connection = SiPoConnection.hardware(0, 0, 17, -1, -1);
+var chip = new Tpic6b595Minimal(connection);
+var relay = chip.pin(0);
+relay.setHigh();   // sink current — relay coil energized
+relay.setLow();    // high-impedance — relay coil de-energized
+connection.close();
+```
+
+**Node.js**
+```js
+const opengpio = require('opengpio');
+const { SiPoConnection } = require('periph/src/connection/sipo');
+const { Tpic6b595Minimal } = require('periph/src/chips/io_expander/tpic6b595');
+
+const rck = new opengpio.Output(17);
+const connection = new SiPoConnection(rck);
+const chip = new Tpic6b595Minimal(connection, 1);
+const relay = chip.pin(0);
+
+(async () => {
+    await relay.on();    // sink current — relay coil energized
+    await relay.off();   // high-impedance — relay coil de-energized
+})();
+```
+
 ### Cascading two devices
 
 ```python
@@ -89,6 +129,4 @@ chip.write_all([0b00000001, 0b10000000])          # device 0 (nearest) = 0x01, d
 
 | Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
 |:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
-| | | | | | | | |
-
-*(Spec complete; implementation pending — see the linked issue.)*
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

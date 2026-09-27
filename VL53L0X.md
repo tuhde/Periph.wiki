@@ -85,6 +85,43 @@ let d = tof.distance().unwrap();
 println!("{} mm (valid: {})", d, tof.range_valid());
 ```
 
+**Go**
+```go
+connection, _ := connection.NewI2CConnection(1, 0x29, nil, nil)
+sensor, _ := tof.NewVL53L0XMinimal(connection)
+d, _ := sensor.Distance()
+fmt.Println(d, "mm (valid:", sensor.RangeValid(), ")")
+```
+
+**JVM (Java)**
+```java
+//DEPS it.uhde:periph-java:1.0-SNAPSHOT
+import it.uhde.periph.connection.I2CConnection;
+import it.uhde.periph.chips.tof.VL53L0XMinimal;
+
+var connection = new I2CConnection(1, 0x29);
+var sensor = new VL53L0XMinimal(connection);
+int d = sensor.distance();
+System.out.println(d + " mm (valid: " + sensor.rangeValid() + ")");
+connection.close();
+```
+
+**Node.js**
+```js
+const { I2CConnection } = require('periph/src/connection/i2c');
+const { VL53L0XMinimal } = require('periph/src/chips/tof/vl53l0x');
+
+const connection = new I2CConnection(1, 0x29);
+const sensor = new VL53L0XMinimal(connection);
+
+(async () => {
+    await sensor.init();
+    const d = await sensor.distance();
+    console.log(d, 'mm (valid:', await sensor.rangeValid(), ')');
+    await connection.close();
+})();
+```
+
 ## Multiple sensors
 
 Every VL53L0X powers up at `0x29`. Wire each sensor's XSHUT to a GPIO (the `Connection`'s

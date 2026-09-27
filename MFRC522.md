@@ -82,8 +82,53 @@ if let Some(uid) = reader.read_uid().unwrap() {
 }
 ```
 
+**Go (Linux — I²C)**
+```go
+connection, _ := connection.NewI2CConnection(1, 0x28, nil, nil)
+reader, _ := rfid.NewMFRC522Minimal(connection)
+present, _ := reader.IsCardPresent()
+if present {
+    uid, _ := reader.ReadUID()
+    fmt.Printf("Card UID: %X\n", uid)
+}
+```
+
+**JVM (Java — I²C)**
+```java
+//DEPS it.uhde:periph-java:1.0-SNAPSHOT
+import it.uhde.periph.connection.I2CConnection;
+import it.uhde.periph.chips.rfid.Mfrc522Minimal;
+
+var connection = new I2CConnection(1, 0x28);
+var reader = new Mfrc522Minimal(connection, Mfrc522Minimal.BUS_I2C);
+boolean present = reader.isCardPresent();
+if (present) {
+    byte[] uid = reader.readUid();
+    System.out.println("Card UID: " + java.util.Arrays.toString(uid));
+}
+connection.close();
+```
+
+**Node.js (SPI)**
+```js
+const { SPIConnection } = require('periph/src/connection/spi');
+const { MFRC522Minimal } = require('periph/src/chips/rfid/mfrc522');
+
+const connection = new SPIConnection(0, 0, { maxSpeedHz: 1_000_000, mode: 0 });
+const reader = new MFRC522Minimal(connection);
+
+(async () => {
+    const present = await reader.isCardPresent();
+    if (present) {
+        const uid = await reader.readUid();
+        console.log('Card UID:', uid ? uid.toString('hex') : null);
+    }
+    await connection.close();
+})();
+```
+
 ## Platform support
 
-| Python | C++ | Node.js | Node-RED | Rust | JVM | Sigrok |
-|:------:|:---:|:-------:|:--------:|:----:|:---:|:------:|
-| | | | | | | |
+| Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
+|:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

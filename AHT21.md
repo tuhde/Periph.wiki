@@ -68,6 +68,42 @@ let (t, h) = chip.read(&mut delay).unwrap();
 println!("T={:.2} C  H={:.2} %RH", t, h);
 ```
 
+**Go**
+```go
+connection, _ := connection.NewI2CConnection(1, 0x38, nil, nil)
+chip, _ := environmental.NewAHT21Minimal(connection)
+t, h, _ := chip.Read()
+fmt.Printf("T=%.2f C  H=%.2f %%RH\n", t, h)
+```
+
+**JVM (Java)**
+```java
+//DEPS it.uhde:periph-java:1.0-SNAPSHOT
+import it.uhde.periph.connection.I2CConnection;
+import it.uhde.periph.chips.environmental.Aht21Minimal;
+
+try (var connection = new I2CConnection(1, 0x38)) {
+    var aht = new Aht21Minimal(connection);
+    double[] r = aht.read();
+    System.out.printf("T=%.2f °C  H=%.2f %%RH%n", r[0], r[1]);
+}
+```
+
+**Node.js**
+```js
+const { I2CConnection } = require('periph/src/connection/i2c');
+const { AHT21Minimal } = require('periph/src/chips/environmental/aht21');
+
+const connection = new I2CConnection(1, 0x38);
+const aht = new AHT21Minimal(connection);
+
+(async () => {
+    const r = await aht.read();
+    console.log(r.temperature_c, r.humidity_pct);
+    await connection.close();
+})();
+```
+
 ## Sigrok decoder
 
 Decoder `aht21` (`sigrok/aht21/`) stacks on the `i2c` decoder and recognizes the fixed address `0x38`. See [[Sigrok]] for installing and running decoders in PulseView / sigrok-cli.
@@ -81,6 +117,6 @@ Decoder `aht21` (`sigrok/aht21/`) stacks on the `i2c` decoder and recognizes the
 
 ## Platform support
 
-| Python | C++ | Node.js | Node-RED | Rust | JVM | Sigrok |
-|:------:|:---:|:-------:|:--------:|:----:|:---:|:------:|
-| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
+|:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

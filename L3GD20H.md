@@ -38,7 +38,7 @@ CS must be tied HIGH to select I²C mode.
 - Mode 3 (CPOL=1, CPHA=1), 10 MHz max, MSB first
 - First byte: `[RW̄][MS̄][AD5..AD0]` — set bit 6 for multi-byte burst
 
-## Quick Start
+## Quick start
 
 **Python (MicroPython)**
 ```python
@@ -84,11 +84,47 @@ let (x, y, z) = gyro.gyro().unwrap();
 println!("ω: x={:.3} y={:.3} z={:.3} rad/s", x, y, z);
 ```
 
+**Go**
+```go
+connection, _ := connection.NewI2CConnection(1, 0x6A, nil, nil)
+gyro, _ := gyroscope.NewL3GD20HMinimal(connection, false)
+x, y, z, _ := gyro.AngularRate()
+fmt.Printf("ω: x=%.3f y=%.3f z=%.3f rad/s\n", x, y, z)
+```
+
+**JVM (Java)**
+```java
+//DEPS it.uhde:periph-java:1.0-SNAPSHOT
+import it.uhde.periph.connection.I2CConnection;
+import it.uhde.periph.chips.gyroscope.L3gd20hMinimal;
+
+var connection = new I2CConnection(1, 0x6A);
+var gyro = new L3gd20hMinimal(connection);
+float[] xyz = gyro.gyro();
+System.out.printf("ω: x=%.3f y=%.3f z=%.3f rad/s%n", xyz[0], xyz[1], xyz[2]);
+connection.close();
+```
+
+**Node.js**
+```js
+const { I2CConnection } = require('periph/src/connection/i2c');
+const { L3GD20HMinimal } = require('periph/src/chips/gyroscope/l3gd20h');
+
+const connection = new I2CConnection(1, 0x6A);
+const gyro = new L3GD20HMinimal(connection);
+
+(async () => {
+    const [x, y, z] = await gyro.gyro();
+    console.log(`ω: x=${x.toFixed(3)} y=${y.toFixed(3)} z=${z.toFixed(3)} rad/s`);
+    await connection.close();
+})();
+```
+
 ## Platform Matrix
 
-| Python | C++ | Node.js | Node-RED | Rust | JVM | Sigrok |
-|:------:|:---:|:-------:|:--------:|:----:|:---:|:------:|
-| | | | | | | |
+| Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
+|:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 ## L3GD20H vs L3GD20
 

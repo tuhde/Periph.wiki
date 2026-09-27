@@ -41,7 +41,7 @@ The RFM95W/96W/97W/98W are low-power LoRa transceiver modules for ultra-long-ran
 - **Minimal** — `send(data)` / `receive(timeout_ms)` at a fixed carrier frequency with sensible defaults: SF7, BW 125 kHz, CR 4/5, explicit header, CRC on, +17 dBm PA_BOOST.
 - **Full** — adds `reset()`, `configure()` (SF/BW/CR/CRC), `set_frequency()`, `set_tx_power()` (RFO or PA_BOOST up to +20 dBm), interrupt-driven `receive()` via DIO0, `receive_continuous()` / `read_packet()` / `stop_receive()`, `rssi()` / `last_packet_rssi()` / `last_packet_snr()`, and `sleep()` / `standby()` / `version()`.
 
-## Quick Start
+## Quick start
 
 **Python (MicroPython)**
 ```python
@@ -91,6 +91,45 @@ radio.send(b"hello").unwrap();
 let pkt = radio.receive(2000).unwrap();
 ```
 
+**Go**
+```go
+connection, _ := connection.NewSPIConnection(0, 0, 0, 5_000_000, nil, nil)
+radio, _ := comms.NewRFM95Minimal(connection, 868_000_000)
+radio.Send([]byte("hello"))
+pkt, _ := radio.Receive(2000)
+fmt.Println(pkt)
+```
+
+**JVM (Java)**
+```java
+//DEPS it.uhde:periph-java:1.0-SNAPSHOT
+import it.uhde.periph.connection.SPIConnection;
+import it.uhde.periph.chips.comms.Rfm95Minimal;
+
+var connection = new SPIConnection(0, 0);
+var radio = new Rfm95Minimal(connection, 868_000_000L);
+radio.send("hello".getBytes());
+byte[] pkt = radio.receive(2000);
+connection.close();
+```
+
+**Node.js**
+```js
+const { SPIConnection } = require('periph/src/connection/spi');
+const { RFM95Minimal } = require('periph/src/chips/comms/rfm9x');
+
+const connection = new SPIConnection(0, 0, { mode: 0, maxSpeedHz: 5_000_000 });
+const radio = new RFM95Minimal(connection, 868_000_000);
+
+(async () => {
+    await radio.init();
+    await radio.send(Buffer.from('hello'));
+    const pkt = await radio.receive(2000);
+    console.log(pkt);
+    await connection.close();
+})();
+```
+
 ## Node-RED
 
 Node `periph-rfm9x` (package `node-red-contrib-periph-comms`) wraps the Full driver: a config panel exposes SPI bus/CS, variant, frequency, SF, bandwidth, coding rate, TX power, and CRC. Input `msg.payload.command` selects `send`, `receive`, or `frequency`; `receive` replies with `{ data, rssi, snr }`.
@@ -101,8 +140,6 @@ Decoder `rfm9x` (`sigrok/rfm9x/`) stacks on the `spi` decoder and annotates the 
 
 ## Platform support
 
-| Python | C++ | Node.js | Node-RED | Rust | JVM | Sigrok |
-|:------:|:---:|:-------:|:--------:|:----:|:---:|:------:|
-| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-
-Not implemented for Go.
+| Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
+|:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

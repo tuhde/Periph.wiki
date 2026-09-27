@@ -85,6 +85,43 @@ chip.write_byte(0x00, 0x42).unwrap();
 println!("{}", chip.read_byte(0x00).unwrap());
 ```
 
+**Go**
+```go
+connection, _ := connection.NewI2CConnection(1, 0x50, nil, nil)
+eeprom, _ := memory.NewEEPROM24AA02UIDMinimal(connection)
+uid, _ := eeprom.ReadUID()
+fmt.Printf("%02X%02X%02X%02X\n", uid[0], uid[1], uid[2], uid[3])
+```
+
+**JVM (Java)**
+```java
+//DEPS it.uhde:periph-java:1.0-SNAPSHOT
+import it.uhde.periph.connection.I2CConnection;
+import it.uhde.periph.chips.memory.Eeprom24Aa02UidMinimal;
+
+try (var connection = new I2CConnection(1, 0x50)) {
+    var eeprom = new Eeprom24Aa02UidMinimal(connection);
+    byte[] uid = eeprom.readUid();
+    for (byte b : uid) System.out.printf("%02X", b);
+    System.out.println();
+}
+```
+
+**Node.js**
+```js
+const { I2CConnection } = require('periph/src/connection/i2c');
+const { EEPROM24AA02UIDMinimal } = require('periph/src/chips/memory/_24aa02uid');
+
+const connection = new I2CConnection(1, 0x50);
+const eeprom = new EEPROM24AA02UIDMinimal(connection);
+
+(async () => {
+    const uid = await eeprom.readUid();
+    console.log(uid.toString('hex'));
+    await connection.close();
+})();
+```
+
 ## Sigrok decoder
 
 Decoder `24aa02uid` (`sigrok/24aa02uid/`) stacks on the `i2c` decoder and recognizes addresses `0x50`–`0x57` (the 24xx EEPROM address block; this device is hardwired to `0x50`). See [[Sigrok]] for installing and running decoders in PulseView / sigrok-cli.
@@ -98,6 +135,6 @@ Decoder `24aa02uid` (`sigrok/24aa02uid/`) stacks on the `i2c` decoder and recogn
 
 ## Platform support
 
-| Python | C++ | Node.js | Node-RED | Rust | JVM | Sigrok |
-|:------:|:---:|:-------:|:--------:|:----:|:---:|:------:|
-| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
+|:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

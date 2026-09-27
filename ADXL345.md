@@ -36,7 +36,7 @@ The ADXL345 is a small, ultralow-power, 3-axis MEMS accelerometer with 13-bit re
 - **Minimal** — full-resolution mode, ±2 g range, 100 Hz ODR, normal power, FIFO bypass, no offsets. `read()` only.
 - **Full** — adds range/ODR/low-power selection, per-axis offset calibration, single/double-tap detection, activity/inactivity detection, free-fall detection, FIFO configuration and draining, interrupt routing, sleep/auto-sleep/link mode, and self-test.
 
-## Quick Start
+## Quick start
 
 **Python (MicroPython)**
 ```python
@@ -82,14 +82,48 @@ let (x, y, z) = accel.read().unwrap();
 println!("x={:.3} y={:.3} z={:.3} g", x, y, z);
 ```
 
+**Go**
+```go
+connection, _ := connection.NewI2CConnection(1, 0x53, nil, nil)
+accel, _ := accelerometer.NewADXL345Minimal(connection, false)
+x, y, z, _ := accel.Read()
+fmt.Printf("x=%.3f y=%.3f z=%.3f g\n", x, y, z)
+```
+
+**JVM (Java)**
+```java
+//DEPS it.uhde:periph-java:1.0-SNAPSHOT
+import it.uhde.periph.connection.I2CConnection;
+import it.uhde.periph.chips.accelerometer.Adxl345Minimal;
+
+try (var connection = new I2CConnection(1, 0x53)) {
+    var accel = new Adxl345Minimal(connection);
+    double[] xyz = accel.read();
+    System.out.printf("x=%.3f y=%.3f z=%.3f g%n", xyz[0], xyz[1], xyz[2]);
+}
+```
+
+**Node.js**
+```js
+const { I2CConnection } = require('periph/src/connection/i2c');
+const { ADXL345Minimal } = require('periph/src/chips/accelerometer/adxl345');
+
+const connection = new I2CConnection(1, 0x53);
+const accel = new ADXL345Minimal(connection);
+
+(async () => {
+    const [x, y, z] = await accel.read();
+    console.log(`x=${x.toFixed(3)} y=${y.toFixed(3)} z=${z.toFixed(3)} g`);
+    await connection.close();
+})();
+```
+
 ## Sigrok decoder
 
 Decoder `adxl345` (`sigrok/adxl345/`) stacks on the `i2c` decoder and recognizes addresses `0x53`, `0x1D`. See [[Sigrok]] for installing and running decoders in PulseView / sigrok-cli.
 
 ## Platform support
 
-| Python | C++ | Node.js | Node-RED | Rust | JVM | Sigrok |
-|:------:|:---:|:-------:|:--------:|:----:|:---:|:------:|
-| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-
-Also implemented for Go (Linux + TinyGo) — see `go/periph/chips/accelerometer/adxl345.go`.
+| Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
+|:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

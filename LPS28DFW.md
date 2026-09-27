@@ -88,14 +88,16 @@ println!("{} hPa", lps.read_pressure().unwrap());
 
 **Go**
 ```go
-tr, _ := connection.NewI2CConnection(1, 0x5C, nil, nil)
-chip, _ := pressure.NewLPS28DFWMinimal(tr)
+connection, _ := connection.NewI2CConnection(1, 0x5C, nil, nil)
+chip, _ := pressure.NewLPS28DFWMinimal(connection)
 p, _ := chip.ReadPressure()
 t, _ := chip.ReadTemperature()
+fmt.Printf("%.1f hPa  %.1f °C\n", p, t)
 ```
 
 **JVM (Java)**
 ```java
+//DEPS it.uhde:periph-java:1.0-SNAPSHOT
 import it.uhde.periph.connection.I2CConnection;
 import it.uhde.periph.chips.pressure.Lps28dfwMinimal;
 
@@ -103,13 +105,29 @@ var connection = new I2CConnection(1, 0x5C);
 var lps = new Lps28dfwMinimal(connection);
 System.out.println(lps.readTemperature());
 System.out.println(lps.readPressure());
+connection.close();
+```
+
+**Node.js**
+```js
+const { I2CConnection } = require('periph/src/connection/i2c');
+const { LPS28DFWMinimal } = require('periph/src/chips/pressure/lps28dfw');
+
+const connection = new I2CConnection(1, 0x5C);
+const lps = new LPS28DFWMinimal(connection);
+
+(async () => {
+    console.log(await lps.readTemperature(), '°C');
+    console.log(await lps.readPressure(), 'hPa');
+    await connection.close();
+})();
 ```
 
 ## Platform support
 
-| Python | C++ | Node.js | Node-RED | Rust | JVM | Go |
-|:------:|:---:|:-------:|:--------:|:----:|:---:|:--:|
-| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
+|:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
 C++ additionally supports Arduino, Linux GCC, Zephyr RTOS, ESP-IDF, and Raspberry Pi Pico SDK. Rust additionally supports ESP32-S3 bare-metal (esp-hal). Go additionally supports TinyGo (Raspberry Pi Pico W). A sigrok protocol decoder is available at `sigrok/lps28dfw/`. UIFlow 1 (`.m5b`) blocks are available for MicroPython on M5Stack; the UIFlow 2 (`.m5b2`) block is a placeholder pending a real export from the Block Designer (see `python/uiflow2/UIFLOW2_BLOCKS.md`).
 

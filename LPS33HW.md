@@ -80,8 +80,45 @@ println!("{} Pa", sensor.pressure().unwrap());
 println!("{} °C", sensor.temperature().unwrap());
 ```
 
+**Go**
+```go
+connection, _ := connection.NewI2CConnection(1, 0x5C, nil, nil)
+sensor, _ := pressure.NewLPS33HWMinimal(connection, 0x5C)
+t, _ := sensor.Temperature()
+p, _ := sensor.Pressure()
+fmt.Printf("T=%.2f C  P=%.1f Pa\n", t, p)
+```
+
+**JVM (Java)**
+```java
+//DEPS it.uhde:periph-java:1.0-SNAPSHOT
+import it.uhde.periph.connection.I2CConnection;
+import it.uhde.periph.chips.pressure.Lps33hwMinimal;
+
+var connection = new I2CConnection(1, 0x5C);
+var sensor = new Lps33hwMinimal(connection);
+System.out.println(sensor.temperature());
+System.out.println(sensor.pressure());
+connection.close();
+```
+
+**Node.js**
+```js
+const { I2CConnection } = require('periph/src/connection/i2c');
+const { LPS33HWMinimal } = require('periph/src/chips/pressure/lps33hw');
+
+const connection = new I2CConnection(1, 0x5C);
+const lps = new LPS33HWMinimal(connection);
+
+(async () => {
+    console.log(await lps.temperature(), '°C');
+    console.log(await lps.pressure(), 'Pa');
+    await connection.close();
+})();
+```
+
 ## Platform support
 
-| Python | C++ | Node.js | Node-RED | Rust | JVM |
-|:------:|:---:|:-------:|:--------:|:----:|:---:|
-| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
+|:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

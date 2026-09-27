@@ -63,11 +63,11 @@
 ```python
 from machine import UART
 from periph.connection.uart_micropython import UARTConnection
-from periph.chips.gnss.neo6 import Neo6Minimal
+from periph.chips.gnss.neo6 import NEO6Minimal
 
 uart = UART(1, baudrate=9600, tx=4, rx=5)
 connection = UARTConnection(uart)
-gps = Neo6Minimal(connection)
+gps = NEO6Minimal(connection)
 while True:
     if gps.update():
         print(gps.latitude, gps.longitude, gps.altitude)
@@ -87,7 +87,7 @@ connection = I2CConnection("/dev/i2c-1", 0x42)
 #include "NEO6.h"
 
 UARTConnection connection(Serial1, 9600);
-Neo6Minimal gps(connection);
+NEO6Minimal gps(connection);
 gps.begin();
 if (gps.update()) {
     Serial.println(gps.latitude());
@@ -107,6 +107,45 @@ if gps.update().unwrap() {
 }
 ```
 
+**Go (Linux — UART)**
+```go
+connection, _ := connection.NewUARTConnection("/dev/ttyS0", 9600, nil, nil)
+gps := gnss.NewNEO6Minimal(connection, "uart")
+gps.Update()
+fmt.Println(*gps.Latitude(), *gps.Longitude())
+```
+
+**JVM (Java — UART)**
+```java
+//DEPS it.uhde:periph-java:1.0-SNAPSHOT
+import it.uhde.periph.connection.UARTConnection;
+import it.uhde.periph.chips.gnss.Neo6Minimal;
+
+var connection = new UARTConnection("/dev/ttyS0");
+var gps = new Neo6Minimal(connection);
+if (gps.update()) {
+    System.out.println(gps.latitude() + " " + gps.longitude());
+}
+connection.close();
+```
+
+**Node.js (UART)**
+```js
+const { UARTConnection } = require('periph/src/connection/uart');
+const { NEO6Minimal } = require('periph/src/chips/gnss/neo6');
+
+const connection = new UARTConnection('/dev/ttyS0', { baudRate: 9600 });
+
+(async () => {
+    await connection.open();
+    const gps = new NEO6Minimal(connection);
+    if (await gps.update()) {
+        console.log(gps.latitude(), gps.longitude());
+    }
+    await connection.close();
+})();
+```
+
 ## Sigrok decoder
 
 Decoder `neo6` (`sigrok/neo6/`) stacks on the built-in `uart` decoder — set the `uart` decoder's `baudrate` option to match the module's configured rate (9600 by default). It only covers the UART transport; I²C/SPI traffic needs the generic `i2c`/`spi` decoders without chip-specific annotation. See [[Sigrok]] for installing and running decoders in PulseView / sigrok-cli.
@@ -119,6 +158,6 @@ Decoder `neo6` (`sigrok/neo6/`) stacks on the built-in `uart` decoder — set th
 
 ## Platform support
 
-| Python | C++ | Node.js | Node-RED | Rust | JVM | Sigrok |
-|:------:|:---:|:-------:|:--------:|:----:|:---:|:------:|
-| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
+|:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
