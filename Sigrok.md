@@ -103,7 +103,11 @@ Every decoder in this repo organizes its annotations into up to four rows, alway
 | **Timing** | Start/end (or single-span) markers backing this chip's HIL-conformance timing checks (see the [[Testing]] page) — e.g. a wake-from-power-down or measurement-trigger marker. Only present on chips with at least one conformance-checked timing constraint. |
 | **Warnings** | Malformed transactions: unknown register addresses, wrong read/write lengths, invalid protocol sequences |
 
-Each annotation carries multiple strings ordered longest to shortest (three or more, for Data/Status/Warnings); sigrok picks whichever fits the available pixel width, so a narrow zoom level might show a 2–8 character abbreviation where a wider one shows the full decoded text. Zoom in on a transaction (or widen the row) to see the full text, or hover over an annotation block for a tooltip. Timing-row markers are the one exception: their longest string always contains a fixed `check_name` token (matched by the conformance checker), so what shrinks at narrow zoom is the human-readable description around that token, not the token itself.
+Each annotation carries multiple strings ordered longest to shortest (three for Data/Status, two or more for Warnings, exactly three for Timing markers); sigrok picks whichever fits the available pixel width, so a narrow zoom level might show a 2–8 character abbreviation where a wider one shows the full decoded text. Zoom in on a transaction (or widen the row) to see the full text, or hover over an annotation block for a tooltip. Timing-row markers are the one exception: their longest string always contains a fixed `check_name` token (matched by the conformance checker), so what shrinks at narrow zoom is the human-readable description around that token, not the token itself.
+
+### Machine-readable output
+
+Besides annotations, every decoder also registers sigrok's `OUTPUT_PYTHON` output and emits `(kind, value)` tuples mirroring its Data/Status annotations, so scripts and stacked decoders don't have to scrape annotation text. Register-addressed I²C chips emit `('REG_READ' | 'REG_WRITE', (register, bytes))` for each transaction (plus chip-specific kinds such as `'STATUS'`); SPI chips with a chip-select frame emit `('SPI_TRANSFER', (mosi_bytes, miso_bytes))`; transport-level decoders emit their natural units (`'PIXEL'`, `'LATCH'`, `'CONVERSION'`, `'NMEA'`, `'UBX'`, ...).
 
 ## Installing decoders
 
