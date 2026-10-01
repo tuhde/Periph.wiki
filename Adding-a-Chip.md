@@ -31,6 +31,7 @@ Tell Claude Code to process the issue. It will:
 
 1. Download and commit the datasheet to `datasheets/<category>/<chipname>.pdf`
 2. Read the datasheet and write a complete spec at `specs/<category>/<chipname>.md` using `specs/_template_chip.md`
+   - For chips with I²C transport, also add the chip's entry to `registry/chips.json` (addresses, identity register or `null`, probe safety) and regenerate the discovery tables with `node registry/scripts/generate.js` — see [[I2C-Discovery]]
 3. Create a wiki page `<ChipName>.md` with key parameters, address table, quick-start snippets, and platform matrix; add it to the sidebar and link it from [[Supported-Chips]] and [[Home]]
 4. Post a "Ready for implementation" comment on the issue; remove `needs-spec` and add `needs-implementation` and all relevant `transport:*` labels
 
