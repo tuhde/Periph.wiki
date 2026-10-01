@@ -14,6 +14,8 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | **Java / Kotlin / Groovy** | Linux (`/dev/i2c-N` via FFM, no native libraries) |
 | **Sigrok** | Protocol decoders for PulseView / sigrok-cli |
 
+Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported chips it finds.
+
 ## Supported chips
 
 | Chip | Category | Transports | Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |

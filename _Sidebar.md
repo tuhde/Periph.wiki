@@ -3,6 +3,7 @@
 **General**
 - [[Architecture]]
 - [[Connections]]
+- [[I2C-Discovery]]
 - [[UIFlow-1]]
 - [[UIFlow-2]]
 - [[Adding-a-Chip]]
