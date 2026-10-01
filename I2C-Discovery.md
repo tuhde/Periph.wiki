@@ -28,7 +28,7 @@ Reading an identity register means writing the register address first. For chips
 
 ### 24AA02UID aliases
 
-The 24AA02UID ignores A2:A0 and answers on all of `0x50`–`0x57`. When the whole block responds it is reported as one device at `0x50` with `aliases` = `0x51`–`0x57`.
+The 24AA02UID ignores A2:A0 and answers on all of `0x50`–`0x57`. When the whole block responds it is reported as one device at `0x50` with `aliases` = `0x51`–`0x57`. The 24AA025UID (eight choosable addresses, no driver here) looks the same when all eight addresses are populated, so such a block lists both `24aa02uid` and `24aa025uid` as candidates.
 
 ## Quick start
 
