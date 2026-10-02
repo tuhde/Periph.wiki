@@ -27,6 +27,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[ADXL345]] | Accelerometer | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ADXL362]] | Accelerometer | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMA150]] | Accelerometer | I²C | — | — | — | — | — | — | — | — |
+| [[BMA180]] | Accelerometer | I²C | — | — | — | — | — | — | — | — |
 | [[AHT21]] | Temperature/humidity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[APA102]] | LED (RGB) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[APDS-9930]] | Ambient light/proximity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
