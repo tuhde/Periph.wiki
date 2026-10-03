@@ -53,6 +53,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[INA3221]] | Power monitor (3-ch) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[L3G4200D]] | Gyroscope | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[L3GD20H]] | Gyroscope | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[LIS3DH]] | Accelerometer | I²C | — | — | — | — | — | — | — | — |
 | [[LPS22DF]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[LPS28DFW]] | Pressure | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[LPS33HW]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
