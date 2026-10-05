@@ -37,6 +37,7 @@
 | [[L3GD20H]] | `gyroscope` | I²C, SPI | 3-axis MEMS gyroscope, ±250/±500/±2000 dps, 16-bit, 32-slot FIFO, 95–760 Hz ODR; also supports L3GD20 (WHO_AM_I 0xD4) |
 | [[LIS3DH]] | `accelerometer` | I²C | Ultra-low-power 3-axis MEMS accelerometer, ±2–±16 g, 8/10/12-bit, 32-level FIFO, two inertial interrupt generators, click detection, aux ADC |
 | [[LSM303]] | `accelerometer` | I²C | 3-axis accelerometer (±2–±16 g, FIFO, inertial interrupts, click) + 3-axis magnetometer (±130–±810 µT) e-compass module, two I²C addresses |
+| [[MB85RC]] | `memory` | I²C | MB85RC256V 256 Kbit (32 KiB) FRAM: no write delay, ≥ 10¹² cycles, up to 8 per bus |
 | [[LPS33HW]] | `pressure` | I²C, SPI | Water-resistant MEMS pressure + temperature, 260–1260 hPa, 24-bit, IPx8 sealed |
 | [[MCP23017]] | `io_expander` | I²C | 16-bit bidirectional IO expander, dual-port, per-pin pull-ups and interrupts |
 | [[MCP2515]] | `comms` | SPI | Stand-alone CAN 2.0B controller; 3 TX + 2 RX buffers; 6 filters; up to 1 Mbit/s |
