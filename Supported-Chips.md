@@ -47,6 +47,7 @@
 | [[MCP9808]] | `temperature` | I²C | ±0.5°C max accuracy digital temperature sensor, 0.5–0.0625°C selectable resolution, 3 programmable boundaries with hysteresis, 8 selectable addresses |
 | [[MFRC522]] | `rfid` | SPI, I²C, UART | 13.56 MHz ISO/IEC 14443 A reader/writer; MIFARE Classic/Ultralight + NTAG; 64-byte FIFO; up to 848 kBd |
 | [[MPR121]] | `other` | I²C | 12-electrode capacitive touch controller, IRQ interrupt, configurable address 0x5A–0x5D |
+| [[MMA8451Q]] | `accelerometer` | I²C | 14-bit 3-axis accelerometer ±2/±4/±8 g, 32-sample FIFO, freefall/motion, transient, tap, orientation, Auto-SLEEP |
 | [[MPU-6050]] | `imu` | I²C, SPI | 6-axis IMU: 3-axis gyro (±250–2000 dps), 3-axis accel (±2–16 g), 1024-byte FIFO, DMP; MPU-6050 = I²C only, MPU-6000 adds SPI |
 | [[MPU-9250]] | `imu` | I²C, SPI | 9-axis IMU: 3-axis gyro (±250–2000 dps), 3-axis accel (±2–16 g), AK8963 magnetometer (±4800 µT), 512-byte FIFO, DMP |
 | [[MPU-9255]] | `imu` | I²C, SPI | 9-axis IMU, pin-compatible MPU-9250 successor: same register map, AK8963 magnetometer (±4800 µT), 512-byte FIFO, DMP, hardware wake-on-motion |
