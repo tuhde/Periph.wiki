@@ -24,6 +24,9 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[AD7705]] | ADC (2-channel, 16-bit sigma-delta) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AD7706]] | ADC (3-channel, 16-bit sigma-delta) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ADE7953]] | Power monitor (energy metering) | SPI, I²C, UART | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[ADS1013]] | ADC (1-channel, 12-bit) | I²C | — | — | — | — | — | — | — | — |
+| [[ADS1014]] | ADC (1-channel, 12-bit, PGA) | I²C | — | — | — | — | — | — | — | — |
+| [[ADS1015]] | ADC (4-channel, 12-bit) | I²C | — | — | — | — | — | — | — | — |
 | [[ADXL345]] | Accelerometer | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ADXL362]] | Accelerometer | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMA150]] | Accelerometer | I²C | — | — | — | — | — | — | — | — |
