@@ -21,6 +21,8 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | Chip | Category | Transports | Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
 |------|----------|------------|:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
 | [[24AA02UID]] | Memory (EEPROM) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[AD5243]] | Digital potentiometer (dual, 256-position) | I²C | — | — | — | — | — | — | — | — |
+| [[AD5248]] | Digital rheostat (dual, 256-position) | I²C | — | — | — | — | — | — | — | — |
 | [[AD7705]] | ADC (2-channel, 16-bit sigma-delta) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AD7706]] | ADC (3-channel, 16-bit sigma-delta) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ADE7953]] | Power monitor (energy metering) | SPI, I²C, UART | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

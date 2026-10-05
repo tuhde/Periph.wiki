@@ -3,6 +3,8 @@
 | Chip | Category | Transports | Description |
 |------|----------|------------|-------------|
 | [[24AA02UID]] | `memory` | I²C | 2 Kbit (256-byte) EEPROM with factory-programmed 32-bit unique serial number, fixed 0x50 |
+| [[AD5243]] | `adc_dac` | I²C | Dual 256-position I²C digital potentiometer (3-terminal), RAB 2.5/10/50/100 kΩ, volatile wiper with midscale preset, per-channel shutdown, fixed address 0x2C |
+| [[AD5248]] | `adc_dac` | I²C | Dual 256-position I²C digital rheostat (2-terminal), RAB 2.5/10/50/100 kΩ, volatile wiper with midscale preset, per-channel shutdown, four addresses 0x2C–0x2F via AD0/AD1 |
 | [[AD7705]] | `adc_dac` | SPI | 2-channel, 16-bit sigma-delta ADC, programmable gain 1–128, self-/system-calibration, fully external reference |
 | [[AD7706]] | `adc_dac` | SPI | 3-channel pseudo-differential (shared COMMON), 16-bit sigma-delta ADC, programmable gain 1–128, self-/system-calibration, fully external reference |
 | [[ADE7953]] | `power` | SPI, I²C, UART | Single-phase multifunction metering IC: active/reactive/apparent energy, RMS voltage/current, power factor, neutral-current tamper detection, autodetected transport |
