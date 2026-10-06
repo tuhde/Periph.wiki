@@ -317,3 +317,18 @@ For embedded platforms (MicroPython, CircuitPython, Arduino, Zephyr, Rust), the 
 |-----------|----------|
 | Read timeout | Raise `OSError` / throw `IOException` / return error |
 | Write failure | Raise `OSError` / throw `IOException` / return error |
+
+## Hardware enable (EN) pin and polarity
+
+Every connection can own an optional enable pin (`en_pin` / `enPin`): `conn.enable()` asserts it and resumes bus access, `conn.disable()` de-asserts it and gates all reads and writes. Chips differ in the pin's polarity — VL53L0X `XSHUT` and DRV2605 `EN` are active-high, DS1881 `CE` is active-low — so the polarity is configurable. The default is active-high.
+
+| Language | Active-low EN pin |
+|----------|-------------------|
+| Python | `I2CConnection(bus=1, addr=0x28, en_pin=pin, en_active_high=False)` |
+| C++ | last constructor argument: `bool enActiveHigh` (`false` = active-low) |
+| Node.js | last constructor argument `enActiveHigh` (`options.enActiveHigh` for SPI/UART/SiPo) |
+| Java / Kotlin / Groovy | `conn.setEnActiveHigh(false)` right after construction |
+| Go | `conn.SetEnActiveHigh(false)` right after construction |
+| Rust | drive the pin yourself with `embedded_hal::digital::OutputPin` (`set_low()` / `set_high()`) |
+
+The software gate is unaffected by polarity; `is_enabled()` always reports whether bus access is open.
