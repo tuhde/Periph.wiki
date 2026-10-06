@@ -11,6 +11,9 @@
 | [[ADS1013]] | `adc_dac` | I²C | 1-channel 12-bit ΔΣ ADC with fixed ±2.048 V range, 128–3300 SPS, internal reference; no PGA, mux or comparator. |
 | [[ADS1014]] | `adc_dac` | I²C | 1-channel 12-bit ΔΣ ADC with PGA (±6.144–±0.256 V), 128–3300 SPS, internal reference, programmable comparator and ALERT/RDY pin. |
 | [[ADS1015]] | `adc_dac` | I²C | 4-channel 12-bit ΔΣ ADC with input mux, PGA (±6.144–±0.256 V), 128–3300 SPS, internal reference, programmable comparator and ALERT/RDY pin. |
+| [[ADS1113]] | `adc_dac` | I²C | 1-channel 16-bit ΔΣ ADC with fixed ±2.048 V range, 8–860 SPS, internal reference; no PGA, mux or comparator |
+| [[ADS1114]] | `adc_dac` | I²C | 1-channel 16-bit ΔΣ ADC with PGA (±6.144–±0.256 V), 8–860 SPS, internal reference, programmable comparator and ALERT/RDY pin |
+| [[ADS1115]] | `adc_dac` | I²C | 4-channel 16-bit ΔΣ ADC with input mux, PGA (±6.144–±0.256 V), 8–860 SPS, internal reference, programmable comparator and ALERT/RDY pin |
 | [[ADXL345]] | `accelerometer` | I²C, SPI | 3-axis MEMS accelerometer, ±2–±16 g, 13-bit, 32-level FIFO, tap/activity/free-fall detection |
 | [[ADXL362]] | `accelerometer` | SPI | Ultralow-power 3-axis MEMS accelerometer, ±2–±8 g, 12-bit, 512-sample FIFO, 270 nA autonomous wake-up mode |
 | [[BMA150]] | `accelerometer` | I²C | Triaxial 10-bit MEMS accelerometer, ±2–±8 g, temperature output, low-g/high-g/any-motion interrupts |
