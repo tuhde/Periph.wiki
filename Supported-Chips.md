@@ -32,6 +32,7 @@
 | [[BMP384]] | `pressure` | I²C, SPI | High-precision barometric pressure + temperature, 300–1250 hPa, configurable oversampling ×1–×32, IIR filter, FIFO |
 | [[BMP581]] | `pressure` | I²C, SPI | Barometric pressure + temperature, 30–125 kPa, 24-bit, IIR filter, FIFO |
 | [[CAT5171]] | `adc_dac` | I²C | Single 256-position I²C digital potentiometer (3-terminal), RAB 50/100 kΩ, volatile wiper with midscale preset, shutdown, two addresses (0x2C/0x2D) |
+| [[CS43L22]] | `adc_dac` | I²C | Low-power stereo audio DAC with headphone and Class-D speaker amplifiers, DSP (tone, limiter, beep), analog passthrough; I²C control port, I²S audio, ID-register probe |
 | [[DHT11]] | `humidity` | DHTxx | Low-cost temperature + humidity, single-wire protocol, ±2 °C / ±5 %RH, 2 s min sampling interval |
 | [[DRV2605]] | `motor` | I²C | Haptic driver for ERM/LRA actuators: 123-effect ROM library, waveform sequencer, RTP, smart-loop auto-calibration |
 | [[DRV8830]] | `motor` | I²C | Brushed DC H-bridge with PWM output-voltage regulation, current limit, fault reporting, 9 selectable addresses |
