@@ -35,6 +35,7 @@
 | [[DHT11]] | `humidity` | DHTxx | Low-cost temperature + humidity, single-wire protocol, ±2 °C / ±5 %RH, 2 s min sampling interval |
 | [[DRV2605]] | `motor` | I²C | Haptic driver for ERM/LRA actuators: 123-effect ROM library, waveform sequencer, RTP, smart-loop auto-calibration |
 | [[DRV8830]] | `motor` | I²C | Brushed DC H-bridge with PWM output-voltage regulation, current limit, fault reporting, 9 selectable addresses |
+| [[DS1881]] | `adc_dac` | I²C | Dual nonvolatile audio log-taper digital potentiometer: 1 dB steps 0 to −62 dB + mute (or DS1808-compatible 33 positions), zero-crossing detection, EEPROM storage, eight addresses |
 | [[DS3231]] | `rtc` | I²C | Extremely accurate RTC with integrated TCXO/crystal, ±2 ppm (±3.5 ppm industrial), 2 alarms, digital temp sensor, fixed 0x68 |
 | [[ENS160]] | `gas` | I²C, SPI | Digital multi-gas sensor: TVOC, eCO2, AQI-UBA (1–5), automatic baseline correction |
 | [[HX710A]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells with built-in temperature sensor, fixed gain 128, HX711 2-wire protocol |
