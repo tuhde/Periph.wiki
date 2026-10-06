@@ -32,6 +32,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[ADS1113]] | ADC (1-channel, 16-bit) | I²C | — | — | — | — | — | — | — | — |
 | [[ADS1114]] | ADC (1-channel, 16-bit, PGA) | I²C | — | — | — | — | — | — | — | — |
 | [[ADS1115]] | ADC (4-channel, 16-bit) | I²C | — | — | — | — | — | — | — | — |
+| [[ADS7828]] | ADC (8-channel, 12-bit) | I²C | — | — | — | — | — | — | — | — |
 | [[ADXL345]] | Accelerometer | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ADXL362]] | Accelerometer | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMA150]] | Accelerometer | I²C | — | — | — | — | — | — | — | — |
