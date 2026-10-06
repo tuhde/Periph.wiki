@@ -48,6 +48,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[BMP280]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMP384]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMP581]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[CAT5171]] | Digital potentiometer (single, 256-position) | I²C | — | — | — | — | — | — | — | — |
 | [[DHT11]] | Temperature/humidity (single-wire) | DHTxx | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[DRV2605]] | Haptic driver (ERM/LRA) | I²C | — | — | — | — | — | — | — | — |
 | [[DRV8830]] | Motor driver (brushed DC, PWM voltage regulation) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
