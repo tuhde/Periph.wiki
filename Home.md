@@ -85,6 +85,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[MCP4728]] | 12-bit DAC (4-ch) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP9808]] | Temperature (±0.5°C accuracy) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCA6408A]] | IO expander (8-bit, low-voltage) | I²C, SMBus | — | — | — | — | — | — | — | — |
+| [[PCA9536]] | IO expander (4-bit) | I²C, SMBus | — | — | — | — | — | — | — | — |
 | [[PCF8523]] | RTC (alarm, dual timers, calibration) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8574]] | IO expander (8-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8575]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
