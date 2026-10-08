@@ -14,6 +14,7 @@ Exit codes: 0 = all passed, 1 = any failure, 2 = test did not complete.
    cp cpp/testconfig_zephyr.example  cpp/testconfig_zephyr
    cp cpp/testconfig_espidf.example  cpp/testconfig_espidf
    cp cpp/testconfig_picosdk.example cpp/testconfig_picosdk
+   cp cpp/testconfig_stm32cube.example cpp/testconfig_stm32cube
    cp python/testconfig.example      python/testconfig
    cp nodejs/testconfig.example      nodejs/testconfig
    cp rust/testconfig.example        rust/testconfig
@@ -28,6 +29,7 @@ Exit codes: 0 = all passed, 1 = any failure, 2 = test did not complete.
    cpp/test_zephyr.sh     power/ina226
    cpp/test_espidf.sh     power/ina226
    cpp/test_picosdk.sh    power/ina226
+   cpp/test_stm32cube.sh  accelerometer/adxl345
    python/test_mp.sh      power/ina226
    python/test_cp.sh      power/ina226
    python/test_linux.sh   power/ina226
@@ -51,6 +53,7 @@ cpp/test_linux.sh    --compile-only power/ina226
 cpp/test_zephyr.sh   --compile-only power/ina226
 cpp/test_espidf.sh   --compile-only power/ina226
 cpp/test_picosdk.sh  --compile-only power/ina226
+cpp/test_stm32cube.sh --compile-only accelerometer/adxl345
 rust/test_linux.sh   --compile-only power/ina226
 ```
 
@@ -202,6 +205,24 @@ Builds each test as a standalone ESP-IDF project, flashes with `idf.py -p <port>
 | `SERIAL_TIMEOUT` | Seconds to wait (default 20) |
 
 Builds each test as a standalone pico-sdk CMake project, flashes the resulting UF2 via `picotool load -x`, and reads the USB-CDC serial output. Default I²C pins are `GP4` SDA / `GP5` SCL on `i2c0`; SPI uses `GP3` MOSI on `spi0`.
+
+---
+
+### STM32Cube (NUCLEO-F411RE)
+
+**Runner:** `cpp/test_stm32cube.sh`  
+**Prerequisites:** `arm-none-eabi-gcc`, `cmake`, a local STM32CubeF4 checkout with its CMSIS-device and HAL-driver submodules (`STM32CUBE_FW_PATH`, see `TOOLCHAINS.md`), `st-flash` (`stlink-tools`), `pyserial`, a NUCLEO-F411RE connected by USB
+
+**Config:** `cpp/testconfig_stm32cube` (or `--board nucleo-f411re`)
+
+| Variable | Description |
+|----------|-------------|
+| `STM32CUBE_FW_PATH` | Path to a local STM32CubeF4 checkout (or export it in the environment) |
+| `STM32CUBE_PORT` | ST-LINK virtual COM port, e.g. `/dev/ttyACM0` |
+| `I2C_ADDR` | Device I²C address (hex) |
+| `SERIAL_TIMEOUT` | Seconds to wait (default 20) |
+
+Builds each test as a standalone bare-metal CMake project, flashes the `.bin` to `0x8000000` with `st-flash`, and reads the ST-LINK virtual COM port at 115200 baud. Default wiring: I2C1 on `PB8` SCL / `PB9` SDA (Arduino header D15 / D14); SPI1 on `PA5` SCK / `PA6` MISO / `PA7` MOSI with CS on `PB6`; USART2 (`PA2` / `PA3`) is the ST-LINK serial port. Edit the file-scope init functions at the top of the per-chip `main.cpp` to change pins.
 
 ---
 

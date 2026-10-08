@@ -30,9 +30,12 @@ Two-wire bus (SDA + SCL). Multiple devices share the bus, addressed by 7-bit add
 | Zephyr RTOS | `I2CConnectionZephyr` | `I2CConnectionZephyr.h` |
 | ESP-IDF | `I2CConnectionESPIDF` | `I2CConnectionESPIDF.h` |
 | Raspberry Pi Pico SDK | `I2CConnectionPicoSDK` | `I2CConnectionPicoSDK.h` |
+| STM32Cube (NUCLEO-F411RE) | `I2CConnectionSTM32Cube` | `I2CConnectionSTM32Cube.h` |
 | Node.js | `I2CConnection` | `periph/src/connection/i2c` |
 | Rust | generic over `embedded-hal::i2c::I2c` | any `embedded-hal` impl |
 | JVM (Java / Kotlin / Groovy) | `I2CConnection` | `it.uhde.periph.connection.I2CConnection` |
+
+**STM32Cube:** `I2CConnectionSTM32Cube(&hi2c1, addr)` wraps an `I2C_HandleTypeDef*` that the caller has already initialised (clock, pins, `HAL_I2C_Init()`). The blocking HAL has no repeated-START primitive, so `write_read` issues a STOP/START between the write and read phases. HAL status is not returned through the `Connection` interface; it is recorded and available through `last_status()` and `error_count()`.
 
 ### Construction
 
@@ -181,6 +184,8 @@ Single-wire write-only NZR protocol at 800 Kbps. Used for WS2812B-compatible add
 
 All platforms use SPI bit-encoding: each NeoPixel bit is encoded as 3 SPI bits at 2.4 MHz on MOSI. No platform-specific timing libraries are used.
 
+**STM32Cube exception:** on the NUCLEO-F411RE, SPI1 sits on the 100 MHz APB2 clock and cannot produce 2.4 MHz, so the STM32Cube examples run it at 100 MHz / 32 = 3.125 MHz, the nearest rate. Bit timing and the reset pad are therefore slightly off the datasheet values and unverified on hardware.
+
 **Hardware:** The NeoPixel DIN pin must connect to SPI MOSI. SCK, MISO, and CS are unused.
 
 ### Bit timing
@@ -234,6 +239,7 @@ DE polarity is active-high on all platforms. The connection tries kernel-level R
 | Zephyr RTOS | `UARTConnectionZephyr` | `UARTConnectionZephyr.h` |
 | ESP-IDF | `UARTConnectionESPIDF` | `UARTConnectionESPIDF.h` |
 | Raspberry Pi Pico SDK | `UARTConnectionPicoSDK` | `UARTConnectionPicoSDK.h` |
+| STM32Cube (NUCLEO-F411RE) | `UARTConnectionSTM32Cube` | `UARTConnectionSTM32Cube.h` |
 | Node.js | `UARTConnection` | `periph/src/connection/uart` |
 | Rust | generic over `embedded_io::Read + Write` | any `embedded-io` impl |
 | JVM (Java / Kotlin / Groovy) | `UARTConnection` | `it.uhde.periph.connection.UARTConnection` |

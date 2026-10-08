@@ -4,7 +4,7 @@ Scan an I²C bus and find out which of the library's supported chips are connect
 
 - **Spec:** `specs/feature_i2c_discovery.md` (issue #128)
 - **Registry:** `registry/chips.json` — one entry per I²C chip: addresses, identity register, probe safety. The per-language tables are generated from it (`node registry/scripts/generate.js`).
-- **Host targets only.** MicroPython, CircuitPython, Arduino, Zephyr, ESP-IDF, Pico SDK and TinyGo already know their wiring at build time and don't carry the registry.
+- **Host targets only.** MicroPython, CircuitPython, Arduino, Zephyr, ESP-IDF, Pico SDK, STM32Cube and TinyGo already know their wiring at build time and don't carry the registry.
 
 ## How it works
 

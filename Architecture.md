@@ -27,20 +27,22 @@ python/
   tests/
 cpp/
   src/
-    connection/         # I2CConnection.h + Linux/Zephyr/ESPIDF/PicoSDK variants, SPI/UART/NeoPixel/HX711/SiPo/DHTxx equivalents
-    chips/<category>/   # One header + source per chip, shared across all five C++ targets
+    connection/         # I2CConnection.h + Linux/Zephyr/ESPIDF/PicoSDK/STM32Cube variants, SPI/UART/NeoPixel/HX711/SiPo/DHTxx equivalents
+    chips/<category>/   # One header + source per chip, shared across all six C++ targets
   examples/
     arduino/<category>/<Chip>/    # minimal/, complete/, demo/  →  <tier>.ino (dir name = filename)
     linux/<category>/<Chip>/      # minimal/, complete/, demo/  →  main.cpp (built with g++ directly)
     zephyr/<category>/<Chip>/     # minimal/, complete/, demo/  →  main.cpp, CMakeLists.txt, prj.conf
     espidf/<category>/<Chip>/     # minimal/, complete/, demo/  →  CMakeLists.txt, main/CMakeLists.txt, main/main.cpp, sdkconfig.defaults
     picosdk/<category>/<Chip>/    # minimal/, complete/, demo/  →  CMakeLists.txt, src/main.cpp
+    stm32cube/<category>/<Chip>/  # minimal/, complete/, demo/  →  CMakeLists.txt, Core/Src/main.cpp
   tests/<category>/
     <chip>_test/          # Arduino
     <chip>_test_linux/    # Linux GCC
     <chip>_test_zephyr/   # Zephyr RTOS
     <chip>_test_espidf/   # ESP-IDF
     <chip>_test_picosdk/  # Raspberry Pi Pico SDK
+    <chip>_test_stm32cube/  # STM32Cube (NUCLEO-F411RE)
 rust/
   periph/src/
     connection/         # embedded-hal wrappers (NeoPixel, etc.)
@@ -166,6 +168,7 @@ UIFlow 1 blocks ([[UIFlow-1]]) and UIFlow 2 blocks ([[UIFlow-2]]) are not a four
 #include "I2CConnectionZephyr.h"   // Zephyr RTOS I2C subsystem
 #include "I2CConnectionESPIDF.h"   // ESP-IDF driver-ng i2c_master_dev_handle_t
 #include "I2CConnectionPicoSDK.h"  // Raspberry Pi Pico SDK hardware_i2c
+#include "I2CConnectionSTM32Cube.h" // STM32 HAL I2C_HandleTypeDef*
 ```
 
 **Node.js**

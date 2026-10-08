@@ -7,7 +7,7 @@ A multi-language library of drivers for peripheral chips — sensors, actuators,
 | Language | Platforms |
 |----------|-----------|
 | **Python** | MicroPython, CircuitPython, Linux (`/dev/i2c-N` via `smbus2`), M5Stack UIFlow 1 and UIFlow 2 (Blockly custom blocks) |
-| **C++** | Arduino, Linux GCC, Zephyr RTOS, ESP-IDF, Raspberry Pi Pico SDK |
+| **C++** | Arduino, Linux GCC, Zephyr RTOS, ESP-IDF, Raspberry Pi Pico SDK, STM32Cube (bare-metal HAL, NUCLEO-F411RE) |
 | **Node.js / Node-RED** | Linux, any Node.js host |
 | **Rust** | Linux (`linux-embedded-hal`), any `embedded-hal` target |
 | **Go** | Linux (`go build`, `golang.org/x/sys/unix`) and TinyGo (Raspberry Pi Pico W) |

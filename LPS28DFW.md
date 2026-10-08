@@ -141,7 +141,7 @@ Decoder `lps28dfw` (`sigrok/lps28dfw/`) stacks on the `i2c` decoder. See [[Sigro
 |:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
 | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
-C++ additionally supports Arduino, Linux GCC, Zephyr RTOS, ESP-IDF, and Raspberry Pi Pico SDK. Rust additionally supports ESP32-S3 bare-metal (esp-hal). Go additionally supports TinyGo (Raspberry Pi Pico W). A sigrok protocol decoder is available at `sigrok/lps28dfw/`. UIFlow 1 (`.m5b`) blocks are available for MicroPython on M5Stack; the UIFlow 2 (`.m5b2`) block is a placeholder pending a real export from the Block Designer (see `python/uiflow2/UIFLOW2_BLOCKS.md`).
+C++ additionally supports Arduino, Linux GCC, Zephyr RTOS, ESP-IDF, Raspberry Pi Pico SDK, and STM32Cube (NUCLEO-F411RE). Rust additionally supports ESP32-S3 bare-metal (esp-hal). Go additionally supports TinyGo (Raspberry Pi Pico W). A sigrok protocol decoder is available at `sigrok/lps28dfw/`. UIFlow 1 (`.m5b`) blocks are available for MicroPython on M5Stack; the UIFlow 2 (`.m5b2`) block is a placeholder pending a real export from the Block Designer (see `python/uiflow2/UIFLOW2_BLOCKS.md`).
 
 ## See also
 
