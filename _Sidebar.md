@@ -4,6 +4,7 @@
 - [[Architecture]]
 - [[Connections]]
 - [[I2C-Discovery]]
+- [[IL0373]]
 - [[UC8276C]]
 - [[UIFlow-1]]
 - [[UIFlow-2]]

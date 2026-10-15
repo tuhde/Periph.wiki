@@ -42,6 +42,7 @@
 | [[HX710A]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells with built-in temperature sensor, fixed gain 128, HX711 2-wire protocol |
 | [[HX710B]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells with DVDD−AVDD battery-voltage-difference detection, fixed gain 128, HX711 2-wire protocol |
 | [[HX711]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells, gain 128/64/32, custom 2-wire protocol |
+| [[IL0373]] | `display` | SPI | 104×212 black/white e-paper controller (Waveshare 2.13inch e-Paper (D)): DisplayConnection (SPI + D/C#, RES#, BUSY), vendor power flow, half-duplex reads (status, temperature, revision, VCOM, OTP) |
 | [[LPS22DF]] | `pressure` | I²C, SPI | MEMS barometric pressure + temperature, 260–1260 hPa, 24-bit, embedded FIFO |
 | [[LPS28DFW]] | `pressure` | I²C | Dual full-scale digital barometer, 260–1260/4060 hPa, water-resistant, 128-sample FIFO |
 | [[ICM-20948]] | `imu` | I²C | 9-axis IMU: 3-axis gyro (±250–±2000 dps), 3-axis accel (±2–±16 g), AK09916 magnetometer, 4 KiB FIFO, four register banks, wake-on-motion |
