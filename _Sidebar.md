@@ -4,6 +4,7 @@
 - [[Architecture]]
 - [[Connections]]
 - [[I2C-Discovery]]
+- [[UC8276C]]
 - [[UIFlow-1]]
 - [[UIFlow-2]]
 - [[Adding-a-Chip]]
