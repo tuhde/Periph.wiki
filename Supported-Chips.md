@@ -17,17 +17,17 @@
 | [[ADS7828]] | `adc_dac` | I²C | 8-channel 12-bit SAR ADC (single-ended or differential), internal 2.5 V reference, 50 kSPS, command-byte interface, four addresses |
 | [[ADXL345]] | `accelerometer` | I²C, SPI | 3-axis MEMS accelerometer, ±2–±16 g, 13-bit, 32-level FIFO, tap/activity/free-fall detection |
 | [[ADXL362]] | `accelerometer` | SPI | Ultralow-power 3-axis MEMS accelerometer, ±2–±8 g, 12-bit, 512-sample FIFO, 270 nA autonomous wake-up mode |
-| [[BMA150]] | `accelerometer` | I²C | Triaxial 10-bit MEMS accelerometer, ±2–±8 g, temperature output, low-g/high-g/any-motion interrupts |
-| [[BMA180]] | `accelerometer` | I²C | Triaxial 14-bit MEMS accelerometer, ±1–±16 g, selectable bandwidth, low-g/high-g/slope/tap interrupts, offset calibration |
 | [[AHT21]] | `environmental` | I²C | Calibrated temperature + humidity, fixed 0x38, command-based protocol |
 | [[APA102]] | `led` | SPI | Addressable RGB LED, 32-bit per pixel, 5-bit hardware brightness, BGR wire order, 2-wire synchronous SPI |
 | [[APDS-9930]] | `light` | I²C | Digital ambient light (dual-channel, IR-compensated) and proximity sensor, factory-calibrated to 100 mm, fixed 0x39 |
 | [[APDS9960]] | `light` | I²C | Digital proximity, 16-bit RGBC ambient light, and 4-directional gesture sensor, fixed 0x39 |
 | [[AS5600]] | `magnetometer` | I²C | 12-bit contactless magnetic rotary position sensor, 0.088°/LSB, fixed 0x36 |
-| [[BMP085]] | `pressure` | I²C | Piezo-resistive barometric pressure + temperature, 300–1100 hPa, four oversampling modes, fixed 0x77; BMP180 is the function-compatible successor |
+| [[BMA150]] | `accelerometer` | I²C | Triaxial 10-bit MEMS accelerometer, ±2–±8 g, temperature output, low-g/high-g/any-motion interrupts |
+| [[BMA180]] | `accelerometer` | I²C | Triaxial 14-bit MEMS accelerometer, ±1–±16 g, selectable bandwidth, low-g/high-g/slope/tap interrupts, offset calibration |
 | [[BME280]] | `environmental` | I²C, SPI | Combined humidity + pressure + temperature; BMP280 + humidity front-end; ±3 %RH, ±1 hPa, ±1 °C; forced and normal modes; IIR filter |
-| [[BMP180]] | `pressure` | I²C | Barometric pressure + temperature, 300–1100 hPa |
 | [[BME680]] | `environmental` | I²C | 4-in-1 environmental sensor: temperature, pressure, humidity, and MOx gas resistance; 10-slot heater profile; outputs raw Ω |
+| [[BMP085]] | `pressure` | I²C | Piezo-resistive barometric pressure + temperature, 300–1100 hPa, four oversampling modes, fixed 0x77; BMP180 is the function-compatible successor |
+| [[BMP180]] | `pressure` | I²C | Barometric pressure + temperature, 300–1100 hPa |
 | [[BMP280]] | `pressure` | I²C, SPI | Barometric pressure + temperature, 300–1100 hPa, configurable oversampling ×1–×16, IIR filter |
 | [[BMP384]] | `pressure` | I²C, SPI | High-precision barometric pressure + temperature, 300–1250 hPa, configurable oversampling ×1–×32, IIR filter, FIFO |
 | [[BMP581]] | `pressure` | I²C, SPI | Barometric pressure + temperature, 30–125 kPa, 24-bit, IIR filter, FIFO |
@@ -42,31 +42,31 @@
 | [[HX710A]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells with built-in temperature sensor, fixed gain 128, HX711 2-wire protocol |
 | [[HX710B]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells with DVDD−AVDD battery-voltage-difference detection, fixed gain 128, HX711 2-wire protocol |
 | [[HX711]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells, gain 128/64/32, custom 2-wire protocol |
-| [[IL0373]] | `display` | SPI | 104×212 black/white e-paper controller (Waveshare 2.13inch e-Paper (D)): DisplayConnection (SPI + D/C#, RES#, BUSY), vendor power flow, half-duplex reads (status, temperature, revision, VCOM, OTP) |
-| [[LPS22DF]] | `pressure` | I²C, SPI | MEMS barometric pressure + temperature, 260–1260 hPa, 24-bit, embedded FIFO |
-| [[LPS28DFW]] | `pressure` | I²C | Dual full-scale digital barometer, 260–1260/4060 hPa, water-resistant, 128-sample FIFO |
 | [[ICM-20948]] | `imu` | I²C | 9-axis IMU: 3-axis gyro (±250–±2000 dps), 3-axis accel (±2–±16 g), AK09916 magnetometer, 4 KiB FIFO, four register banks, wake-on-motion |
+| [[IL0373]] | `display` | SPI | 104×212 black/white e-paper controller (Waveshare 2.13inch e-Paper (D)): DisplayConnection (SPI + D/C#, RES#, BUSY), vendor power flow, half-duplex reads (status, temperature, revision, VCOM, OTP) |
 | [[INA219]] | `power` | I²C, SMBus | 26V 12-bit current/voltage/power monitor |
 | [[INA226]] | `power` | I²C, SMBus | 36V 16-bit current/voltage/power monitor with hardware averaging |
 | [[INA3221]] | `power` | I²C, SMBus | 26V 3-channel current/voltage monitor |
 | [[L3GD20H]] | `gyroscope` | I²C, SPI | 3-axis MEMS gyroscope, ±250/±500/±2000 dps, 16-bit, 32-slot FIFO, 95–760 Hz ODR; also supports L3GD20 (WHO_AM_I 0xD4) |
 | [[LIS3DH]] | `accelerometer` | I²C | Ultra-low-power 3-axis MEMS accelerometer, ±2–±16 g, 8/10/12-bit, 32-level FIFO, two inertial interrupt generators, click detection, aux ADC |
+| [[LPS22DF]] | `pressure` | I²C, SPI | MEMS barometric pressure + temperature, 260–1260 hPa, 24-bit, embedded FIFO |
+| [[LPS28DFW]] | `pressure` | I²C | Dual full-scale digital barometer, 260–1260/4060 hPa, water-resistant, 128-sample FIFO |
+| [[LPS33HW]] | `pressure` | I²C, SPI | Water-resistant MEMS pressure + temperature, 260–1260 hPa, 24-bit, IPx8 sealed |
 | [[LSM303]] | `accelerometer` | I²C | 3-axis accelerometer (±2–±16 g, FIFO, inertial interrupts, click) + 3-axis magnetometer (±130–±810 µT) e-compass module, two I²C addresses |
 | [[MB85RC]] | `memory` | I²C | MB85RC256V 256 Kbit (32 KiB) FRAM: no write delay, ≥ 10¹² cycles, up to 8 per bus |
-| [[LPS33HW]] | `pressure` | I²C, SPI | Water-resistant MEMS pressure + temperature, 260–1260 hPa, 24-bit, IPx8 sealed |
-| [[MCP23008]] | `io_expander` | I²C, SPI | 8-bit GPIO expander (MCP23008 I²C / MCP23S08 SPI): per-pin direction, polarity, 100 kΩ pull-ups, interrupt-on-change with INTCAP, 25 mA drive |
-| [[MCP23017]] | `io_expander` | I²C | 16-bit bidirectional IO expander, dual-port, per-pin pull-ups and interrupts |
 | [[MCP2515]] | `comms` | SPI | Stand-alone CAN 2.0B controller; 3 TX + 2 RX buffers; 6 filters; up to 1 Mbit/s |
-| [[NEO-6]] | `gnss` | UART, I²C, SPI | u-blox 6 50-channel GPS receiver; 2.5 m accuracy; –162 dBm tracking; NMEA + UBX |
 | [[MCP4725]] | `adc_dac` | I²C | 12-bit DAC with EEPROM power-up restore |
 | [[MCP4728]] | `adc_dac` | I²C | Quad-channel 12-bit DAC, per-channel V_REF/gain/power-down, EEPROM power-up restore |
 | [[MCP9808]] | `temperature` | I²C | ±0.5°C max accuracy digital temperature sensor, 0.5–0.0625°C selectable resolution, 3 programmable boundaries with hysteresis, 8 selectable addresses |
+| [[MCP23008]] | `io_expander` | I²C, SPI | 8-bit GPIO expander (MCP23008 I²C / MCP23S08 SPI): per-pin direction, polarity, 100 kΩ pull-ups, interrupt-on-change with INTCAP, 25 mA drive |
+| [[MCP23017]] | `io_expander` | I²C | 16-bit bidirectional IO expander, dual-port, per-pin pull-ups and interrupts |
 | [[MFRC522]] | `rfid` | SPI, I²C, UART | 13.56 MHz ISO/IEC 14443 A reader/writer; MIFARE Classic/Ultralight + NTAG; 64-byte FIFO; up to 848 kBd |
-| [[MPR121]] | `other` | I²C | 12-electrode capacitive touch controller, IRQ interrupt, configurable address 0x5A–0x5D |
 | [[MMA8451Q]] | `accelerometer` | I²C | 14-bit 3-axis accelerometer ±2/±4/±8 g, 32-sample FIFO, freefall/motion, transient, tap, orientation, Auto-SLEEP |
+| [[MPR121]] | `other` | I²C | 12-electrode capacitive touch controller, IRQ interrupt, configurable address 0x5A–0x5D |
 | [[MPU-6050]] | `imu` | I²C, SPI | 6-axis IMU: 3-axis gyro (±250–2000 dps), 3-axis accel (±2–16 g), 1024-byte FIFO, DMP; MPU-6050 = I²C only, MPU-6000 adds SPI |
 | [[MPU-9250]] | `imu` | I²C, SPI | 9-axis IMU: 3-axis gyro (±250–2000 dps), 3-axis accel (±2–16 g), AK8963 magnetometer (±4800 µT), 512-byte FIFO, DMP |
 | [[MPU-9255]] | `imu` | I²C, SPI | 9-axis IMU, pin-compatible MPU-9250 successor: same register map, AK8963 magnetometer (±4800 µT), 512-byte FIFO, DMP, hardware wake-on-motion |
+| [[NEO-6]] | `gnss` | UART, I²C, SPI | u-blox 6 50-channel GPS receiver; 2.5 m accuracy; –162 dBm tracking; NMEA + UBX |
 | [[PCA6408A]] | `io_expander` | I²C, SMBus | Low-voltage 8-bit I/O expander with dual supply rails (level translation), polarity inversion, 25 mA outputs, open-drain INT, RESET pin; no internal pull-ups |
 | [[PCA9536]] | `io_expander` | I²C, SMBus | 4-bit I/O expander in 8 pins, fixed address 0x41, polarity inversion, 25 mA outputs, always-on weak pull-up, no interrupt/reset pins |
 | [[PCF8523]] | `rtc` | I²C | RTC with battery switch-over, 1 alarm (minute/hour/day/weekday), 2 timers (watchdog/countdown), programmable clock output, offset calibration, fixed 0x68 |
