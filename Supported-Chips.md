@@ -82,7 +82,7 @@
 | [[SK6812RGBW]] | `led` | NeoPixel | Addressable RGBW LED, 32-bit per pixel, single-wire cascade |
 | [[TMP117]] | `temperature` | I²C, SMBus | ±0.1°C max accuracy RTD-replacement digital temperature sensor, 16-bit/0.0078125°C resolution, EEPROM-persisted config/limits, 4 selectable addresses |
 | [[TPIC6B595]] | `io_expander` | SiPo | Power logic 8-bit shift register, 50V/150mA open-drain outputs, cascadable, avalanche-clamped |
-| [[UC8159]] | `display` | SPI | 600×448 seven-colour (ACeP) e-paper controller (Waveshare 5.65inch e-Paper (F)): DisplayConnection, 4 bpp frame, ~30 s refresh; C++ only so far |
+| [[UC8159]] | `display` | SPI | 600×448 seven-colour (ACeP) e-paper controller (Waveshare 5.65inch e-Paper (F)): DisplayConnection, 4 bpp frame, ~30 s refresh, half-duplex reads (status, temperature, low power, VCOM) |
 | [[UC8276C]] | `display` | SPI | 400×300 black/white/red e-paper controller: DisplayConnection (SPI + D/C#, RES#, BUSY_N), ~17 s refresh, half-duplex reads (status, temperature, revision, VCOM, OTP) |
 | [[VL53L0X]] | `tof` | I²C | 940 nm Time-of-Flight laser ranging, up to 2 m, 20–200 ms timing budget, 4 ranging profiles, threshold interrupts, programmable (volatile) address, default 0x29 |
 | [[VL53L1X]] | `tof` | I²C | 940 nm long-distance Time-of-Flight laser ranging, up to 4 m / 50 Hz, short/long distance modes, 15–500 ms timing budget, programmable 4×4–16×16 ROI, threshold interrupts, programmable (volatile) address, default 0x29; shares `VL53Base` with the VL53L0X |
