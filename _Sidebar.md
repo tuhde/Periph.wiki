@@ -5,6 +5,7 @@
 - [[Connections]]
 - [[I2C-Discovery]]
 - [[IL0373]]
+- [[SSD1331]]
 - [[UC8159]]
 - [[UC8276C]]
 - [[UIFlow-1]]
