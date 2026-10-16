@@ -81,6 +81,7 @@
 | [[SH1106]] | `display` | I²C, SPI | 132×64 monochrome OLED driver/controller: page-addressed RAM, internal charge pump, 256-step contrast, hardware vertical scroll, I²C and 4-wire SPI |
 | [[SK6812RGBW]] | `led` | NeoPixel | Addressable RGBW LED, 32-bit per pixel, single-wire cascade |
 | [[SSD1331]] | `display` | SPI | 96×64 RGB OLED controller (Waveshare 0.95inch RGB OLED): DisplayConnection without BUSY, 65k-colour framebuffer, hardware line/rectangle/copy/dim/clear, scrolling, parameters sent with D/C# low |
+| [[ST7036]] | `display` | SPI | Character LCD controller/driver (1×8 / 2×16 / 3×16 DOG-series modules, e.g. EA DOGM162W-A): HD44780-compatible plus extension table, booster/contrast on chip, 8 custom characters, write-only 4-wire serial |
 | [[TMP117]] | `temperature` | I²C, SMBus | ±0.1°C max accuracy RTD-replacement digital temperature sensor, 16-bit/0.0078125°C resolution, EEPROM-persisted config/limits, 4 selectable addresses |
 | [[TPIC6B595]] | `io_expander` | SiPo | Power logic 8-bit shift register, 50V/150mA open-drain outputs, cascadable, avalanche-clamped |
 | [[UC8159]] | `display` | SPI | 600×448 seven-colour (ACeP) e-paper controller (Waveshare 5.65inch e-Paper (F)): DisplayConnection, 4 bpp frame, ~30 s refresh, half-duplex reads (status, temperature, low power, VCOM) |
