@@ -84,7 +84,7 @@
 | [[ST7036]] | `display` | SPI | Character LCD controller/driver (1×8 / 2×16 / 3×16 DOG-series modules, e.g. EA DOGM162W-A): HD44780-compatible plus extension table, booster/contrast on chip, 8 custom characters, write-only 4-wire serial |
 | [[TMP117]] | `temperature` | I²C, SMBus | ±0.1°C max accuracy RTD-replacement digital temperature sensor, 16-bit/0.0078125°C resolution, EEPROM-persisted config/limits, 4 selectable addresses |
 | [[TPIC6B595]] | `io_expander` | SiPo | Power logic 8-bit shift register, 50V/150mA open-drain outputs, cascadable, avalanche-clamped |
-| [[UC1611s]] | `display` | I²C | 240×128 black/white STN/FSTN LCD controller-driver (EA DOGXL240-7): charge pump and software contrast on chip, command/data in the I²C address (two connections), 1-bit framebuffer, hardware scroll, partial display |
+| [[UC1611s]] | `display` | I²C, SPI | 240×128 black/white STN/FSTN LCD controller-driver (EA DOGXL240-7): charge pump and software contrast on chip, command/data in the I²C address (two connections), 1-bit framebuffer, hardware scroll, partial display |
 | [[UC8159]] | `display` | SPI | 600×448 seven-colour (ACeP) e-paper controller (Waveshare 5.65inch e-Paper (F)): DisplayConnection, 4 bpp frame, ~30 s refresh, half-duplex reads (status, temperature, low power, VCOM) |
 | [[UC8276C]] | `display` | SPI | 400×300 black/white/red e-paper controller: DisplayConnection (SPI + D/C#, RES#, BUSY_N), ~17 s refresh, half-duplex reads (status, temperature, revision, VCOM, OTP) |
 | [[VL53L0X]] | `tof` | I²C | 940 nm Time-of-Flight laser ranging, up to 2 m, 20–200 ms timing budget, 4 ranging profiles, threshold interrupts, programmable (volatile) address, default 0x29 |
