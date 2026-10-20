@@ -2,6 +2,7 @@
 
 | Chip | Category | Transports | Description |
 |------|----------|------------|-------------|
+| [[23X1024]] | `memory` | SPI | 23LC1024/23A1024 1-Mbit (128 KiB) serial SRAM: zero write time, unlimited cycles, byte/page/sequential modes |
 | [[24AA02UID]] | `memory` | I²C | 2 Kbit (256-byte) EEPROM with factory-programmed 32-bit unique serial number, fixed 0x50 |
 | [[AD5243]] | `adc_dac` | I²C | Dual 256-position I²C digital potentiometer (3-terminal), RAB 2.5/10/50/100 kΩ, volatile wiper with midscale preset, per-channel shutdown, fixed address 0x2C |
 | [[AD5248]] | `adc_dac` | I²C | Dual 256-position I²C digital rheostat (2-terminal), RAB 2.5/10/50/100 kΩ, volatile wiper with midscale preset, per-channel shutdown, four addresses 0x2C–0x2F via AD0/AD1 |
