@@ -99,6 +99,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[PCF8591]] | ADC/DAC (8-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[RDA5807M]] | FM radio tuner | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[RFM9x]] | LoRa transceiver | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[SD-SPI]] | SD card (SPI mode) | SPI | — | STM32Cube only | — | — | — | — | — | — |
 | [[SH1106]] | OLED display (132×64, monochrome) | I²C, SPI | — | — | — | — | — | — | — | — |
 | [[SK6812RGBW]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SSD1331]] | OLED display (96×64, RGB, hardware drawing engine) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
