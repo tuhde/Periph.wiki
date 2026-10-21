@@ -55,4 +55,4 @@ if (sd.status() == BlockError::Ok) {
 
 | Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
 |:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
-| — | STM32Cube only (so far) | — | — | — | — | — | — |
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
