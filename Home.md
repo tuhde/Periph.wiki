@@ -87,6 +87,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[MPU-6050]] | IMU (6-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MPU-9250]] | IMU (9-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MPU-9255]] | IMU (9-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[MX25L12845E]] | NOR flash (128 Mbit) | SPI | — | — | — | — | — | — | — | — |
 | [[NEO-6]] | GNSS / GPS | UART, I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCA6408A]] | IO expander (8-bit, low-voltage) | I²C, SMBus | — | — | — | — | — | — | — | — |
 | [[PCA9536]] | IO expander (4-bit) | I²C, SMBus | — | — | — | — | — | — | — | — |
