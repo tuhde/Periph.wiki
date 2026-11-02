@@ -63,6 +63,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[HX710A]] | 24-bit ADC (load cell + temp) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |
 | [[HX710B]] | 24-bit ADC (load cell + battery-diff) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |
 | [[HX711]] | 24-bit ADC (load cell) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |
+| [[HY3131]] | DMM analog front end (24-bit + 19-bit ADCs) | SPI | — | — | — | — | — | — | — | — |
 | [[ICM-20948]] | IMU (9-axis) | I²C | — | — | — | — | — | — | — | — |
 | [[IL0373]] | E-paper display controller (104×212, B/W) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[INA219]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
