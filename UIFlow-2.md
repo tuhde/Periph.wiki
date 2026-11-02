@@ -54,29 +54,37 @@ give a chip its own category the way UIFlow 1's manifests do (see `UIFLOW2_BLOCK
 |------|----------|--------|
 | [[ADXL345]] | `accelerometer` | init, x, y, z |
 | [[ADXL362]] | `accelerometer` | init, x, y, z, temperature, awake, set_range, soft_reset |
+| [[BMA150]] | `accelerometer` | init, x, y, z |
 | [[AD7705]] | `adc_dac` | init, configure, read_raw, read_voltage, self_calibrate, system_calibrate_zero/full, get/set_offset_calibration, get/set_gain_calibration, standby, wakeup, reset |
 | [[AD7706]] | `adc_dac` | init, configure, read_raw, read_voltage, self_calibrate, system_calibrate_zero/full, get/set_offset_calibration, get/set_gain_calibration, standby, wakeup, reset |
 | [[HX710A]] | `adc_dac` | init, is_ready, read_raw, set_rate, read_average, tare, get_offset, set_scale, get_scale, read_weight, read_temperature_raw, power_down, power_up |
 | [[HX710B]] | `adc_dac` | init, is_ready, read_raw, set_rate, read_average, tare, get_offset, set_scale, get_scale, read_weight, read_supply_diff_raw, power_down, power_up |
 | [[HX711]] | `adc_dac` | init, tare, set_scale, read_weight, read_raw |
+| [[HY3131]] | `adc_dac` | init, read_raw, read_voltage, data_ready, configure_ad1, set_ad1_input, set_ad1_reference, read_temperature_code, read_temperature, enable_ad2, read_ad2_raw, enable_lpf, read_lpf_raw, enable_rms, read_rms, enable_peak_hold, read_peak_min, read_peak_max, start_counter, read_flags, enable_interrupts, reset |
 | [[MCP4725]] | `adc_dac` | init, set_voltage, set_raw |
 | [[MCP4728]] | `adc_dac` | init, set_voltage, set_raw, set_all |
 | [[PCF8591]] | `adc_dac` | init, read_channel, read_channel_voltage, set_dac_voltage |
 | [[MCP2515]] | `comms` | init, send, recv, set_mode, set_filter, set_mask, set_one_shot, read_errors, reset |
 | [[RDA5807M]] | `comms` | init, set_frequency, frequency, set_volume, mute, seek |
 | [[RFM9x]] | `comms` | init, send, receive, configure, set_tx_power, last_packet_rssi, last_packet_snr, sleep |
+| [[IL0373]] | `display` | init, clear, set_pixel, draw_line, draw_rect, show, sleep |
 | [[PCF8576]] | `display` | init, clear, set_digit |
+| [[SSD1331]] | `display` | init, clear, set_pixel, draw_line, draw_rect, show, display |
+| [[ST7036]] | `display` | init, clear, home, set_cursor, write, print_at, set_contrast, cursor, display |
+| [[UC1611s]] | `display` | init, clear, fill, set_pixel, draw_line, draw_rect, show, show_page, set_contrast, set_display, set_invert, set_flip, set_scroll_line, sleep, wake |
+| [[UC8159]] | `display` | init, clear, set_pixel, draw_line, draw_rect, show, sleep |
+| [[UC8276C]] | `display` | init, clear, set_pixel, draw_line, draw_rect, show, sleep |
 | [[AHT21]] | `environmental` | init, read_temperature, read_humidity |
 | [[BME280]] | `environmental` | init, temperature, pressure, humidity |
 | [[BME680]] | `environmental` | init, temperature, pressure, humidity, gas_resistance |
 | [[ENS160]] | `gas` | init, read_aqi, read_tvoc, read_eco2 |
 | [[NEO-6]] | `gnss` | init, update, latitude, longitude, altitude |
-| [[L3G4200D]] | `gyroscope` | init, angular_rate, temperature, who_am_i, data_ready, status, fifo_samples — wrapper written, `.m5b2` export pending (see note below) |
+| [[L3G4200D]] | `gyroscope` | init, angular_rate, temperature, who_am_i, data_ready, status, fifo_samples |
 | [[L3GD20H]] | `gyroscope` | init, gyro, configure, gyro_raw, temperature, data_ready, configure_hp_filter, enable_hp_filter, configure_fifo, enable_fifo, fifo_level, read_fifo, set_power_mode |
 | [[DHT11]] | `humidity` | init, read_temperature, read_humidity |
 | [[MPU6050|MPU-6050]] | `imu` | init, accel_x/y/z, gyro_x/y/z, temperature, data_ready |
-| [[MPU9250|MPU-9250]] | `imu` | init, accel_x/y/z, gyro_x/y/z, temperature, data_ready — wrapper written, `.m5b2` export pending |
-| [[MPU9255|MPU-9255]] | `imu` | init, accel_x/y/z, gyro_x/y/z, temperature, data_ready — wrapper written, `.m5b2` export pending |
+| [[MPU9250|MPU-9250]] | `imu` | init, accel_x/y/z, gyro_x/y/z, temperature, data_ready |
+| [[MPU9255|MPU-9255]] | `imu` | init, accel_x/y/z, gyro_x/y/z, temperature, data_ready |
 | [[MCP23017]] | `io_expander` | init, set_pin_mode, write_pin, read_pin |
 | [[PCF8574]] | `io_expander` | init, set_pin_mode, write_pin, read_pin |
 | [[PCF8575]] | `io_expander` | init, set_pin_mode, write_pin, read_pin |
@@ -89,7 +97,11 @@ give a chip its own category the way UIFlow 1's manifests do (see `UIFLOW2_BLOCK
 | [[APDS-9930]] | `light` | init, lux, proximity, ch0, ch1, configure_als, configure_proximity, disable_wait, set_als_thresholds, set_proximity_thresholds, clear_interrupt, set_proximity_offset, sleep_after_interrupt |
 | [[AS5600]] | `magnetometer` | init, angle, angle_raw, is_magnet_detected/too_strong/too_weak |
 | [[HMC5883L]] | `magnetometer` | init, field_x/y/z, configure, set_gain, set_mode, data_ready, status, single_measurement_x/y/z, identify_id_a/b/c, self_test_x/y/z |
+| [[23X1024]] | `memory` | init, read_byte, write_byte, fill, size, set_mode, get_mode, reset_io |
 | [[24AA02UID]] | `memory` | init, read_uid, read_byte, write_byte |
+| [[MX25L12845E]] | `memory` | init, size, jedec_id, read_byte, write_byte, erase_sector, deep_power_down, wake |
+| [[SD-SPI]] | `memory` | init, block_count, card_type, read_byte, write_byte, fill_block, mount |
+| [[DRV8830]] | `motor` | init, drive, brake, stop, set_output, output_voltage, output_direction, fault, ocp, uvlo, ots, ilimit, clear_fault, poll_interrupt |
 | [[MPR121]] | `other` | init, touched, is_touched, filtered, baseline, configure_thresholds, configure_all_thresholds, configure_sampling, configure_debounce, stop, start, reset, clear_overcurrent |
 | [[ADE7953]] | `power` | init, voltage, current, current_b, active_power, active_energy, reactive_power, apparent_power, power_factor, line_frequency, line_period, waveform_sample |
 | [[INA219]] | `power` | init, voltage, shunt_voltage, current, power |
@@ -99,20 +111,22 @@ give a chip its own category the way UIFlow 1's manifests do (see `UIFLOW2_BLOCK
 | [[BMP180]] | `pressure` | init, read_temperature, read_pressure, read_altitude |
 | [[BMP280]] | `pressure` | init, read_temperature, read_pressure, read_altitude |
 | [[BMP384]] | `pressure` | init, read_temperature, read_pressure, read_altitude |
-| [[BMP581]] | `pressure` | init, read_temperature, read_pressure, read_altitude — wrapper written, `.m5b2` export pending |
+| [[BMP581]] | `pressure` | init, read_temperature, read_pressure, read_altitude |
 | [[LPS22DF]] | `pressure` | init, read_temperature, read_pressure, read_altitude |
 | [[LPS28DFW]] | `pressure` | init, read_temperature, read_pressure, configure, set_threshold |
 | [[LPS33HW]] | `pressure` | init, read_pressure, read_temperature, one_shot |
 | [[MFRC522]] | `rfid` | init, is_card_present, read_uid |
+| [[DS3231]] | `rtc` | init, set_datetime, year, month, day, weekday, hour, minute, second, read_temperature, force_temperature_conversion, set_alarm1, set_alarm2, enable_square_wave, disable_square_wave, enable_32khz_output, disable_32khz_output, oscillator_stopped, clear_oscillator_stopped, get_aging_offset, set_aging_offset, enable_interrupt, disable_interrupt, poll_interrupt |
+| [[PCF8523]] | `rtc` | init, set_datetime, year, month, day, weekday, hour, minute, second, set_alarm, alarm_minute, alarm_hour, alarm_day, alarm_weekday, configure_timer_a, disable_timer_a, read_timer_a, configure_timer_b, disable_timer_b, read_timer_b, set_clock_output, disable_clock_output, offset, set_offset, configure_battery_backup, is_battery_switched_over, clear_battery_switchover, is_battery_low, oscillator_stopped, software_reset, enable_interrupt, disable_interrupt, poll_interrupt |
+| [[MCP9808]] | `temperature` | init, read_temperature, set_resolution, get_resolution, shutdown, wake, is_shutdown, set_upper_limit, get_upper_limit, set_lower_limit, get_lower_limit, set_critical_limit, get_critical_limit, set_hysteresis, get_hysteresis, lock_critical_limit, lock_window_limits, is_critical_limit_locked, is_window_limits_locked, configure_alert, enable_alert, disable_alert, is_alert_asserted, clear_interrupt, poll_interrupt |
+| [[TMP117]] | `temperature` | init, read_temperature, configure, get_config, is_shutdown, trigger_one_shot, is_data_ready, set_high_limit, get_high_limit, set_low_limit, get_low_limit, set_temperature_offset, get_temperature_offset, reset, unlock_eeprom, lock_eeprom, is_eeprom_busy, read_eeprom_scratch, write_eeprom_scratch, configure_alert, poll_interrupt |
+| [[VL53L0X]] | `tof` | init, distance, range_valid, start_continuous, stop_continuous, read_continuous, data_ready, read_measurement, range_status, set_timing_budget, timing_budget, set_signal_rate_limit, signal_rate_limit, set_vcsel_pulse_period, vcsel_pulse_period, set_profile, set_offset, offset, set_crosstalk_compensation, recalibrate, set_address, set_interrupt_thresholds, interrupt_thresholds, model_id, revision_id, poll_interrupt, enable_interrupt, disable_interrupt |
+| [[VL53L1X]] | `tof` | init, distance, range_valid, start_continuous, stop_continuous, read_continuous, data_ready, read_measurement, range_status, set_timing_budget, timing_budget, set_distance_mode, distance_mode, set_inter_measurement, inter_measurement, set_signal_rate_limit, signal_rate_limit, set_sigma_threshold, sigma_threshold, set_roi, roi, set_roi_center, roi_center, optical_center, set_offset, offset, set_crosstalk_compensation, crosstalk_compensation, calibrate_offset, calibrate_crosstalk, recalibrate, set_address, set_interrupt_thresholds, interrupt_thresholds, model_id, module_type, revision_id, poll_interrupt, enable_interrupt, disable_interrupt |
 
-**`.m5b2` export pending:** L3G4200D, MPU-9250, MPU-9255, and BMP581 have a written wrapper class but no
-committed `.m5b2` yet — hand-building one requires pasting the wrapper into the real UiFlow 2 web IDE's
-Block Designer and exporting the result, which hasn't been done for these four. A placeholder
-`<Chip>.m5b2.note` marks the gap for L3G4200D and BMP581; see
-[`python/uiflow2/UIFLOW2_BLOCKS.md`](https://github.com/tuhde/Periph/blob/main/python/uiflow2/UIFLOW2_BLOCKS.md#5-workflow-adding-a-chips-m5b2)
-for the steps to close it. Every other chip listed above has both files committed.
+**Verification status:** only AHT21's `.m5b2` is a real Block Designer export. The `.m5b2` files for the other chips — including L3G4200D, MPU-9250, MPU-9255, BMP581 and DS3231, which were added most recently — are generated mechanically from each chip's wrapper class using the same layout as the verified template, and have not been imported into the real Block Designer. See
+[`python/uiflow2/README.md`](https://github.com/tuhde/Periph/blob/main/python/uiflow2/README.md) for details.
 
-Full source (all 52 chips) is in [`python/uiflow2/`](https://github.com/tuhde/Periph/tree/main/python/uiflow2).
+Full source (all 70 chips) is in [`python/uiflow2/`](https://github.com/tuhde/Periph/tree/main/python/uiflow2).
 
 ## Using these blocks
 

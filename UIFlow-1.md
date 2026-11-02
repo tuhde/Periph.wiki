@@ -60,18 +60,26 @@ real arguments. Every wrapped method already exists on the underlying driver in
 |------|----------|--------|
 | [[ADXL345]] | `accelerometer` | init, x, y, z |
 | [[ADXL362]] | `accelerometer` | init, awake, set_range, soft_reset, temperature, x, y, z |
+| [[BMA150]] | `accelerometer` | init, x, y, z |
 | [[AD7705]] | `adc_dac` | init, configure, get/set_gain_calibration, get/set_offset_calibration, read_raw, read_voltage, reset, self_calibrate, standby, system_calibrate_full, system_calibrate_zero, wakeup |
 | [[AD7706]] | `adc_dac` | init, configure, get/set_gain_calibration, get/set_offset_calibration, read_raw, read_voltage, reset, self_calibrate, standby, system_calibrate_full, system_calibrate_zero, wakeup |
 | [[HX710A]] | `adc_dac` | init, get_offset, get_scale, is_ready, power_down, power_up, read_average, read_raw, read_temperature_raw, read_weight, set_rate, set_scale, tare |
 | [[HX710B]] | `adc_dac` | init, get_offset, get_scale, is_ready, power_down, power_up, read_average, read_raw, read_supply_diff_raw, read_weight, set_rate, set_scale, tare |
 | [[HX711]] | `adc_dac` | init, read_raw, read_weight, set_scale, tare |
+| [[HY3131]] | `adc_dac` | init, read_raw, read_voltage, data_ready, configure_ad1, set_ad1_input, set_ad1_reference, read_temperature_code, read_temperature, enable_ad2, read_ad2_raw, enable_lpf, read_lpf_raw, enable_rms, read_rms, enable_peak_hold, read_peak_min, read_peak_max, start_counter, read_flags, enable_interrupts, reset |
 | [[MCP4725]] | `adc_dac` | init, set_raw, set_voltage |
 | [[MCP4728]] | `adc_dac` | init, set_all, set_raw, set_voltage |
 | [[PCF8591]] | `adc_dac` | init, read_channel, read_channel_voltage, set_dac_voltage |
 | [[MCP2515]] | `comms` | init, read_errors, recv, reset, send, set_filter, set_mask, set_mode, set_one_shot |
 | [[RDA5807M]] | `comms` | init, frequency, mute, seek, set_frequency, set_volume |
 | [[RFM9x]] | `comms` | init, configure, last_packet_rssi, last_packet_snr, receive, send, set_tx_power, sleep |
+| [[IL0373]] | `display` | init, clear, set_pixel, draw_line, draw_rect, show, sleep |
 | [[PCF8576]] | `display` | init, clear, set_digit |
+| [[SSD1331]] | `display` | init, clear, set_pixel, draw_line, draw_rect, show, display |
+| [[ST7036]] | `display` | init, clear, home, set_cursor, write, print_at, set_contrast, cursor, display |
+| [[UC1611s]] | `display` | init, clear, fill, set_pixel, draw_line, draw_rect, show, show_page, set_contrast, set_display, set_invert, set_flip, set_scroll_line, sleep, wake |
+| [[UC8159]] | `display` | init, clear, set_pixel, draw_line, draw_rect, show, sleep |
+| [[UC8276C]] | `display` | init, clear, set_pixel, draw_line, draw_rect, show, sleep |
 | [[AHT21]] | `environmental` | init, read_humidity, read_temperature |
 | [[BME280]] | `environmental` | init, humidity, pressure, temperature |
 | [[BME680]] | `environmental` | init, gas_resistance, humidity, pressure, temperature |
@@ -95,7 +103,11 @@ real arguments. Every wrapped method already exists on the underlying driver in
 | [[APDS-9930]] | `light` | init, ch0, ch1, clear_interrupt, configure_als, configure_proximity, disable_wait, lux, proximity, set_als_thresholds, set_proximity_offset, set_proximity_thresholds, sleep_after_interrupt |
 | [[AS5600]] | `magnetometer` | init, angle, angle_raw, is_magnet_detected/too_strong/too_weak |
 | [[HMC5883L]] | `magnetometer` | init, configure, data_ready, field_x/y/z, identify_id_a/b/c, self_test_x/y/z, set_gain, set_mode, single_measurement_x/y/z, status |
+| [[23X1024]] | `memory` | init, read_byte, write_byte, fill, size, set_mode, get_mode, reset_io |
 | [[24AA02UID]] | `memory` | init, read_byte, read_uid, write_byte |
+| [[MX25L12845E]] | `memory` | init, size, jedec_id, read_byte, write_byte, erase_sector, deep_power_down, wake |
+| [[SD-SPI]] | `memory` | init, block_count, card_type, read_byte, write_byte, fill_block, mount |
+| [[DRV8830]] | `motor` | init, drive, brake, stop, set_output, output_voltage, output_direction, fault, ocp, uvlo, ots, ilimit, clear_fault, poll_interrupt |
 | [[MPR121]] | `other` | init, baseline, clear_overcurrent, configure_all_thresholds, configure_debounce, configure_sampling, configure_thresholds, filtered, is_touched, reset, start, stop, touched |
 | [[ADE7953]] | `power` | init, active_energy, active_power, apparent_power, current, current_b, line_frequency, line_period, power_factor, reactive_power, voltage, waveform_sample |
 | [[INA219]] | `power` | init, current, power, shunt_voltage, voltage |
@@ -110,8 +122,14 @@ real arguments. Every wrapped method already exists on the underlying driver in
 | [[LPS28DFW]] | `pressure` | init, configure, read_pressure, read_temperature, set_threshold |
 | [[LPS33HW]] | `pressure` | init, one_shot, read_pressure, read_temperature |
 | [[MFRC522]] | `rfid` | init, is_card_present, read_uid |
+| [[DS3231]] | `rtc` | init, set_datetime, year, month, day, weekday, hour, minute, second, read_temperature, force_temperature_conversion, set_alarm1, set_alarm2, enable_square_wave, disable_square_wave, enable_32khz_output, disable_32khz_output, oscillator_stopped, clear_oscillator_stopped, get_aging_offset, set_aging_offset, enable_interrupt, disable_interrupt, poll_interrupt |
+| [[PCF8523]] | `rtc` | init, set_datetime, year, month, day, weekday, hour, minute, second, set_alarm, alarm_minute, alarm_hour, alarm_day, alarm_weekday, configure_timer_a, disable_timer_a, read_timer_a, configure_timer_b, disable_timer_b, read_timer_b, set_clock_output, disable_clock_output, offset, set_offset, configure_battery_backup, is_battery_switched_over, clear_battery_switchover, is_battery_low, oscillator_stopped, software_reset, enable_interrupt, disable_interrupt, poll_interrupt |
+| [[MCP9808]] | `temperature` | init, read_temperature, set_resolution, get_resolution, shutdown, wake, is_shutdown, set_upper_limit, get_upper_limit, set_lower_limit, get_lower_limit, set_critical_limit, get_critical_limit, set_hysteresis, get_hysteresis, lock_critical_limit, lock_window_limits, is_critical_limit_locked, is_window_limits_locked, configure_alert, enable_alert, disable_alert, is_alert_asserted, clear_interrupt, poll_interrupt |
+| [[TMP117]] | `temperature` | init, read_temperature, configure, get_config, is_shutdown, trigger_one_shot, is_data_ready, set_high_limit, get_high_limit, set_low_limit, get_low_limit, set_temperature_offset, get_temperature_offset, reset, unlock_eeprom, lock_eeprom, is_eeprom_busy, read_eeprom_scratch, write_eeprom_scratch, configure_alert, poll_interrupt |
+| [[VL53L0X]] | `tof` | init, distance, range_valid, start_continuous, stop_continuous, read_continuous, data_ready, read_measurement, range_status, set_timing_budget, timing_budget, set_signal_rate_limit, signal_rate_limit, set_vcsel_pulse_period, vcsel_pulse_period, set_profile, set_offset, offset, set_crosstalk_compensation, recalibrate, set_address, set_interrupt_thresholds, interrupt_thresholds, model_id, revision_id, poll_interrupt, enable_interrupt, disable_interrupt |
+| [[VL53L1X]] | `tof` | init, distance, range_valid, start_continuous, stop_continuous, read_continuous, data_ready, read_measurement, range_status, set_timing_budget, timing_budget, set_distance_mode, distance_mode, set_inter_measurement, inter_measurement, set_signal_rate_limit, signal_rate_limit, set_sigma_threshold, sigma_threshold, set_roi, roi, set_roi_center, roi_center, optical_center, set_offset, offset, set_crosstalk_compensation, crosstalk_compensation, calibrate_offset, calibrate_crosstalk, recalibrate, set_address, set_interrupt_thresholds, interrupt_thresholds, model_id, module_type, revision_id, poll_interrupt, enable_interrupt, disable_interrupt |
 
-Full source (all 52 chips) is in [`python/uiflow1/`](https://github.com/tuhde/Periph/tree/main/python/uiflow1).
+Full source (all 70 chips) is in [`python/uiflow1/`](https://github.com/tuhde/Periph/tree/main/python/uiflow1).
 
 ## Using these blocks
 
