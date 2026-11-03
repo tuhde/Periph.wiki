@@ -50,21 +50,90 @@ from machine import I2C, Pin
 from periph.connection.i2c_micropython import I2CConnection
 from periph.chips.accelerometer.lis3dh import LIS3DHMinimal
 
-i2c = I2C(0, scl=Pin(22), sda=Pin(21))
+i2c = I2C(0, sda=Pin(21), scl=Pin(22), freq=400000)
 accel = LIS3DHMinimal(I2CConnection(i2c, 0x18))
 x, y, z = accel.read()
 print(f"x={x:.3f} y={y:.3f} z={z:.3f} g")
 ```
 
+**C++ (Arduino)**
+```cpp
+#include <Wire.h>
+#include <Periph.h>
+
+I2CConnection connection(Wire, 0x18);
+LIS3DHMinimal accel(connection);
+
+void setup() {
+    Serial.begin(115200);
+    Wire.begin();
+}
+void loop() {
+    float x, y, z;
+    accel.read(x, y, z);
+    Serial.print("x="); Serial.print(x, 3);
+    Serial.print(" y="); Serial.print(y, 3);
+    Serial.print(" z="); Serial.print(z, 3);
+    Serial.println(" g");
+    delay(100);
+}
+```
+
+**Node.js**
+```js
+const { I2CConnection } = require('periph/src/connection/i2c');
+const { LIS3DHMinimal } = require('periph/src/chips/accelerometer/lis3dh');
+
+const connection = new I2CConnection(1, 0x18);
+const accel = new LIS3DHMinimal(connection);
+
+(async () => {
+    const { x, y, z } = await accel.read();
+    console.log(`x=${x.toFixed(3)} y=${y.toFixed(3)} z=${z.toFixed(3)} g`);
+    await connection.close();
+})();
+```
+
+**Rust**
+```rust
+use linux_embedded_hal::{Delay, I2cdev};
+use periph::chips::accelerometer::Lis3dhMinimal;
+use periph::connection::Connection;
+
+let dev = I2cdev::new("/dev/i2c-1").unwrap();
+let mut accel = Lis3dhMinimal::new(Connection::new(dev), 0x18, Delay).unwrap();
+let (x, y, z) = accel.read().unwrap();
+println!("x={:.3} y={:.3} z={:.3} g", x, y, z);
+```
+
 **Go**
 ```go
-connection, _ := connection.NewI2CConnection(1, 0x18)
-accel, _ := accelerometer.NewLIS3DHMinimal(connection)
+conn, _ := connection.NewI2CConnection(1, 0x18, nil, nil)
+defer conn.Close()
+accel, _ := accelerometer.NewLIS3DHMinimal(conn, 0x18)
 x, y, z, _ := accel.Read()
 fmt.Printf("x=%.3f y=%.3f z=%.3f g\n", x, y, z)
 ```
 
-*(Quick-start snippets for the other platforms will be added when the drivers land; follow the ADXL345 page for the connection pattern.)*
+**JVM (Java)**
+```java
+//DEPS it.uhde:periph-connection:1.0-SNAPSHOT
+//DEPS it.uhde:periph-java:1.0-SNAPSHOT
+import it.uhde.periph.connection.I2CConnection;
+import it.uhde.periph.chips.accelerometer.Lis3dhMinimal;
+
+try (var connection = new I2CConnection(1, 0x18)) {
+    var accel = new Lis3dhMinimal(connection);
+    double[] xyz = accel.read();
+    System.out.printf("x=%.3f y=%.3f z=%.3f g%n", xyz[0], xyz[1], xyz[2]);
+}
+```
+
+Kotlin and Groovy drivers (`Lis3dhMinimal` / `Lis3dhFull`) mirror the Java API. Node-RED: the `lis3dh` node in `node-red-contrib-periph-accelerometer`. UIFlow 1 / UIFlow 2 blocks are listed on [[UIFlow-1]] / [[UIFlow-2]].
+
+## Sigrok decoder
+
+Decoder `lis3dh` (`sigrok/lis3dh/`) stacks on the `i2c` decoder; it recognizes addresses `0x18` and `0x19`, names every register, assembles the `0x28`–`0x2D` output burst into signed 12/10/8-bit counts and checks `WHO_AM_I` against `0x33`. See [[Sigrok]] for installing and running decoders in PulseView / sigrok-cli.
 
 ## Notes
 
@@ -78,4 +147,4 @@ fmt.Printf("x=%.3f y=%.3f z=%.3f g\n", x, y, z)
 
 | Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
 |:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
-| — | — | — | — | — | — | — | — |
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
