@@ -129,7 +129,7 @@ try (var connection = new I2CConnection(1, 0x18)) {
 }
 ```
 
-Kotlin and Groovy drivers (`Lis3dhMinimal` / `Lis3dhFull`) mirror the Java API. Node-RED: the `lis3dh` node in `node-red-contrib-periph-accelerometer`. UIFlow 1 / UIFlow 2 blocks are listed on [[UIFlow-1]] / [[UIFlow-2]].
+Kotlin and Groovy drivers (`Lis3dhMinimal` / `Lis3dhFull`) mirror the Java API. Node-RED: `lis3dh-device` (config) + `periph-lis3dh` (read) nodes in `node-red-contrib-periph-accelerometer`. UIFlow 1 / UIFlow 2 blocks are listed on [[UIFlow-1]] / [[UIFlow-2]].
 
 ## Sigrok decoder
 
