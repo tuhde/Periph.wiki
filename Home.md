@@ -113,6 +113,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[SD-SPI]] | SD card (SPI mode) | SPI | — | STM32Cube only | — | — | — | — | — | — |
 | [[SH1106]] | OLED display (132×64, monochrome) | I²C, SPI | — | — | — | — | — | — | — | — |
 | [[SK6812RGBW]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[SSD1306]] | OLED display (128×64, monochrome) | I²C, SPI | — | — | — | — | — | — | — | — |
 | [[SSD1331]] | OLED display (96×64, RGB, hardware drawing engine) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SSD1683]] | E-paper display controller (400×300, B/W/R) | SPI | — | — | — | — | — | — | — | — |
 | [[ST7036]] | LCD character display controller (16×2, DOG series) | SPI | — | — | — | — | — | — | — | — |
