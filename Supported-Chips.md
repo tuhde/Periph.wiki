@@ -64,6 +64,7 @@
 | [[MAX44009]] | `light` | I²C | Ultra-low-power ambient light sensor, 0.045–188 000 lux, exponent + mantissa output, automatic / manual ranging, threshold interrupt with delay timer, addresses 0x4A / 0x4B |
 | [[MB85RC]] | `memory` | I²C | MB85RC256V 256 Kbit (32 KiB) FRAM: no write delay, ≥ 10¹² cycles, up to 8 per bus |
 | [[MCP2515]] | `comms` | SPI | Stand-alone CAN 2.0B controller; 3 TX + 2 RX buffers; 6 filters; up to 1 Mbit/s |
+| [[MCP4532]] | `adc_dac` | I²C | Single 7-bit volatile digital rheostat, 5–100 kΩ, increment / decrement commands, TCON shutdown, General Call, addresses 0x58–0x5B |
 | [[MCP4725]] | `adc_dac` | I²C | 12-bit DAC with EEPROM power-up restore |
 | [[MCP4728]] | `adc_dac` | I²C | Quad-channel 12-bit DAC, per-channel V_REF/gain/power-down, EEPROM power-up restore |
 | [[MCP9808]] | `temperature` | I²C | ±0.5°C max accuracy digital temperature sensor, 0.5–0.0625°C selectable resolution, 3 programmable boundaries with hysteresis, 8 selectable addresses |
