@@ -57,6 +57,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[DRV2605]] | Haptic driver (ERM/LRA) | I²C | — | — | — | — | — | — | — | — |
 | [[DRV8830]] | Motor driver (brushed DC, PWM voltage regulation) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[DS1881]] | Digital potentiometer (dual, audio taper, NV) | I²C | — | — | — | — | — | — | — | — |
+| [[DS3502]] | Digital potentiometer (7-bit, nonvolatile, high-voltage) | I²C | — | — | — | — | — | — | — | — |
 | [[DS3231]] | RTC (extremely accurate, TCXO) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ENS160]] | Gas (multi-gas AQI) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ES8311]] | ADC/DAC (mono audio codec) | I²C | — | — | — | — | — | — | — | — |

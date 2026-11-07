@@ -39,6 +39,7 @@
 | [[DRV2605]] | `motor` | I²C | Haptic driver for ERM/LRA actuators: 123-effect ROM library, waveform sequencer, RTP, smart-loop auto-calibration |
 | [[DRV8830]] | `motor` | I²C | Brushed DC H-bridge with PWM output-voltage regulation, current limit, fault reporting, 9 selectable addresses |
 | [[DS1881]] | `adc_dac` | I²C | Dual nonvolatile audio log-taper digital potentiometer: 1 dB steps 0 to −62 dB + mute (or DS1808-compatible 33 positions), zero-crossing detection, EEPROM storage, eight addresses |
+| [[DS3502]] | `adc_dac` | I²C | 7-bit (128-position) nonvolatile digital potentiometer, 10 kΩ, wiper bias up to 15.5 V, SRAM wiper + EEPROM power-up value, four addresses 0x28–0x2B |
 | [[DS3231]] | `rtc` | I²C | Extremely accurate RTC with integrated TCXO/crystal, ±2 ppm (±3.5 ppm industrial), 2 alarms, digital temp sensor, fixed 0x68 |
 | [[ENS160]] | `gas` | I²C, SPI | Digital multi-gas sensor: TVOC, eCO2, AQI-UBA (1–5), automatic baseline correction |
 | [[ES8311]] | `adc_dac` | I²C | Low-power mono audio codec: ADC with PGA / ALC / EQ, DAC with DRC / EQ, differential output, PDM mic input, I²S port (control port only) |
