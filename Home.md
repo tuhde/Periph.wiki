@@ -82,7 +82,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[MAX44009]] | Ambient light sensor (ultra-low power) | I²C | — | — | — | — | — | — | — | — |
 | [[MB85RC]] | FRAM (256 Kbit) | I²C | — | — | — | — | — | — | — | — |
 | [[MCP2515]] | CAN 2.0B controller | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[MCP4532]] | Digital rheostat (7-bit, volatile) | I²C | — | — | — | — | — | — | — | — |
+| [[MCP4XXX]] | Digital potentiometer / rheostat (MCP4531–4652, 7/8-bit, 1/2-ch, volatile) | I²C | — | — | — | — | — | — | — | — |
 | [[MCP4725]] | 12-bit DAC | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP4728]] | 12-bit DAC (4-ch) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP9808]] | Temperature (±0.5°C accuracy) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
