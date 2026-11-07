@@ -100,6 +100,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[PCF8578]] | LCD dot-matrix row/column driver | I²C | — | — | — | — | — | — | — | — |
 | [[PCF8579]] | LCD dot-matrix column driver | I²C | — | — | — | — | — | — | — | — |
 | [[PCF8591]] | ADC/DAC (8-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[QMI8658A]] | IMU (6-axis) | I²C, SPI | — | — | — | — | — | — | — | — |
 | [[RDA5807M]] | FM radio tuner | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[RFM9x]] | LoRa transceiver | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SD-SPI]] | SD card (SPI mode) | SPI | — | STM32Cube only | — | — | — | — | — | — |

@@ -82,6 +82,7 @@
 | [[PCF8578]] | `display` | I²C | LCD row/column driver for dot-matrix graphic displays: 40 outputs, 1:8–1:32 multiplex, 32×40-bit RAM with bank switching, cascadable with PCF8579 |
 | [[PCF8579]] | `display` | I²C | LCD column driver for dot-matrix graphic displays (companion of the PCF8578): 40 columns, 1:8–1:32 multiplex, 32×40-bit RAM with bank switching, 4-bit hardware subaddress, cascadable |
 | [[PCF8591]] | `adc_dac` | I²C | 8-bit ADC (4-channel, single-ended/differential/mixed) + 8-bit DAC in one package |
+| [[QMI8658A]] | `imu` | I²C, SPI | 6-axis IMU: 3-axis gyro (±16–±2048 dps), 3-axis accel (±2–±16 g), 1536-byte FIFO, motion / tap / pedometer / wake-on-motion engines, calibration-on-demand |
 | [[RDA5807M]] | `comms` | I²C | Single-chip FM stereo radio tuner with RDS/RBDS; 50–115 MHz; fixed-pointer I²C protocol |
 | [[RFM9x]] | `comms` | SPI | RFM95/96/97/98W LoRa transceivers (SX1276); 868/915 or 433/470 MHz, up to +20 dBm, −148 dBm sensitivity |
 | [[SD-SPI]] | `memory` | SPI | SD / SDHC / SDXC / microSD card in SPI mode: 512-byte block storage, CRC7/CRC16, multi-block transfers, implements `BlockDevice` |
