@@ -77,6 +77,7 @@
 | [[PCA6408A]] | `io_expander` | I²C, SMBus | Low-voltage 8-bit I/O expander with dual supply rails (level translation), polarity inversion, 25 mA outputs, open-drain INT, RESET pin; no internal pull-ups |
 | [[PCA9536]] | `io_expander` | I²C, SMBus | 4-bit I/O expander in 8 pins, fixed address 0x41, polarity inversion, 25 mA outputs, always-on weak pull-up, no interrupt/reset pins |
 | [[PCF8523]] | `rtc` | I²C | RTC with battery switch-over, 1 alarm (minute/hour/day/weekday), 2 timers (watchdog/countdown), programmable clock output, offset calibration, fixed 0x68 |
+| [[PCF85063A]] | `rtc` | I²C | RTC with 5-field alarm, countdown timer, minute / half-minute interrupts, programmable CLKOUT, offset trim, RAM byte, no battery switch-over, fixed 0x51 |
 | [[PCF8574]] | `io_expander` | I²C | Remote 8-bit quasi-bidirectional I/O expander, up to 16 devices (PCF8574 + PCF8574A) |
 | [[PCF8575]] | `io_expander` | I²C | Remote 16-bit quasi-bidirectional I/O expander, Fast mode 400 kHz |
 | [[PCF8576]] | `display` | I²C | 40×4 universal LCD segment driver, up to 160 segments, write-only, cascadable up to 16 devices |
