@@ -98,6 +98,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[PCA6408A]] | IO expander (8-bit, low-voltage) | I²C, SMBus | — | — | — | — | — | — | — | — |
 | [[PCA9536]] | IO expander (4-bit) | I²C, SMBus | — | — | — | — | — | — | — | — |
 | [[PCA9539]] | IO expander (16-bit) | I²C, SMBus | — | — | — | — | — | — | — | — |
+| [[PCA9541]] | I²C master selector (2-to-1) | I²C, SMBus | — | — | — | — | — | — | — | — |
 | [[PCF8523]] | RTC (alarm, dual timers, calibration) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF85063A]] | RTC (alarm, timer, offset trim) | I²C | — | — | — | — | — | — | — | — |
 | [[PCF8574]] | IO expander (8-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
