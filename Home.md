@@ -79,6 +79,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[LPS28DFW]] | Pressure | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[LPS33HW]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[LSM303]] | Accelerometer + magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[MAX44009]] | Ambient light sensor (ultra-low power) | I²C | — | — | — | — | — | — | — | — |
 | [[MB85RC]] | FRAM (256 Kbit) | I²C | — | — | — | — | — | — | — | — |
 | [[MCP2515]] | CAN 2.0B controller | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP4725]] | 12-bit DAC | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
