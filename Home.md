@@ -59,6 +59,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[DS1881]] | Digital potentiometer (dual, audio taper, NV) | I²C | — | — | — | — | — | — | — | — |
 | [[DS3231]] | RTC (extremely accurate, TCXO) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ENS160]] | Gas (multi-gas AQI) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[ES8311]] | ADC/DAC (mono audio codec) | I²C | — | — | — | — | — | — | — | — |
 | [[FXOS8700]] | Accelerometer + magnetometer (6-axis e-compass) | I²C | — | — | — | — | — | — | — | — |
 | [[HMC5883L]] | Magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[HX710A]] | 24-bit ADC (load cell + temp) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |

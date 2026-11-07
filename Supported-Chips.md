@@ -41,6 +41,7 @@
 | [[DS1881]] | `adc_dac` | I²C | Dual nonvolatile audio log-taper digital potentiometer: 1 dB steps 0 to −62 dB + mute (or DS1808-compatible 33 positions), zero-crossing detection, EEPROM storage, eight addresses |
 | [[DS3231]] | `rtc` | I²C | Extremely accurate RTC with integrated TCXO/crystal, ±2 ppm (±3.5 ppm industrial), 2 alarms, digital temp sensor, fixed 0x68 |
 | [[ENS160]] | `gas` | I²C, SPI | Digital multi-gas sensor: TVOC, eCO2, AQI-UBA (1–5), automatic baseline correction |
+| [[ES8311]] | `adc_dac` | I²C | Low-power mono audio codec: ADC with PGA / ALC / EQ, DAC with DRC / EQ, differential output, PDM mic input, I²S port (control port only) |
 | [[FXOS8700]] | `accelerometer` | I²C | 14-bit accelerometer + 16-bit magnetometer e-compass, hybrid-mode 12-byte burst, 32-sample FIFO, freefall/motion, tap, orientation, mag auto-calibration |
 | [[HMC5883L]] | `magnetometer` | I²C | 3-axis AMR magnetometer, 12-bit ADC, ±0.88–±8.1 Ga in 8 gain ranges, averaging 1–8, up to 75 Hz continuous, fixed address 0x1E |
 | [[HX710A]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells with built-in temperature sensor, fixed gain 128, HX711 2-wire protocol |
