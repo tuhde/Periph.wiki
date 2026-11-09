@@ -100,6 +100,7 @@
 | [[SSD1331]] | `display` | SPI | 96×64 RGB OLED controller (Waveshare 0.95inch RGB OLED): DisplayConnection without BUSY, 65k-colour framebuffer, hardware line/rectangle/copy/dim/clear, scrolling, parameters sent with D/C# low |
 | [[SSD1683]] | `display` | SPI | 400×300 black/white/red e-paper controller (Waveshare 4.2inch e-Paper (B) V2): DisplayConnection (SPI + D/C#, RES#, BUSY active high), write-only, ~14 s refresh, internal temperature sensor, user LUT (specified, not implemented yet) |
 | [[ST7036]] | `display` | SPI | Character LCD controller/driver (1×8 / 2×16 / 3×16 DOG-series modules, e.g. EA DOGM162W-A): HD44780-compatible plus extension table, booster/contrast on chip, 8 custom characters, write-only 4-wire serial |
+| [[TMC2208]] | `motor` | UART | Step/Dir two-phase stepper driver family (TMC2202/2208/2224), 256 microsteps, StealthChop2/SpreadCycle, UART register control with internal step generator (`VACTUAL`), diagnostics |
 | [[TMP117]] | `temperature` | I²C, SMBus | ±0.1°C max accuracy RTD-replacement digital temperature sensor, 16-bit/0.0078125°C resolution, EEPROM-persisted config/limits, 4 selectable addresses |
 | [[TPIC6B595]] | `io_expander` | SiPo | Power logic 8-bit shift register, 50V/150mA open-drain outputs, cascadable, avalanche-clamped |
 | [[UC1611s]] | `display` | I²C, SPI | 240×128 black/white STN/FSTN LCD controller-driver (EA DOGXL240-7): charge pump and software contrast on chip, command/data in the I²C address (two connections), 1-bit framebuffer, hardware scroll, partial display |
