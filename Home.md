@@ -121,6 +121,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[TMC2130]] | Stepper motor driver (Step/Dir, SPI, StallGuard2, StealthChop) | SPI | — | — | — | — | — | — | — | — |
 | [[TMC2208]] | Stepper motor driver (Step/Dir, UART, StealthChop; TMC2202/2208/2224) | UART | — | — | — | — | — | — | — | — |
 | [[TMC2209]] | Stepper motor driver (Step/Dir, UART, StallGuard4) | UART | — | — | — | — | — | — | — | — |
+| [[TMC5160]] | Stepper motor controller/driver (ramp generator, SPI/UART, StallGuard2, StealthChop2) | SPI, UART | — | — | — | — | — | — | — | — |
 | [[TMP117]] | Temperature (±0.1°C accuracy, RTD replacement) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[TPIC6B595]] | IO expander (8-bit, power/shift register) | SiPo | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[UC1611s]] | LCD graphic display controller (240×128, B/W, EA DOGXL240-7) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
