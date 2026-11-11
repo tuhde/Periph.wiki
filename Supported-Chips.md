@@ -79,6 +79,7 @@
 | [[MX25L12845E]] | `memory` | SPI | 128-Mbit (16 MiB) serial NOR flash: 4 KiB sector erase, 256-byte page program, BlockDevice, protection, OTP serial number |
 | [[NEO-6]] | `gnss` | UART, I²C, SPI | u-blox 6 50-channel GPS receiver; 2.5 m accuracy; –162 dBm tracking; NMEA + UBX |
 | [[PCA6408A]] | `io_expander` | I²C, SMBus | Low-voltage 8-bit I/O expander with dual supply rails (level translation), polarity inversion, 25 mA outputs, open-drain INT, RESET pin; no internal pull-ups |
+| [[PCA6416A]] | `io_expander` | I²C, SMBus | Low-voltage 16-bit I/O expander (2 × 8-bit ports) with dual supply rails (level translation), polarity inversion, 25 mA outputs, open-drain INT, RESET pin, addresses 0x20–0x21; no internal pull-ups |
 | [[PCA9536]] | `io_expander` | I²C, SMBus | 4-bit I/O expander in 8 pins, fixed address 0x41, polarity inversion, 25 mA outputs, always-on weak pull-up, no interrupt/reset pins |
 | [[PCA9539]] | `io_expander` | I²C, SMBus | 16-bit I/O expander (2 × 8-bit ports), polarity inversion, 25 mA outputs, open-drain INT, RESET pin, addresses 0x74–0x77, no internal pull-ups |
 | [[PCA9541]] | `other` | I²C, SMBus | 2-to-1 I²C-bus master selector for dual-master systems: switchable pass gates, bus recovery / initialization, bus sensor, INT0 / INT1 / INT_IN interrupt logic, RESET, addresses 0x70–0x77 |
