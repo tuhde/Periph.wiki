@@ -19,6 +19,7 @@
 | [[ADXL345]] | `accelerometer` | I²C, SPI | 3-axis MEMS accelerometer, ±2–±16 g, 13-bit, 32-level FIFO, tap/activity/free-fall detection |
 | [[ADXL362]] | `accelerometer` | SPI | Ultralow-power 3-axis MEMS accelerometer, ±2–±8 g, 12-bit, 512-sample FIFO, 270 nA autonomous wake-up mode |
 | [[AHT10]] | `environmental` | I²C | Calibrated temperature + humidity, 1.8–3.6 V, fixed 0x38, command-based protocol, no CRC |
+| [[AHT20]] | `environmental` | I²C | Calibrated temperature + humidity, 2.2–5.5 V, fixed 0x38, command-based protocol, optional CRC |
 | [[AHT21]] | `environmental` | I²C | Calibrated temperature + humidity, fixed 0x38, command-based protocol |
 | [[APA102]] | `led` | SPI | Addressable RGB LED, 32-bit per pixel, 5-bit hardware brightness, BGR wire order, 2-wire synchronous SPI |
 | [[APDS-9930]] | `light` | I²C | Digital ambient light (dual-channel, IR-compensated) and proximity sensor, factory-calibrated to 100 mm, fixed 0x39 |
