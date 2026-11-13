@@ -139,6 +139,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[TMC5160]] | Stepper motor controller/driver (ramp generator, SPI/UART, StallGuard2, StealthChop2) | SPI, UART | — | — | — | — | — | — | — | — |
 | [[TMP117]] | Temperature (±0.1°C accuracy, RTD replacement) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[TPIC6B595]] | IO expander (8-bit, power/shift register) | SiPo | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[TSL2561]] | Ambient light (visible + IR, lux) | I²C | — | — | — | — | — | — | — | — |
 | [[UC1611s]] | LCD graphic display controller (240×128, B/W, EA DOGXL240-7) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[UC8159]] | E-paper display controller (600×448, 7-colour) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[UC8276C]] | E-paper display controller (400×300, B/W/R) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

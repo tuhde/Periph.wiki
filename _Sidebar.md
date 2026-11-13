@@ -10,6 +10,7 @@
 - [[PCF2116]]
 - [[PCF8566]]
 - [[SHTC3]]
+- [[TSL2561]]
 - [[UIFlow-1]]
 - [[UIFlow-2]]
 - [[Adding-a-Chip]]

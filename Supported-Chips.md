@@ -121,6 +121,7 @@
 | [[TMC5160]] | `motor` | SPI, UART | Stepper motor controller/driver with internal SixPoint ramp generator (positioning/velocity modes), external-MOSFET power stage (8–60 V), StealthChop2/SpreadCycle, StallGuard2 (automatic stall stop), CoolStep, DcStep, reference switches, ABN encoder interface |
 | [[TMP117]] | `temperature` | I²C, SMBus | ±0.1°C max accuracy RTD-replacement digital temperature sensor, 16-bit/0.0078125°C resolution, EEPROM-persisted config/limits, 4 selectable addresses |
 | [[TPIC6B595]] | `io_expander` | SiPo | Power logic 8-bit shift register, 50V/150mA open-drain outputs, cascadable, avalanche-clamped |
+| [[TSL2561]] | `light` | I²C | Light-to-digital converter with two photodiodes (visible+IR and IR), 1×/16× gain, 13.7/101/402 ms integration, threshold interrupt, addresses 0x29/0x39/0x49 |
 | [[UC1611s]] | `display` | I²C, SPI | 240×128 black/white STN/FSTN LCD controller-driver (EA DOGXL240-7): charge pump and software contrast on chip, command/data in the I²C address (two connections), 1-bit framebuffer, hardware scroll, partial display |
 | [[UC8159]] | `display` | SPI | 600×448 seven-colour (ACeP) e-paper controller (Waveshare 5.65inch e-Paper (F)): DisplayConnection, 4 bpp frame, ~30 s refresh, half-duplex reads (status, temperature, low power, VCOM) |
 | [[UC8276C]] | `display` | SPI | 400×300 black/white/red e-paper controller: DisplayConnection (SPI + D/C#, RES#, BUSY_N), ~17 s refresh, half-duplex reads (status, temperature, revision, VCOM, OTP) |
