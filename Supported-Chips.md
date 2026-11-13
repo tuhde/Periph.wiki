@@ -59,6 +59,7 @@
 | [[INA3221]] | `power` | I²C, SMBus | 26V 3-channel current/voltage monitor |
 | [[L3G4200D]] | `gyroscope` | I²C, SPI | 3-axis MEMS gyroscope, ±250/±500/±2000 dps, 100–800 Hz ODR, 32-slot FIFO per axis, 8-bit temperature sensor, low-/high-pass filters |
 | [[L3GD20H]] | `gyroscope` | I²C, SPI | 3-axis MEMS gyroscope, ±250/±500/±2000 dps, 16-bit, 32-slot FIFO, 95–760 Hz ODR; also supports L3GD20 (WHO_AM_I 0xD4) |
+| [[LC709203F]] | `power` | I²C | 1-cell Li-ion fuel gauge (RSOC, voltage, temperature) without sense resistor, CRC-8 protocol, ALARMB output, fixed address 0x0B |
 | [[LIS3DH]] | `accelerometer` | I²C | Ultra-low-power 3-axis MEMS accelerometer, ±2–±16 g, 8/10/12-bit, 32-level FIFO, two inertial interrupt generators, click detection, aux ADC |
 | [[LPS22DF]] | `pressure` | I²C, SPI | MEMS barometric pressure + temperature, 260–1260 hPa, 24-bit, embedded FIFO |
 | [[LPS28DFW]] | `pressure` | I²C | Dual full-scale digital barometer, 260–1260/4060 hPa, water-resistant, 128-sample FIFO |
