@@ -81,6 +81,7 @@
 | [[MCP23017]] | `io_expander` | I²C | 16-bit bidirectional IO expander, dual-port, per-pin pull-ups and interrupts |
 | [[MFRC522]] | `rfid` | SPI, I²C, UART | 13.56 MHz ISO/IEC 14443 A reader/writer; MIFARE Classic/Ultralight + NTAG; 64-byte FIFO; up to 848 kBd |
 | [[MMA8451Q]] | `accelerometer` | I²C | 14-bit 3-axis accelerometer ±2/±4/±8 g, 32-sample FIFO, freefall/motion, transient, tap, orientation, Auto-SLEEP |
+| [[MPL3115A2]] | `pressure` | I²C | I²C precision pressure sensor with altimetry: 20-bit pressure (0.25 Pa) or altitude, 12-bit temperature, oversampling 1–128, 32-sample FIFO, thresholds/windows and two interrupt pins, address 0x60 |
 | [[MPR121]] | `other` | I²C | 12-electrode capacitive touch controller, IRQ interrupt, configurable address 0x5A–0x5D |
 | [[MPU-6050]] | `imu` | I²C, SPI | 6-axis IMU: 3-axis gyro (±250–2000 dps), 3-axis accel (±2–16 g), 1024-byte FIFO, DMP; MPU-6050 = I²C only, MPU-6000 adds SPI |
 | [[MPU-9250]] | `imu` | I²C, SPI | 9-axis IMU: 3-axis gyro (±250–2000 dps), 3-axis accel (±2–16 g), AK8963 magnetometer (±4800 µT), 512-byte FIFO, DMP |

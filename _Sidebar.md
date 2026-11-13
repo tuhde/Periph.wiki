@@ -6,6 +6,7 @@
 - [[Connections]]
 - [[I2C-Discovery]]
 - [[LM75B]]
+- [[MPL3115A2]]
 - [[PCF2116]]
 - [[PCF8566]]
 - [[UIFlow-1]]
