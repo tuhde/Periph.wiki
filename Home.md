@@ -54,6 +54,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[BMP280]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMP384]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMP581]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[BU9796]] | LCD segment driver (1/8 or 1/4 duty, 120 seg) | I²C | — | — | — | — | — | — | — | — |
 | [[CAT5171]] | Digital potentiometer (single, 256-position) | I²C | — | — | — | — | — | — | — | — |
 | [[CS43L22]] | Audio DAC (stereo, headphone + speaker amps) | I²C | — | — | — | — | — | — | — | — |
 | [[DHT11]] | Temperature/humidity (single-wire) | DHTxx | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

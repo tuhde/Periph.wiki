@@ -2,6 +2,7 @@
 
 **General**
 - [[Architecture]]
+- [[BU9796]]
 - [[Connections]]
 - [[I2C-Discovery]]
 - [[LM75B]]

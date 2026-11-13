@@ -36,6 +36,7 @@
 | [[BMP280]] | `pressure` | I²C, SPI | Barometric pressure + temperature, 300–1100 hPa, configurable oversampling ×1–×16, IIR filter |
 | [[BMP384]] | `pressure` | I²C, SPI | High-precision barometric pressure + temperature, 300–1250 hPa, configurable oversampling ×1–×32, IIR filter, FIFO |
 | [[BMP581]] | `pressure` | I²C, SPI | Barometric pressure + temperature, 30–125 kPa, 24-bit, IIR filter, FIFO |
+| [[BU9796]] | `display` | I²C | Low duty LCD segment driver (BU97960MUV datasheet): 1/8 duty up to 120 segments or 1/4 duty, 32-step EVR contrast, frame inversion, fixed address 0x3E |
 | [[CAT5171]] | `adc_dac` | I²C | Single 256-position I²C digital potentiometer (3-terminal), RAB 50/100 kΩ, volatile wiper with midscale preset, shutdown, two addresses (0x2C/0x2D) |
 | [[CS43L22]] | `adc_dac` | I²C | Low-power stereo audio DAC with headphone and Class-D speaker amplifiers, DSP (tone, limiter, beep), analog passthrough; I²C control port, I²S audio, ID-register probe |
 | [[DHT11]] | `humidity` | DHTxx | Low-cost temperature + humidity, single-wire protocol, ±2 °C / ±5 %RH, 2 s min sampling interval |
