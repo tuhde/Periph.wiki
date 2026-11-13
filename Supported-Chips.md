@@ -41,6 +41,7 @@
 | [[BMP280]] | `pressure` | I²C, SPI | Barometric pressure + temperature, 300–1100 hPa, configurable oversampling ×1–×16, IIR filter |
 | [[BMP384]] | `pressure` | I²C, SPI | High-precision barometric pressure + temperature, 300–1250 hPa, configurable oversampling ×1–×32, IIR filter, FIFO |
 | [[BMP581]] | `pressure` | I²C, SPI | Barometric pressure + temperature, 30–125 kPa, 24-bit, IIR filter, FIFO |
+| [[BNO055]] | `imu` | I²C | Bosch BNO055 9-axis IMU with on-chip sensor fusion: Euler angles, quaternion, linear acceleration, gravity, calibration status/offsets, 13 operation modes, I²C 0x28/0x29 |
 | [[BQ32000]] | `rtc` | I²C | I²C real-time clock/calendar with automatic VBACK switchover, trickle charger, oscillator-fail flag, ±ppm calibration and IRQ test output, fixed address 0x68 |
 | [[BU9796]] | `display` | I²C | Low duty LCD segment driver (BU97960MUV datasheet): 1/8 duty up to 120 segments or 1/4 duty, 32-step EVR contrast, frame inversion, fixed address 0x3E |
 | [[CAT24C512]] | `memory` | I²C | Serial EEPROM 65536 × 8: 128-byte page write, ECC, ACK polling, 5 ms write cycle, 1 MHz, WP pin, I²C 0x50–0x57 |

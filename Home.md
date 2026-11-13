@@ -59,6 +59,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[BMP280]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMP384]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMP581]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[BNO055]] | 9-DOF absolute-orientation IMU (sensor fusion) | I²C | — | — | — | — | — | — | — | — |
 | [[BQ32000]] | RTC (I²C, backup + trickle charge) | I²C | — | — | — | — | — | — | — | — |
 | [[BU9796]] | LCD segment driver (1/8 or 1/4 duty, 120 seg) | I²C | — | — | — | — | — | — | — | — |
 | [[CAT24C512]] | I²C EEPROM, 512 Kbit (64 KiB) | I²C | — | — | — | — | — | — | — | — |
