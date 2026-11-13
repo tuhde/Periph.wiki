@@ -80,6 +80,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[HS30xx]] | Humidity / temperature (HS3xxx, 14-bit) | I²C | — | — | — | — | — | — | — | — |
 | [[HS40xx]] | Humidity / temperature (CRC, periodic, alerts) | I²C | — | — | — | — | — | — | — | — |
 | [[HT16K33]] | LED matrix driver (16×8) + key scan | I²C | — | — | — | — | — | — | — | — |
+| [[HTU21D-F]] | Digital humidity + temperature sensor (PTFE filter) | I²C | — | — | — | — | — | — | — | — |
 | [[HX710A]] | 24-bit ADC (load cell + temp) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |
 | [[HX710B]] | 24-bit ADC (load cell + battery-diff) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |
 | [[HX711]] | 24-bit ADC (load cell) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |

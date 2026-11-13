@@ -62,6 +62,7 @@
 | [[HS30xx]] | `humidity` | I²C | Renesas HS3xxx (HS3001/3002/3003) relative humidity and temperature sensor, 8–14-bit programmable resolution, fixed address 0x44, no ID probe |
 | [[HS40xx]] | `humidity` | I²C | Renesas HS40xx (HS4001/4002/4003) humidity and temperature sensor: hold/no-hold measurements, periodic mode, programmable alert thresholds, CRC-8, sensor ID, fixed address 0x54 |
 | [[HT16K33]] | `led` | I²C | RAM-mapping 16×8 LED controller driver with 13×3 key scan, 16-step dimming, blink, interrupt output, addresses 0x70–0x77 (28-pin) |
+| [[HTU21D-F]] | `humidity` | I²C | Humidity and temperature, 12/14-bit default (8/12, 10/13, 11/11 selectable), on-chip heater, CRC-8, hold/no-hold master, I²C 0x40 |
 | [[HX710A]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells with built-in temperature sensor, fixed gain 128, HX711 2-wire protocol |
 | [[HX710B]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells with DVDD−AVDD battery-voltage-difference detection, fixed gain 128, HX711 2-wire protocol |
 | [[HX711]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells, gain 128/64/32, custom 2-wire protocol |

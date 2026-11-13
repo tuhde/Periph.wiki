@@ -17,6 +17,7 @@
 - [[HS30xx]]
 - [[HS40xx]]
 - [[HT16K33]]
+- [[HTU21D-F]]
 - [[I2C-Discovery]]
 - [[LM75B]]
 - [[LPS22HB]]
