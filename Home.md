@@ -91,6 +91,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[LM25066]] | Hot-swap controller / power monitor (PMBus) | I²C, SMBus | — | — | — | — | — | — | — | — |
 | [[LM75B]] | Temperature (11-bit, thermal watchdog) | I²C | — | — | — | — | — | — | — | — |
 | [[LPS22DF]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[LPS22HB]] | Pressure (260–1260 hPa) | I²C, SPI | — | — | — | — | — | — | — | — |
 | [[LPS28DFW]] | Pressure | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[LPS33HW]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[LSM303]] | Accelerometer + magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

@@ -73,6 +73,7 @@
 | [[LM25066]] | `power` | I²C, SMBus | Hot-swap controller with PMBus telemetry (VIN, VOUT, IIN, PIN, VAUX, MOSFET temperature), warning limits, averaging, black box, 27 addresses |
 | [[LM75B]] | `temperature` | I²C | Digital temperature sensor, 11-bit 0.125 °C, programmable overtemperature shutdown (OS) output with hysteresis and fault queue, eight addresses 0x48–0x4F |
 | [[LPS22DF]] | `pressure` | I²C, SPI | MEMS barometric pressure + temperature, 260–1260 hPa, 24-bit, embedded FIFO |
+| [[LPS22HB]] | `pressure` | I²C, SPI | MEMS nano absolute pressure sensor 260–1260 hPa, 24-bit pressure and 16-bit temperature, ODR 1–75 Hz, 32-slot FIFO, interrupts; register-identical to the LPS33HW |
 | [[LPS28DFW]] | `pressure` | I²C | Dual full-scale digital barometer, 260–1260/4060 hPa, water-resistant, 128-sample FIFO |
 | [[LPS33HW]] | `pressure` | I²C, SPI | Water-resistant MEMS pressure + temperature, 260–1260 hPa, 24-bit, IPx8 sealed |
 | [[LSM303]] | `accelerometer` | I²C | 3-axis accelerometer (±2–±16 g, FIFO, inertial interrupts, click) + 3-axis magnetometer (±130–±810 µT) e-compass module, two I²C addresses |

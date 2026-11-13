@@ -13,6 +13,7 @@
 - [[HT16K33]]
 - [[I2C-Discovery]]
 - [[LM75B]]
+- [[LPS22HB]]
 - [[MPL3115A2]]
 - [[PCF2116]]
 - [[PCF8566]]
