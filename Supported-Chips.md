@@ -84,6 +84,7 @@
 | [[MCP3422]] | `adc_dac` | I²C | 2-channel 18-bit ΔΣ ADC, differential inputs, 2.048 V internal reference, PGA ×1–×8, 3.75–240 SPS, one-shot or continuous, factory-programmed address `0x68`–`0x6F` |
 | [[MCP4725]] | `adc_dac` | I²C | 12-bit DAC with EEPROM power-up restore |
 | [[MCP4728]] | `adc_dac` | I²C | Quad-channel 12-bit DAC, per-channel V_REF/gain/power-down, EEPROM power-up restore |
+| [[MCP7940N]] | `rtc` | I²C | I²C real-time clock/calendar with battery backup input, two alarms, digital trimming, power-fail time-stamps and 64 bytes of battery-backed SRAM, fixed address 0x6F |
 | [[MCP9808]] | `temperature` | I²C | ±0.5°C max accuracy digital temperature sensor, 0.5–0.0625°C selectable resolution, 3 programmable boundaries with hysteresis, 8 selectable addresses |
 | [[MCP23008]] | `io_expander` | I²C, SPI | 8-bit GPIO expander (MCP23008 I²C / MCP23S08 SPI): per-pin direction, polarity, 100 kΩ pull-ups, interrupt-on-change with INTCAP, 25 mA drive |
 | [[MCP23017]] | `io_expander` | I²C | 16-bit bidirectional IO expander, dual-port, per-pin pull-ups and interrupts |

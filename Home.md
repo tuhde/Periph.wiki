@@ -102,6 +102,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[MCP3422]] | ADC (2-channel, 18-bit, PGA) | I²C | — | — | — | — | — | — | — | — |
 | [[MCP4725]] | 12-bit DAC | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP4728]] | 12-bit DAC (4-ch) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[MCP7940N]] | RTC (2 alarms, 64-byte SRAM, VBAT) | I²C | — | — | — | — | — | — | — | — |
 | [[MCP9808]] | Temperature (±0.5°C accuracy) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP23008]] | IO expander (8-bit) | I²C, SPI | — | — | — | — | — | — | — | — |
 | [[MCP23017]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
