@@ -107,6 +107,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[MCP23017]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MFRC522]] | RFID/NFC (MIFARE, NTAG) | SPI, I²C, UART | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MMA8451Q]] | Accelerometer | I²C | — | — | — | — | — | — | — | — |
+| [[MPL115A2]] | Pressure (50–115 kPa) | I²C | — | — | — | — | — | — | — | — |
 | [[MPL3115A2]] | Pressure / altitude / temperature | I²C | — | — | — | — | — | — | — | — |
 | [[MPR121]] | Touch sensor (12-electrode capacitive) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MPU-6050]] | IMU (6-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
