@@ -119,6 +119,7 @@
 | [[UC1611s]] | `display` | I²C, SPI | 240×128 black/white STN/FSTN LCD controller-driver (EA DOGXL240-7): charge pump and software contrast on chip, command/data in the I²C address (two connections), 1-bit framebuffer, hardware scroll, partial display |
 | [[UC8159]] | `display` | SPI | 600×448 seven-colour (ACeP) e-paper controller (Waveshare 5.65inch e-Paper (F)): DisplayConnection, 4 bpp frame, ~30 s refresh, half-duplex reads (status, temperature, low power, VCOM) |
 | [[UC8276C]] | `display` | SPI | 400×300 black/white/red e-paper controller: DisplayConnection (SPI + D/C#, RES#, BUSY_N), ~17 s refresh, half-duplex reads (status, temperature, revision, VCOM, OTP) |
+| [[VEML7700]] | `light` | I²C | High-accuracy 16-bit ambient light sensor with white channel, programmable gain/integration time, threshold window, power saving modes, fixed address 0x10 |
 | [[VL53L0X]] | `tof` | I²C | 940 nm Time-of-Flight laser ranging, up to 2 m, 20–200 ms timing budget, 4 ranging profiles, threshold interrupts, programmable (volatile) address, default 0x29 |
 | [[VL53L1X]] | `tof` | I²C | 940 nm long-distance Time-of-Flight laser ranging, up to 4 m / 50 Hz, short/long distance modes, 15–500 ms timing budget, programmable 4×4–16×16 ROI, threshold interrupts, programmable (volatile) address, default 0x29; shares `VL53Base` with the VL53L0X |
 | [[WS2812B]] | `led` | NeoPixel | Addressable RGB LED, 24-bit per pixel, single-wire cascade |
