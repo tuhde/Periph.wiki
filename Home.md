@@ -49,6 +49,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[BMA180]] | Accelerometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BME280]] | Environmental (T/P/H) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BME680]] | Environmental (T/P/H/gas) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[BME688]] | Gas + pressure + humidity + temperature | I²C | — | — | — | — | — | — | — | — |
 | [[BMP085]] | Pressure | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMP180]] | Pressure | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMP280]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

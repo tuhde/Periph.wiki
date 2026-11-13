@@ -31,6 +31,7 @@
 | [[BMA180]] | `accelerometer` | I²C | Triaxial 14-bit MEMS accelerometer, ±1–±16 g, selectable bandwidth, low-g/high-g/slope/tap interrupts, offset calibration |
 | [[BME280]] | `environmental` | I²C, SPI | Combined humidity + pressure + temperature; BMP280 + humidity front-end; ±3 %RH, ±1 hPa, ±1 °C; forced and normal modes; IIR filter |
 | [[BME680]] | `environmental` | I²C | 4-in-1 environmental sensor: temperature, pressure, humidity, and MOx gas resistance; 10-slot heater profile; outputs raw Ω |
+| [[BME688]] | `environmental` | I²C | Bosch 4-in-1 environmental sensor with MOX gas sensor: forced and parallel heater profiles (10 steps), IIR filter, compensated T/P/RH and gas resistance, addresses 0x76/0x77, variant ID 0x01 |
 | [[BMP085]] | `pressure` | I²C | Piezo-resistive barometric pressure + temperature, 300–1100 hPa, four oversampling modes, fixed 0x77; BMP180 is the function-compatible successor |
 | [[BMP180]] | `pressure` | I²C | Barometric pressure + temperature, 300–1100 hPa |
 | [[BMP280]] | `pressure` | I²C, SPI | Barometric pressure + temperature, 300–1100 hPa, configurable oversampling ×1–×16, IIR filter |

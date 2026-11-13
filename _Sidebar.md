@@ -2,6 +2,7 @@
 
 **General**
 - [[Architecture]]
+- [[BME688]]
 - [[BQ32000]]
 - [[BU9796]]
 - [[Connections]]
