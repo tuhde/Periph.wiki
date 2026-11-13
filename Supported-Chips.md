@@ -129,6 +129,7 @@
 | [[SAA1064]] | `led` | I²C | Four-digit LED driver with I²C interface: static/dynamic multiplex, 16 current sink outputs up to 21 mA, segment test, power-reset flag, four addresses 0x38–0x3B via ADR voltage |
 | [[SD-SPI]] | `memory` | SPI | SD / SDHC / SDXC / microSD card in SPI mode: 512-byte block storage, CRC7/CRC16, multi-block transfers, implements `BlockDevice` |
 | [[SH1106]] | `display` | I²C, SPI | 132×64 monochrome OLED driver/controller: page-addressed RAM, internal charge pump, 256-step contrast, hardware vertical scroll, I²C and 4-wire SPI |
+| [[SHT31]] | `humidity` | I²C | Sensirion SHT3x-DIS humidity and temperature sensor: single-shot (3 repeatability, stretching on/off) and periodic (0.5–10 mps, ART), CRC-8, heater, status register, I²C 0x44/0x45 |
 | [[SHTC3]] | `humidity` | I²C | Humidity and temperature sensor IC: normal and low-power measurements, sleep/wake commands, CRC-8, ID register, fixed address 0x70 |
 | [[SK6812RGBW]] | `led` | NeoPixel | Addressable RGBW LED, 32-bit per pixel, single-wire cascade |
 | [[SSD1306]] | `display` | I²C, SPI | 128×64 monochrome OLED driver/controller: internal charge pump, page/horizontal/vertical addressing, hardware scrolling, 256-step contrast, sleep |
