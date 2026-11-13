@@ -131,6 +131,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[PCF8574]] | IO expander (8-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8575]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8576]] | LCD segment driver (40×4) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[PCF8577C]] | LCD segment driver (32 direct / 64 duplex) | I²C | — | — | — | — | — | — | — | — |
 | [[PCF8578]] | LCD dot-matrix row/column driver | I²C | — | — | — | — | — | — | — | — |
 | [[PCF8579]] | LCD dot-matrix column driver | I²C | — | — | — | — | — | — | — | — |
 | [[PCF8591]] | ADC/DAC (8-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

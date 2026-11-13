@@ -113,6 +113,7 @@
 | [[PCF8574]] | `io_expander` | I²C | Remote 8-bit quasi-bidirectional I/O expander, up to 16 devices (PCF8574 + PCF8574A) |
 | [[PCF8575]] | `io_expander` | I²C | Remote 16-bit quasi-bidirectional I/O expander, Fast mode 400 kHz |
 | [[PCF8576]] | `display` | I²C | 40×4 universal LCD segment driver, up to 160 segments, write-only, cascadable up to 16 devices |
+| [[PCF8577C]] | `display` | I²C | LCD direct/duplex driver: 32 segments in direct drive or 64 in duplex, display memory bank switching, hardware subaddressing for cascading, write-only I²C at 0x3A |
 | [[PCF8578]] | `display` | I²C | LCD row/column driver for dot-matrix graphic displays: 40 outputs, 1:8–1:32 multiplex, 32×40-bit RAM with bank switching, cascadable with PCF8579 |
 | [[PCF8579]] | `display` | I²C | LCD column driver for dot-matrix graphic displays (companion of the PCF8578): 40 columns, 1:8–1:32 multiplex, 32×40-bit RAM with bank switching, 4-bit hardware subaddress, cascadable |
 | [[PCF8591]] | `adc_dac` | I²C | 8-bit ADC (4-channel, single-ended/differential/mixed) + 8-bit DAC in one package |
