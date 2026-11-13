@@ -14,6 +14,7 @@
 - [[I2C-Discovery]]
 - [[LM75B]]
 - [[LPS22HB]]
+- [[MAG3110]]
 - [[MCP7940N]]
 - [[MPL115A2]]
 - [[MPL3115A2]]
