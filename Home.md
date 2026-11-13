@@ -133,6 +133,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[QMI8658A]] | IMU (6-axis) | I²C, SPI | — | — | — | — | — | — | — | — |
 | [[RDA5807M]] | FM radio tuner | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[RFM9x]] | LoRa transceiver | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[SAA1064]] | 4-digit 7-segment LED driver | I²C | — | — | — | — | — | — | — | — |
 | [[SD-SPI]] | SD card (SPI mode) | SPI | — | STM32Cube only | — | — | — | — | — | — |
 | [[SH1106]] | OLED display (132×64, monochrome) | I²C, SPI | — | — | — | — | — | — | — | — |
 | [[SHTC3]] | Humidity / temperature (ultra-low power) | I²C | — | — | — | — | — | — | — | — |

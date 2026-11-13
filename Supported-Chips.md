@@ -115,6 +115,7 @@
 | [[QMI8658A]] | `imu` | I²C, SPI | 6-axis IMU: 3-axis gyro (±16–±2048 dps), 3-axis accel (±2–±16 g), 1536-byte FIFO, motion / tap / pedometer / wake-on-motion engines, calibration-on-demand |
 | [[RDA5807M]] | `comms` | I²C | Single-chip FM stereo radio tuner with RDS/RBDS; 50–115 MHz; fixed-pointer I²C protocol |
 | [[RFM9x]] | `comms` | SPI | RFM95/96/97/98W LoRa transceivers (SX1276); 868/915 or 433/470 MHz, up to +20 dBm, −148 dBm sensitivity |
+| [[SAA1064]] | `led` | I²C | Four-digit LED driver with I²C interface: static/dynamic multiplex, 16 current sink outputs up to 21 mA, segment test, power-reset flag, four addresses 0x38–0x3B via ADR voltage |
 | [[SD-SPI]] | `memory` | SPI | SD / SDHC / SDXC / microSD card in SPI mode: 512-byte block storage, CRC7/CRC16, multi-block transfers, implements `BlockDevice` |
 | [[SH1106]] | `display` | I²C, SPI | 132×64 monochrome OLED driver/controller: page-addressed RAM, internal charge pump, 256-step contrast, hardware vertical scroll, I²C and 4-wire SPI |
 | [[SHTC3]] | `humidity` | I²C | Humidity and temperature sensor IC: normal and low-power measurements, sleep/wake commands, CRC-8, ID register, fixed address 0x70 |
