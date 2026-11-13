@@ -29,6 +29,7 @@
 | [[APDS9960]] | `light` | I²C | Digital proximity, 16-bit RGBC ambient light, and 4-directional gesture sensor, fixed 0x39 |
 | [[AS5600]] | `magnetometer` | I²C | 12-bit contactless magnetic rotary position sensor, 0.088°/LSB, fixed 0x36 |
 | [[AT24C02N]] | `memory` | I²C | Serial EEPROM 256 × 8: 8-byte page write, ACK polling, 5 ms write cycle, WP pin, I²C 0x50–0x57 |
+| [[AT24C64]] | `memory` | I²C | Serial EEPROM 8192 × 8: 32-byte page write, ACK polling, 10 ms write cycle (20 ms at 1.8 V), WP on upper quadrant, I²C 0x50–0x57 |
 | [[AXP2101]] | `power` | I²C | Single-cell Li-ion PMIC: 1.5 A switch charger, 4 DCDC + 9 LDO outputs, 14-bit ADC, E-Gauge fuel gauge, power key, watchdog, JEITA, 24-source interrupts |
 | [[BMA150]] | `accelerometer` | I²C | Triaxial 10-bit MEMS accelerometer, ±2–±8 g, temperature output, low-g/high-g/any-motion interrupts |
 | [[BMA180]] | `accelerometer` | I²C | Triaxial 14-bit MEMS accelerometer, ±1–±16 g, selectable bandwidth, low-g/high-g/slope/tap interrupts, offset calibration |
