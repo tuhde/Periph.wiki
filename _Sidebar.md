@@ -6,6 +6,7 @@
 - [[BQ32000]]
 - [[BU9796]]
 - [[Connections]]
+- [[HDC1008]]
 - [[I2C-Discovery]]
 - [[LM75B]]
 - [[MPL3115A2]]

@@ -50,6 +50,7 @@
 | [[ENS160]] | `gas` | I²C, SPI | Digital multi-gas sensor: TVOC, eCO2, AQI-UBA (1–5), automatic baseline correction |
 | [[ES8311]] | `adc_dac` | I²C | Low-power mono audio codec: ADC with PGA / ALC / EQ, DAC with DRC / EQ, differential output, PDM mic input, I²S port (control port only) |
 | [[FXOS8700]] | `accelerometer` | I²C | 14-bit accelerometer + 16-bit magnetometer e-compass, hybrid-mode 12-byte burst, 32-sample FIFO, freefall/motion, tap, orientation, mag auto-calibration |
+| [[HDC1008]] | `humidity` | I²C | Low-power digital humidity and temperature sensor, 14/11/8-bit results, integrated heater, battery-low flag, data-ready pin, addresses 0x40–0x43 |
 | [[HMC5883L]] | `magnetometer` | I²C | 3-axis AMR magnetometer, 12-bit ADC, ±0.88–±8.1 Ga in 8 gain ranges, averaging 1–8, up to 75 Hz continuous, fixed address 0x1E |
 | [[HX710A]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells with built-in temperature sensor, fixed gain 128, HX711 2-wire protocol |
 | [[HX710B]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells with DVDD−AVDD battery-voltage-difference detection, fixed gain 128, HX711 2-wire protocol |
