@@ -54,6 +54,7 @@
 | [[IL0373]] | `display` | SPI | 104×212 black/white e-paper controller (Waveshare 2.13inch e-Paper (D)): DisplayConnection (SPI + D/C#, RES#, BUSY), vendor power flow, half-duplex reads (status, temperature, revision, VCOM, OTP) |
 | [[INA219]] | `power` | I²C, SMBus | 26V 12-bit current/voltage/power monitor |
 | [[INA226]] | `power` | I²C, SMBus | 36V 16-bit current/voltage/power monitor with hardware averaging |
+| [[INA260]] | `power` | I²C, SMBus | 36V 16-bit current/voltage/power monitor with integrated 2 mΩ shunt (±15 A), no calibration |
 | [[INA3221]] | `power` | I²C, SMBus | 26V 3-channel current/voltage monitor |
 | [[L3G4200D]] | `gyroscope` | I²C, SPI | 3-axis MEMS gyroscope, ±250/±500/±2000 dps, 100–800 Hz ODR, 32-slot FIFO per axis, 8-bit temperature sensor, low-/high-pass filters |
 | [[L3GD20H]] | `gyroscope` | I²C, SPI | 3-axis MEMS gyroscope, ±250/±500/±2000 dps, 16-bit, 32-slot FIFO, 95–760 Hz ODR; also supports L3GD20 (WHO_AM_I 0xD4) |
