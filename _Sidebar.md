@@ -4,6 +4,7 @@
 - [[Architecture]]
 - [[Connections]]
 - [[I2C-Discovery]]
+- [[LM75B]]
 - [[UIFlow-1]]
 - [[UIFlow-2]]
 - [[Adding-a-Chip]]
