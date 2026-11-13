@@ -51,6 +51,7 @@
 | [[DS3231]] | `rtc` | I²C | Extremely accurate RTC with integrated TCXO/crystal, ±2 ppm (±3.5 ppm industrial), 2 alarms, digital temp sensor, fixed 0x68 |
 | [[ENS160]] | `gas` | I²C, SPI | Digital multi-gas sensor: TVOC, eCO2, AQI-UBA (1–5), automatic baseline correction |
 | [[ES8311]] | `adc_dac` | I²C | Low-power mono audio codec: ADC with PGA / ALC / EQ, DAC with DRC / EQ, differential output, PDM mic input, I²S port (control port only) |
+| [[FXAS21002C]] | `gyroscope` | I²C, SPI | 3-axis gyroscope: ±250/500/1000/2000 dps (doubled to ±4000), ODR 12.5–800 Hz, LPF/HPF, 32-sample FIFO, rate-threshold interrupt, temperature, I²C 0x20/0x21 and SPI |
 | [[FXOS8700]] | `accelerometer` | I²C | 14-bit accelerometer + 16-bit magnetometer e-compass, hybrid-mode 12-byte burst, 32-sample FIFO, freefall/motion, tap, orientation, mag auto-calibration |
 | [[HDC1008]] | `humidity` | I²C | Low-power digital humidity and temperature sensor, 14/11/8-bit results, integrated heater, battery-low flag, data-ready pin, addresses 0x40–0x43 |
 | [[HDC1080]] | `humidity` | I²C | Low-power digital humidity and temperature sensor, 14/11/8-bit results, integrated heater, battery-low flag, manufacturer/device ID registers, fixed address 0x40 |
