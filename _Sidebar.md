@@ -8,6 +8,7 @@
 - [[Connections]]
 - [[HDC1008]]
 - [[HDC1080]]
+- [[HT16K33]]
 - [[I2C-Discovery]]
 - [[LM75B]]
 - [[MPL3115A2]]
