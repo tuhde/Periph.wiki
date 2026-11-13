@@ -46,6 +46,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[APDS-9930]] | Ambient light/proximity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[APDS9960]] | Proximity/ALS/gesture | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AS5600]] | Magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[AT24C02N]] | I²C EEPROM, 2 Kbit (256 B) | I²C | — | — | — | — | — | — | — | — |
 | [[AXP2101]] | Power management IC | I²C | — | — | — | — | — | — | — | — |
 | [[BMA150]] | Accelerometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMA180]] | Accelerometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
