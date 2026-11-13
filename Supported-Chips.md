@@ -94,6 +94,7 @@
 | [[PCF2116]] | `display` | I²C | Character LCD controller/driver (1×24, 2×24, 4×12), HD44780-style instruction set, on-chip LCD voltage and bias generation, I²C control bytes, addresses 0x3A–0x3B |
 | [[PCF8523]] | `rtc` | I²C | RTC with battery switch-over, 1 alarm (minute/hour/day/weekday), 2 timers (watchdog/countdown), programmable clock output, offset calibration, fixed 0x68 |
 | [[PCF85063A]] | `rtc` | I²C | RTC with 5-field alarm, countdown timer, minute / half-minute interrupts, programmable CLKOUT, offset trim, RAM byte, no battery switch-over, fixed 0x51 |
+| [[PCF8566]] | `display` | I²C | Universal LCD driver for low multiplex rates: 24 segments × up to 4 backplanes, bank switching, blink, power-saving mode, write-only I²C at 0x3E–0x3F |
 | [[PCF8574]] | `io_expander` | I²C | Remote 8-bit quasi-bidirectional I/O expander, up to 16 devices (PCF8574 + PCF8574A) |
 | [[PCF8575]] | `io_expander` | I²C | Remote 16-bit quasi-bidirectional I/O expander, Fast mode 400 kHz |
 | [[PCF8576]] | `display` | I²C | 40×4 universal LCD segment driver, up to 160 segments, write-only, cascadable up to 16 devices |
