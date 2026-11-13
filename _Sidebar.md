@@ -5,6 +5,7 @@
 - [[Connections]]
 - [[I2C-Discovery]]
 - [[LM75B]]
+- [[PCF2116]]
 - [[UIFlow-1]]
 - [[UIFlow-2]]
 - [[Adding-a-Chip]]
