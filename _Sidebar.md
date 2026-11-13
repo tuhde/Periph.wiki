@@ -2,6 +2,7 @@
 
 **General**
 - [[Architecture]]
+- [[BQ32000]]
 - [[BU9796]]
 - [[Connections]]
 - [[I2C-Discovery]]
