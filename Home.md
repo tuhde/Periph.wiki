@@ -83,6 +83,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[MB85RC]] | FRAM (256 Kbit) | I²C | — | — | — | — | — | — | — | — |
 | [[MCP2515]] | CAN 2.0B controller | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP4XXX]] | Digital potentiometer / rheostat (MCP4531–4662, 7/8-bit, 1/2-ch, volatile and EEPROM) | I²C | — | — | — | — | — | — | — | — |
+| [[MCP3422]] | ADC (2-channel, 18-bit, PGA) | I²C | — | — | — | — | — | — | — | — |
 | [[MCP4725]] | 12-bit DAC | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP4728]] | 12-bit DAC (4-ch) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP9808]] | Temperature (±0.5°C accuracy) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

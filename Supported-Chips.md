@@ -65,6 +65,7 @@
 | [[MB85RC]] | `memory` | I²C | MB85RC256V 256 Kbit (32 KiB) FRAM: no write delay, ≥ 10¹² cycles, up to 8 per bus |
 | [[MCP2515]] | `comms` | SPI | Stand-alone CAN 2.0B controller; 3 TX + 2 RX buffers; 6 filters; up to 1 Mbit/s |
 | [[MCP4XXX]] | `adc_dac` | I²C | Family of sixteen digital potentiometers / rheostats (MCP453X–MCP466X): 7/8-bit, 1 or 2 networks, 5–100 kΩ, increment / decrement, TCON shutdown, General Call; EEPROM parts add NV wiper, general-purpose EEPROM, WiperLock, write protect |
+| [[MCP3422]] | `adc_dac` | I²C | 2-channel 18-bit ΔΣ ADC, differential inputs, 2.048 V internal reference, PGA ×1–×8, 3.75–240 SPS, one-shot or continuous, factory-programmed address `0x68`–`0x6F` |
 | [[MCP4725]] | `adc_dac` | I²C | 12-bit DAC with EEPROM power-up restore |
 | [[MCP4728]] | `adc_dac` | I²C | Quad-channel 12-bit DAC, per-channel V_REF/gain/power-down, EEPROM power-up restore |
 | [[MCP9808]] | `temperature` | I²C | ±0.5°C max accuracy digital temperature sensor, 0.5–0.0625°C selectable resolution, 3 programmable boundaries with hysteresis, 8 selectable addresses |
