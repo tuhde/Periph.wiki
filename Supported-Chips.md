@@ -142,6 +142,7 @@
 | [[TMC2209]] | `motor` | UART | Step/Dir two-phase stepper driver, 256 microsteps, StealthChop2/SpreadCycle, StallGuard4 sensorless stall detection, CoolStep, 4-node UART addressing, internal step generator (`VACTUAL`) |
 | [[TMC5160]] | `motor` | SPI, UART | Stepper motor controller/driver with internal SixPoint ramp generator (positioning/velocity modes), external-MOSFET power stage (8–60 V), StealthChop2/SpreadCycle, StallGuard2 (automatic stall stop), CoolStep, DcStep, reference switches, ABN encoder interface |
 | [[TMP007]] | `temperature` | I²C | Contactless IR thermopile sensor with on-chip math engine: object and die temperature at 0.03125 °C/LSB, 0.26–4 s conversion/averaging, four limits, ALERT pin (INT/COMP), I²C 0x40–0x47 |
+| [[TMP102]] | `temperature` | I²C | TI TMP102: 12/13-bit temperature (0.0625 °C), thermostat ALERT (comparator/interrupt), conversion rate, one-shot, shutdown, I²C 0x48–0x4B |
 | [[TMP117]] | `temperature` | I²C, SMBus | ±0.1°C max accuracy RTD-replacement digital temperature sensor, 16-bit/0.0078125°C resolution, EEPROM-persisted config/limits, 4 selectable addresses |
 | [[TPIC6B595]] | `io_expander` | SiPo | Power logic 8-bit shift register, 50V/150mA open-drain outputs, cascadable, avalanche-clamped |
 | [[TSL2561]] | `light` | I²C | Light-to-digital converter with two photodiodes (visible+IR and IR), 1×/16× gain, 13.7/101/402 ms integration, threshold interrupt, addresses 0x29/0x39/0x49 |

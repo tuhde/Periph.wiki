@@ -160,6 +160,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[TMC2209]] | Stepper motor driver (Step/Dir, UART, StallGuard4) | UART | — | — | — | — | — | — | — | — |
 | [[TMC5160]] | Stepper motor controller/driver (ramp generator, SPI/UART, StallGuard2, StealthChop2) | SPI, UART | — | — | — | — | — | — | — | — |
 | [[TMP007]] | IR thermopile temperature sensor (object/die, ALERT) | I²C | — | — | — | — | — | — | — | — |
+| [[TMP102]] | 12-bit digital temperature sensor (ALERT) | I²C | — | — | — | — | — | — | — | — |
 | [[TMP117]] | Temperature (±0.1°C accuracy, RTD replacement) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[TPIC6B595]] | IO expander (8-bit, power/shift register) | SiPo | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[TSL2561]] | Ambient light (visible + IR, lux) | I²C | — | — | — | — | — | — | — | — |
