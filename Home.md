@@ -126,6 +126,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[RFM9x]] | LoRa transceiver | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SD-SPI]] | SD card (SPI mode) | SPI | — | STM32Cube only | — | — | — | — | — | — |
 | [[SH1106]] | OLED display (132×64, monochrome) | I²C, SPI | — | — | — | — | — | — | — | — |
+| [[SHTC3]] | Humidity / temperature (ultra-low power) | I²C | — | — | — | — | — | — | — | — |
 | [[SK6812RGBW]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SSD1306]] | OLED display (128×64, monochrome) | I²C, SPI | — | — | — | — | — | — | — | — |
 | [[SSD1331]] | OLED display (96×64, RGB, hardware drawing engine) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

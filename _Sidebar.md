@@ -9,6 +9,7 @@
 - [[MPL3115A2]]
 - [[PCF2116]]
 - [[PCF8566]]
+- [[SHTC3]]
 - [[UIFlow-1]]
 - [[UIFlow-2]]
 - [[Adding-a-Chip]]
