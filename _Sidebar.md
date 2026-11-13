@@ -1,6 +1,7 @@
 **[[Home]]**
 
 **General**
+- [[47XXX]]
 - [[AM2315]]
 - [[Architecture]]
 - [[BME688]]

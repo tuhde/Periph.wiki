@@ -22,6 +22,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 |------|----------|------------|:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
 | [[23X1024]] | SRAM (1 Mbit) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[24AA02UID]] | Memory (EEPROM) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[47XXX]] | I²C EERAM (SRAM + EEPROM backup, 4/16 Kbit) | I²C | — | — | — | — | — | — | — | — |
 | [[AD5243]] | Digital potentiometer (dual, 256-position) | I²C | — | — | — | — | — | — | — | — |
 | [[AD5248]] | Digital rheostat (dual, 256-position) | I²C | — | — | — | — | — | — | — | — |
 | [[AD7705]] | ADC (2-channel, 16-bit sigma-delta) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
