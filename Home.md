@@ -72,6 +72,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[HDC1080]] | Humidity / temperature (14-bit) | I²C | — | — | — | — | — | — | — | — |
 | [[HMC5883L]] | Magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[HS30xx]] | Humidity / temperature (HS3xxx, 14-bit) | I²C | — | — | — | — | — | — | — | — |
+| [[HS40xx]] | Humidity / temperature (CRC, periodic, alerts) | I²C | — | — | — | — | — | — | — | — |
 | [[HT16K33]] | LED matrix driver (16×8) + key scan | I²C | — | — | — | — | — | — | — | — |
 | [[HX710A]] | 24-bit ADC (load cell + temp) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |
 | [[HX710B]] | 24-bit ADC (load cell + battery-diff) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |

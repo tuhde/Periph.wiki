@@ -9,6 +9,7 @@
 - [[HDC1008]]
 - [[HDC1080]]
 - [[HS30xx]]
+- [[HS40xx]]
 - [[HT16K33]]
 - [[I2C-Discovery]]
 - [[LM75B]]
