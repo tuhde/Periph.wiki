@@ -7,6 +7,7 @@
 | [[47XXX]] | `memory` | I²C | EERAM 47L04/47C04/47L16/47C16: 512/2048-byte SRAM with automatic EEPROM Store/Recall, Auto-Store, block protect, software Store/Recall via control registers (0x18+) and SRAM at 0x50+ |
 | [[AD5243]] | `adc_dac` | I²C | Dual 256-position I²C digital potentiometer (3-terminal), RAB 2.5/10/50/100 kΩ, volatile wiper with midscale preset, per-channel shutdown, fixed address 0x2C |
 | [[AD5248]] | `adc_dac` | I²C | Dual 256-position I²C digital rheostat (2-terminal), RAB 2.5/10/50/100 kΩ, volatile wiper with midscale preset, per-channel shutdown, four addresses 0x2C–0x2F via AD0/AD1 |
+| [[AD5251]] | `adc_dac` | I²C | Analog Devices AD5251: dual 6-bit I²C digital potentiometer (50 kΩ), nonvolatile wiper storage, 12 user EEMEM bytes, quick increment/decrement and ±6 dB commands, stored RAB tolerance, WP pin, I²C 0x2C–0x2F |
 | [[AD7705]] | `adc_dac` | SPI | 2-channel, 16-bit sigma-delta ADC, programmable gain 1–128, self-/system-calibration, fully external reference |
 | [[AD7706]] | `adc_dac` | SPI | 3-channel pseudo-differential (shared COMMON), 16-bit sigma-delta ADC, programmable gain 1–128, self-/system-calibration, fully external reference |
 | [[ADE7953]] | `power` | SPI, I²C, UART | Single-phase multifunction metering IC: active/reactive/apparent energy, RMS voltage/current, power factor, neutral-current tamper detection, autodetected transport |

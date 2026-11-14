@@ -2,6 +2,7 @@
 
 **General**
 - [[47XXX]]
+- [[AD5251]]
 - [[AM2315]]
 - [[Architecture]]
 - [[AT24C02N]]

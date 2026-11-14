@@ -25,6 +25,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[47XXX]] | I²C EERAM (SRAM + EEPROM backup, 4/16 Kbit) | I²C | — | — | — | — | — | — | — | — |
 | [[AD5243]] | Digital potentiometer (dual, 256-position) | I²C | — | — | — | — | — | — | — | — |
 | [[AD5248]] | Digital rheostat (dual, 256-position) | I²C | — | — | — | — | — | — | — | — |
+| [[AD5251]] | Dual 64-position digital potentiometer (EEMEM) | I²C | — | — | — | — | — | — | — | — |
 | [[AD7705]] | ADC (2-channel, 16-bit sigma-delta) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AD7706]] | ADC (3-channel, 16-bit sigma-delta) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ADE7953]] | Power monitor (energy metering) | SPI, I²C, UART | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
