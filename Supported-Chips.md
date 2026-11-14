@@ -76,6 +76,7 @@
 | [[INA226]] | `power` | I²C, SMBus | 36V 16-bit current/voltage/power monitor with hardware averaging |
 | [[INA260]] | `power` | I²C, SMBus | 36V 16-bit current/voltage/power monitor with integrated 2 mΩ shunt (±15 A), no calibration |
 | [[INA3221]] | `power` | I²C, SMBus | 26V 3-channel current/voltage monitor |
+| [[IST8310]] | `magnetometer` | I²C | iSentek IST8310 3-axis AMR magnetometer: ±1600/±2500 µT, 0.3 µT/LSB, single measurement with DRDY, averaging, heading helper, soft reset; register map unverified (not in public datasheet), I²C 0x0C–0x0F |
 | [[ITG3200]] | `gyroscope` | I²C | InvenSense ITG-3200 3-axis gyroscope: ±2000 °/s (14.375 LSB/(°/s)), DLPF 256–5 Hz, sample rate up to 8 kHz, die temperature, clock source select, axis standby, data-ready interrupt, I²C 0x68/0x69 |
 | [[L3G4200D]] | `gyroscope` | I²C, SPI | 3-axis MEMS gyroscope, ±250/±500/±2000 dps, 100–800 Hz ODR, 32-slot FIFO per axis, 8-bit temperature sensor, low-/high-pass filters |
 | [[L3GD20H]] | `gyroscope` | I²C, SPI | 3-axis MEMS gyroscope, ±250/±500/±2000 dps, 16-bit, 32-slot FIFO, 95–760 Hz ODR; also supports L3GD20 (WHO_AM_I 0xD4) |

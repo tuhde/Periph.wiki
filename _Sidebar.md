@@ -22,6 +22,7 @@
 - [[HT16K33]]
 - [[HTU21D-F]]
 - [[I2C-Discovery]]
+- [[IST8310]]
 - [[ITG3200]]
 - [[LM75B]]
 - [[LPS22HB]]
