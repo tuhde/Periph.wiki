@@ -122,6 +122,7 @@
 | [[PCF85063A]] | `rtc` | I²C | RTC with 5-field alarm, countdown timer, minute / half-minute interrupts, programmable CLKOUT, offset trim, RAM byte, no battery switch-over, fixed 0x51 |
 | [[PCF8563]] | `rtc` | I²C | Low-power real-time clock/calendar: BCD time and date, alarm, 8-bit countdown timer, programmable CLKOUT, INT pin, voltage-low detector, fixed address 0x51 |
 | [[PCF8566]] | `display` | I²C | Universal LCD driver for low multiplex rates: 24 segments × up to 4 backplanes, bank switching, blink, power-saving mode, write-only I²C at 0x3E–0x3F |
+| [[PCF8573]] | `rtc` | I²C | Philips/NXP PCF8573 clock/calendar: minutes, hours, days, months (BCD), 24-bit alarm register, NODA/COMP/POWF flags, time adjust, prescaler reset, power-fail detection, I²C 0x68–0x6B |
 | [[PCF8574]] | `io_expander` | I²C | Remote 8-bit quasi-bidirectional I/O expander, up to 16 devices (PCF8574 + PCF8574A) |
 | [[PCF8575]] | `io_expander` | I²C | Remote 16-bit quasi-bidirectional I/O expander, Fast mode 400 kHz |
 | [[PCF8576]] | `display` | I²C | 40×4 universal LCD segment driver, up to 160 segments, write-only, cascadable up to 16 devices |
