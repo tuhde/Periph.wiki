@@ -141,6 +141,7 @@
 | [[SSD1331]] | `display` | SPI | 96×64 RGB OLED controller (Waveshare 0.95inch RGB OLED): DisplayConnection without BUSY, 65k-colour framebuffer, hardware line/rectangle/copy/dim/clear, scrolling, parameters sent with D/C# low |
 | [[SSD1683]] | `display` | SPI | 400×300 black/white/red e-paper controller (Waveshare 4.2inch e-Paper (B) V2): DisplayConnection (SPI + D/C#, RES#, BUSY active high), write-only, ~14 s refresh, internal temperature sensor, user LUT (specified, not implemented yet) |
 | [[ST7036]] | `display` | SPI | Character LCD controller/driver (1×8 / 2×16 / 3×16 DOG-series modules, e.g. EA DOGM162W-A): HD44780-compatible plus extension table, booster/contrast on chip, 8 custom characters, write-only 4-wire serial |
+| [[STDS75]] | `temperature` | I²C | ST STDS75: 9–12-bit temperature (0.5–0.0625 °C), thermostat OS/INT with TOS/THYS, fault tolerance, comparator/interrupt mode, shutdown, I²C 0x48–0x4F |
 | [[TCA9554]] | `io_expander` | I²C, SMBus | 8-bit I/O expander, push-pull outputs, polarity inversion, open-drain INT, fixed 100 kΩ input pull-ups, 8 addresses 0x20–0x27 |
 | [[TMC2130]] | `motor` | SPI | Step/Dir two-phase stepper driver, 256 microsteps, StealthChop/SpreadCycle, StallGuard2 sensorless stall detection, CoolStep, DcStep, direct coil-current mode (`XDIRECT`); no internal step generator |
 | [[TMC2208]] | `motor` | UART | Step/Dir two-phase stepper driver family (TMC2202/2208/2224), 256 microsteps, StealthChop2/SpreadCycle, UART register control with internal step generator (`VACTUAL`), diagnostics |
