@@ -45,4 +45,4 @@ The 3-byte Device ID (`0x00A510`) is read via the reserved address `0x7C`, which
 
 | Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
 |:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
-| — | — | — | — | — | — | — | — |
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

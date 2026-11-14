@@ -68,4 +68,4 @@ A0 shares a pin with the high-voltage-command input and is latched at power-up. 
 
 | Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
 |:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
-| — | — | — | — | — | — | — | — |
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

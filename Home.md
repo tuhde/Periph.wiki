@@ -23,35 +23,35 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[23X1024]] | SRAM (1 Mbit) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[24AA02UID]] | Memory (EEPROM) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[47XXX]] | I²C EERAM (SRAM + EEPROM backup, 4/16 Kbit) | I²C | — | — | — | — | — | — | — | — |
-| [[AD5243]] | Digital potentiometer (dual, 256-position) | I²C | — | — | — | — | — | — | — | — |
-| [[AD5248]] | Digital rheostat (dual, 256-position) | I²C | — | — | — | — | — | — | — | — |
-| [[AD5251]] | Dual 64-position digital potentiometer (EEMEM) | I²C | — | — | — | — | — | — | — | — |
-| [[AD5252]] | Dual 256-position digital potentiometer (EEMEM) | I²C | — | — | — | — | — | — | — | — |
+| [[AD5243]] | Digital potentiometer (dual, 256-position) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[AD5248]] | Digital rheostat (dual, 256-position) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[AD5251]] | Dual 64-position digital potentiometer (EEMEM) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[AD5252]] | Dual 256-position digital potentiometer (EEMEM) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AD7705]] | ADC (2-channel, 16-bit sigma-delta) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AD7706]] | ADC (3-channel, 16-bit sigma-delta) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ADE7953]] | Power monitor (energy metering) | SPI, I²C, UART | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[ADS1013]] | ADC (1-channel, 12-bit) | I²C | — | — | — | — | — | — | — | — |
-| [[ADS1014]] | ADC (1-channel, 12-bit, PGA) | I²C | — | — | — | — | — | — | — | — |
+| [[ADS1013]] | ADC (1-channel, 12-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[ADS1014]] | ADC (1-channel, 12-bit, PGA) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ADS1015]] | ADC (4-channel, 12-bit) | I²C | — | — | — | — | — | — | — | — |
-| [[ADS1113]] | ADC (1-channel, 16-bit) | I²C | — | — | — | — | — | — | — | — |
-| [[ADS1114]] | ADC (1-channel, 16-bit, PGA) | I²C | — | — | — | — | — | — | — | — |
-| [[ADS1115]] | ADC (4-channel, 16-bit) | I²C | — | — | — | — | — | — | — | — |
-| [[ADS7828]] | ADC (8-channel, 12-bit) | I²C | — | — | — | — | — | — | — | — |
+| [[ADS1113]] | ADC (1-channel, 16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[ADS1114]] | ADC (1-channel, 16-bit, PGA) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[ADS1115]] | ADC (4-channel, 16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[ADS7828]] | ADC (8-channel, 12-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ADXL345]] | Accelerometer | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ADXL362]] | Accelerometer | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AHT10]] | Temperature/humidity | I²C | — | — | — | — | — | — | — | — |
 | [[AHT20]] | Temperature/humidity | I²C | — | — | — | — | — | — | — | — |
 | [[AHT21]] | Temperature/humidity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AK8975]] | 3-axis electronic compass (Hall, 0.3 µT/LSB) | I²C | — | — | — | — | — | — | — | — |
-| [[AM2315]] | Temperature/humidity probe (AM2320 protocol) | I²C | — | — | — | — | — | — | — | — |
+| [[AM2315]] | Temperature/humidity probe (AM2320 protocol) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AM2320]] | Temperature/humidity | I²C | — | — | — | — | — | — | — | — |
 | [[APA102]] | LED (RGB) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[APDS-9930]] | Ambient light/proximity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[APDS9960]] | Proximity/ALS/gesture | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AS5600]] | Magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[AT24C02N]] | I²C EEPROM, 2 Kbit (256 B) | I²C | — | — | — | — | — | — | — | — |
-| [[AT24C64]] | I²C EEPROM, 64 Kbit (8 KiB) | I²C | — | — | — | — | — | — | — | — |
-| [[AXP2101]] | Power management IC | I²C | — | — | — | — | — | — | — | — |
+| [[AT24C02N]] | I²C EEPROM, 2 Kbit (256 B) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[AT24C64]] | I²C EEPROM, 64 Kbit (8 KiB) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[AXP2101]] | Power management IC | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMA150]] | Accelerometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMA180]] | Accelerometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BME280]] | Environmental (T/P/H) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -62,34 +62,34 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[BMP280]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMP384]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMP581]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[BNO055]] | 9-DOF absolute-orientation IMU (sensor fusion) | I²C | — | — | — | — | — | — | — | — |
+| [[BNO055]] | 9-DOF absolute-orientation IMU (sensor fusion) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BQ32000]] | RTC (I²C, backup + trickle charge) | I²C | — | — | — | — | — | — | — | — |
 | [[BU9796]] | LCD segment driver (1/8 or 1/4 duty, 120 seg) | I²C | — | — | — | — | — | — | — | — |
-| [[CAT24C512]] | I²C EEPROM, 512 Kbit (64 KiB) | I²C | — | — | — | — | — | — | — | — |
-| [[CAT5171]] | Digital potentiometer (single, 256-position) | I²C | — | — | — | — | — | — | — | — |
-| [[CS43L22]] | Audio DAC (stereo, headphone + speaker amps) | I²C | — | — | — | — | — | — | — | — |
+| [[CAT24C512]] | I²C EEPROM, 512 Kbit (64 KiB) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[CAT5171]] | Digital potentiometer (single, 256-position) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[CS43L22]] | Audio DAC (stereo, headphone + speaker amps) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[DHT11]] | Temperature/humidity (single-wire) | DHTxx | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[DRV2605]] | Haptic driver (ERM/LRA) | I²C | — | — | — | — | — | — | — | — |
+| [[DRV2605]] | Haptic driver (ERM/LRA) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[DRV8830]] | Motor driver (brushed DC, PWM voltage regulation) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[DS1881]] | Digital potentiometer (dual, audio taper, NV) | I²C | — | — | — | — | — | — | — | — |
-| [[DS3502]] | Digital potentiometer (7-bit, nonvolatile, high-voltage) | I²C | — | — | — | — | — | — | — | — |
+| [[DS1881]] | Digital potentiometer (dual, audio taper, NV) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[DS3502]] | Digital potentiometer (7-bit, nonvolatile, high-voltage) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[DS3231]] | RTC (extremely accurate, TCXO) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ENS160]] | Gas (multi-gas AQI) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[ES8311]] | ADC/DAC (mono audio codec) | I²C | — | — | — | — | — | — | — | — |
+| [[ES8311]] | ADC/DAC (mono audio codec) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[FXAS21002C]] | 3-axis digital gyroscope (±4000 dps max) | I²C, SPI | — | — | — | — | — | — | — | — |
-| [[FXOS8700]] | Accelerometer + magnetometer (6-axis e-compass) | I²C | — | — | — | — | — | — | — | — |
+| [[FXOS8700]] | Accelerometer + magnetometer (6-axis e-compass) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[HDC1008]] | Humidity / temperature (14-bit, DRDYn) | I²C | — | — | — | — | — | — | — | — |
 | [[HDC1080]] | Humidity / temperature (14-bit) | I²C | — | — | — | — | — | — | — | — |
 | [[HMC5883L]] | Magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[HS30xx]] | Humidity / temperature (HS3xxx, 14-bit) | I²C | — | — | — | — | — | — | — | — |
 | [[HS40xx]] | Humidity / temperature (CRC, periodic, alerts) | I²C | — | — | — | — | — | — | — | — |
 | [[HT16K33]] | LED matrix driver (16×8) + key scan | I²C | — | — | — | — | — | — | — | — |
-| [[HTU21D-F]] | Digital humidity + temperature sensor (PTFE filter) | I²C | — | — | — | — | — | — | — | — |
+| [[HTU21D-F]] | Digital humidity + temperature sensor (PTFE filter) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[HX710A]] | 24-bit ADC (load cell + temp) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |
 | [[HX710B]] | 24-bit ADC (load cell + battery-diff) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |
 | [[HX711]] | 24-bit ADC (load cell) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |
 | [[HY3131]] | DMM analog front end (24-bit + 19-bit ADCs) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[ICM-20948]] | IMU (9-axis) | I²C | — | — | — | — | — | — | — | — |
+| [[ICM-20948]] | IMU (9-axis) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[IL0373]] | E-paper display controller (104×212, B/W) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[INA219]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[INA226]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -109,36 +109,36 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[LPS33HW]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[LSM303]] | Accelerometer + magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MAG3110]] | 3-axis magnetometer (±1000 µT) | I²C | — | — | — | — | — | — | — | — |
-| [[MAX44009]] | Ambient light sensor (ultra-low power) | I²C | — | — | — | — | — | — | — | — |
-| [[MB85RC]] | FRAM (256 Kbit) | I²C | — | — | — | — | — | — | — | — |
+| [[MAX44009]] | Ambient light sensor (ultra-low power) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[MB85RC]] | FRAM (256 Kbit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP2515]] | CAN 2.0B controller | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[MCP4XXX]] | Digital potentiometer / rheostat (MCP4531–4662, 7/8-bit, 1/2-ch, volatile and EEPROM) | I²C | — | — | — | — | — | — | — | — |
-| [[MCP3422]] | ADC (2-channel, 18-bit, PGA) | I²C | — | — | — | — | — | — | — | — |
+| [[MCP4XXX]] | Digital potentiometer / rheostat (MCP4531–4662, 7/8-bit, 1/2-ch, volatile and EEPROM) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[MCP3422]] | ADC (2-channel, 18-bit, PGA) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP4725]] | 12-bit DAC | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP4728]] | 12-bit DAC (4-ch) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP7940N]] | RTC (2 alarms, 64-byte SRAM, VBAT) | I²C | — | — | — | — | — | — | — | — |
 | [[MCP9808]] | Temperature (±0.5°C accuracy) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[MCP23008]] | IO expander (8-bit) | I²C, SPI | — | — | — | — | — | — | — | — |
+| [[MCP23008]] | IO expander (8-bit) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP23017]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MFRC522]] | RFID/NFC (MIFARE, NTAG) | SPI, I²C, UART | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MLX90614]] | IR non-contact thermometer (SMBus) | I²C | — | — | — | — | — | — | — | — |
-| [[MMA8451Q]] | Accelerometer | I²C | — | — | — | — | — | — | — | — |
+| [[MMA8451Q]] | Accelerometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MPL115A2]] | Pressure (50–115 kPa) | I²C | — | — | — | — | — | — | — | — |
 | [[MPL3115A2]] | Pressure / altitude / temperature | I²C | — | — | — | — | — | — | — | — |
 | [[MPR121]] | Touch sensor (12-electrode capacitive) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MPU-6050]] | IMU (6-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MPU-9250]] | IMU (9-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MPU-9255]] | IMU (9-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[MX25L12845E]] | NOR flash (128 Mbit) | SPI | — | — | — | — | — | — | — | — |
+| [[MX25L12845E]] | NOR flash (128 Mbit) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[NEO-6]] | GNSS / GPS | UART, I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[PCA6408A]] | IO expander (8-bit, low-voltage) | I²C, SMBus | — | — | — | — | — | — | — | — |
-| [[PCA6416A]] | IO expander (16-bit, low-voltage) | I²C, SMBus | — | — | — | — | — | — | — | — |
-| [[PCA9536]] | IO expander (4-bit) | I²C, SMBus | — | — | — | — | — | — | — | — |
-| [[PCA9539]] | IO expander (16-bit) | I²C, SMBus | — | — | — | — | — | — | — | — |
-| [[PCA9541]] | I²C master selector (2-to-1) | I²C, SMBus | — | — | — | — | — | — | — | — |
+| [[PCA6408A]] | IO expander (8-bit, low-voltage) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[PCA6416A]] | IO expander (16-bit, low-voltage) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[PCA9536]] | IO expander (4-bit) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[PCA9539]] | IO expander (16-bit) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[PCA9541]] | I²C master selector (2-to-1) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF2116]] | LCD character controller/driver (PCF2116 family) | I²C | — | — | — | — | — | — | — | — |
 | [[PCF8523]] | RTC (alarm, dual timers, calibration) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[PCF85063A]] | RTC (alarm, timer, offset trim) | I²C | — | — | — | — | — | — | — | — |
+| [[PCF85063A]] | RTC (alarm, timer, offset trim) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8563]] | RTC (alarm, timer, CLKOUT) | I²C | — | — | — | — | — | — | — | — |
 | [[PCF8566]] | LCD segment driver (24 seg × 4 BP) | I²C | — | — | — | — | — | — | — | — |
 | [[PCF8573]] | Clock/calendar with power-fail detector | I²C | — | — | — | — | — | — | — | — |
@@ -146,32 +146,32 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[PCF8575]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8576]] | LCD segment driver (40×4) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8577C]] | LCD segment driver (32 direct / 64 duplex) | I²C | — | — | — | — | — | — | — | — |
-| [[PCF8578]] | LCD dot-matrix row/column driver | I²C | — | — | — | — | — | — | — | — |
-| [[PCF8579]] | LCD dot-matrix column driver | I²C | — | — | — | — | — | — | — | — |
+| [[PCF8578]] | LCD dot-matrix row/column driver | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[PCF8579]] | LCD dot-matrix column driver | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8591]] | ADC/DAC (8-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[QMI8658A]] | IMU (6-axis) | I²C, SPI | — | — | — | — | — | — | — | — |
+| [[QMI8658A]] | IMU (6-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[RDA5807M]] | FM radio tuner | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[RFM9x]] | LoRa transceiver | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SAA1064]] | 4-digit 7-segment LED driver | I²C | — | — | — | — | — | — | — | — |
-| [[SD-SPI]] | SD card (SPI mode) | SPI | — | STM32Cube only | — | — | — | — | — | — |
-| [[SH1106]] | OLED display (132×64, monochrome) | I²C, SPI | — | — | — | — | — | — | — | — |
-| [[SHT31]] | Digital humidity + temperature sensor (SHT3x) | I²C | — | — | — | — | — | — | — | — |
+| [[SD-SPI]] | SD card (SPI mode) | SPI | ✓ | STM32Cube only | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[SH1106]] | OLED display (132×64, monochrome) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[SHT31]] | Digital humidity + temperature sensor (SHT3x) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SHTC3]] | Humidity / temperature (ultra-low power) | I²C | — | — | — | — | — | — | — | — |
-| [[Si7021]] | Humidity + temperature sensor (12-bit RH, heater) | I²C | — | — | — | — | — | — | — | — |
+| [[Si7021]] | Humidity + temperature sensor (12-bit RH, heater) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SK6812RGBW]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[SSD1305]] | OLED display (132×64, monochrome, external VCC) | I²C, SPI | — | — | — | — | — | — | — | — |
-| [[SSD1306]] | OLED display (128×64, monochrome) | I²C, SPI | — | — | — | — | — | — | — | — |
+| [[SSD1305]] | OLED display (132×64, monochrome, external VCC) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[SSD1306]] | OLED display (128×64, monochrome) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SSD1331]] | OLED display (96×64, RGB, hardware drawing engine) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SSD1683]] | E-paper display controller (400×300, B/W/R) | SPI | — | — | — | — | — | — | — | — |
-| [[ST7036]] | LCD character display controller (16×2, DOG series) | SPI | — | — | — | — | — | — | — | — |
+| [[ST7036]] | LCD character display controller (16×2, DOG series) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[STDS75]] | Digital temperature sensor (9–12-bit, OS/INT) | I²C | — | — | — | — | — | — | — | — |
 | [[TCA9554]] | IO expander (8-bit, internal pull-ups) | I²C, SMBus | — | — | — | — | — | — | — | — |
-| [[TMC2130]] | Stepper motor driver (Step/Dir, SPI, StallGuard2, StealthChop) | SPI | — | — | — | — | — | — | — | — |
-| [[TMC2208]] | Stepper motor driver (Step/Dir, UART, StealthChop; TMC2202/2208/2224) | UART | — | — | — | — | — | — | — | — |
-| [[TMC2209]] | Stepper motor driver (Step/Dir, UART, StallGuard4) | UART | — | — | — | — | — | — | — | — |
-| [[TMC5160]] | Stepper motor controller/driver (ramp generator, SPI/UART, StallGuard2, StealthChop2) | SPI, UART | — | — | — | — | — | — | — | — |
+| [[TMC2130]] | Stepper motor driver (Step/Dir, SPI, StallGuard2, StealthChop) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[TMC2208]] | Stepper motor driver (Step/Dir, UART, StealthChop; TMC2202/2208/2224) | UART | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[TMC2209]] | Stepper motor driver (Step/Dir, UART, StallGuard4) | UART | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[TMC5160]] | Stepper motor controller/driver (ramp generator, SPI/UART, StallGuard2, StealthChop2) | SPI, UART | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[TMP007]] | IR thermopile temperature sensor (object/die, ALERT) | I²C | — | — | — | — | — | — | — | — |
-| [[TMP102]] | 12-bit digital temperature sensor (ALERT) | I²C | — | — | — | — | — | — | — | — |
+| [[TMP102]] | 12-bit digital temperature sensor (ALERT) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[TMP117]] | Temperature (±0.1°C accuracy, RTD replacement) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[TPIC6B595]] | IO expander (8-bit, power/shift register) | SiPo | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[TSL2561]] | Ambient light (visible + IR, lux) | I²C | — | — | — | — | — | — | — | — |
@@ -181,7 +181,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[VEML7700]] | Ambient light (16-bit, up to ~140 klx) | I²C | — | — | — | — | — | — | — | — |
 | [[VL53L0X]] | Time-of-flight distance (laser, up to 2 m) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[VL53L1X]] | Time-of-flight distance (laser, up to 4 m, programmable ROI) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[VL6180X]] | Time-of-flight proximity (0–100 mm) + ALS | I²C | — | — | — | — | — | — | — | — |
+| [[VL6180X]] | Time-of-flight proximity (0–100 mm) + ALS | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[WS2812B]] | LED (RGB) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[WS2814]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
