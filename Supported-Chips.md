@@ -154,6 +154,7 @@
 | [[VEML7700]] | `light` | I²C | High-accuracy 16-bit ambient light sensor with white channel, programmable gain/integration time, threshold window, power saving modes, fixed address 0x10 |
 | [[VL53L0X]] | `tof` | I²C | 940 nm Time-of-Flight laser ranging, up to 2 m, 20–200 ms timing budget, 4 ranging profiles, threshold interrupts, programmable (volatile) address, default 0x29 |
 | [[VL53L1X]] | `tof` | I²C | 940 nm long-distance Time-of-Flight laser ranging, up to 4 m / 50 Hz, short/long distance modes, 15–500 ms timing budget, programmable 4×4–16×16 ROI, threshold interrupts, programmable (volatile) address, default 0x29; shares `VL53Base` with the VL53L0X |
+| [[VL6180X]] | `tof` | I²C | ST VL6180X: 0–100 mm time-of-flight range in mm, ambient light (lux, 8 gains), single-shot/continuous/interleaved, thresholds + interrupt, offset/crosstalk, programmable address, 16-bit registers, I²C 0x29 |
 | [[WS2812B]] | `led` | NeoPixel | Addressable RGB LED, 24-bit per pixel, single-wire cascade |
 | [[WS2814]] | `led` | NeoPixel | Addressable RGBW LED, 32-bit per pixel, RGBW wire order, 12 V/24 V supply, dual input |
 

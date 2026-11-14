@@ -172,6 +172,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[VEML7700]] | Ambient light (16-bit, up to ~140 klx) | I²C | — | — | — | — | — | — | — | — |
 | [[VL53L0X]] | Time-of-flight distance (laser, up to 2 m) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[VL53L1X]] | Time-of-flight distance (laser, up to 4 m, programmable ROI) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[VL6180X]] | Time-of-flight proximity (0–100 mm) + ALS | I²C | — | — | — | — | — | — | — | — |
 | [[WS2812B]] | LED (RGB) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[WS2814]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 
