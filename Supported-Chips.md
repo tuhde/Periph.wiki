@@ -76,6 +76,7 @@
 | [[INA226]] | `power` | I²C, SMBus | 36V 16-bit current/voltage/power monitor with hardware averaging |
 | [[INA260]] | `power` | I²C, SMBus | 36V 16-bit current/voltage/power monitor with integrated 2 mΩ shunt (±15 A), no calibration |
 | [[INA3221]] | `power` | I²C, SMBus | 26V 3-channel current/voltage monitor |
+| [[ITG3200]] | `gyroscope` | I²C | InvenSense ITG-3200 3-axis gyroscope: ±2000 °/s (14.375 LSB/(°/s)), DLPF 256–5 Hz, sample rate up to 8 kHz, die temperature, clock source select, axis standby, data-ready interrupt, I²C 0x68/0x69 |
 | [[L3G4200D]] | `gyroscope` | I²C, SPI | 3-axis MEMS gyroscope, ±250/±500/±2000 dps, 100–800 Hz ODR, 32-slot FIFO per axis, 8-bit temperature sensor, low-/high-pass filters |
 | [[L3GD20H]] | `gyroscope` | I²C, SPI | 3-axis MEMS gyroscope, ±250/±500/±2000 dps, 16-bit, 32-slot FIFO, 95–760 Hz ODR; also supports L3GD20 (WHO_AM_I 0xD4) |
 | [[LC709203F]] | `power` | I²C | 1-cell Li-ion fuel gauge (RSOC, voltage, temperature) without sense resistor, CRC-8 protocol, ALARMB output, fixed address 0x0B |

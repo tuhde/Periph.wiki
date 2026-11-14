@@ -94,6 +94,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[INA226]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[INA260]] | Power monitor (integrated shunt) | I²C, SMBus | — | — | — | — | — | — | — | — |
 | [[INA3221]] | Power monitor (3-ch) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[ITG3200]] | Gyroscope (3-axis, ±2000 °/s) | I²C | — | — | — | — | — | — | — | — |
 | [[L3G4200D]] | Gyroscope | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[L3GD20H]] | Gyroscope | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[LC709203F]] | Battery fuel gauge (1-cell Li-ion) | I²C | — | — | — | — | — | — | — | — |
