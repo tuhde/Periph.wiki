@@ -55,6 +55,154 @@ A0 shares a pin with the high-voltage-command input and is latched at power-up. 
 - **Minimal** — `set_wiper(code, channel)`, `get_wiper(channel)`, `set_resistance(ohms, channel)`, `get_resistance(channel)` (volatile wiper only).
 - **Full** — adds ratio helpers, W–A resistance (potentiometer parts), `set_both` (dual), `increment` / `decrement` (one continuous transaction), `shutdown` / `resume`, `set_terminals`, `get_tcon`, `set_general_call`, `reset`, raw register access, `set_rab` and, on the non-volatile parts, `read_status`, `wait_ready`, `get_nv_wiper` / `set_nv_wiper` / `store_wiper`, `read_data` / `write_data`, `is_wiper_locked`, `is_write_protected`, and (with a high-voltage control pin) `set_wiper_lock` / `set_write_protect`.
 
+## Quick start
+
+**Python**
+```python
+from periph.connection.i2c_auto import I2CConnection
+from periph.chips.adc_dac.mcp4xxx import Mcp4xxxMinimal
+import time
+
+connection = I2CConnection(0x58)
+pot = Mcp4xxxMinimal(connection, part='MCP4532', r_ab=10000.0, r_wiper=75.0)  # Create MCP4XXX driver, (connection, part='MCP4532', r_ab=10000 Ω, r_wiper=75 Ω) → Mcp4xxxMinimal
+
+pot.set_wiper(32)                                              # Set wiper, (code 0-128, channel=0) → None
+pot.set_resistance(2200.0)                                     # Set W-B resistance, (ohms, channel=0) → None
+
+while True:
+    code = pot.get_wiper()                                     # Read wiper, (channel=0) → int 0-128
+    ohms = pot.get_resistance()                                # Read W-B resistance, (channel=0) → float Ω
+    print('code=%d  R_WB=%.0f ohm' % (code, ohms))
+    time.sleep(1)
+```
+
+**C++ (Linux; same driver code on Arduino, Zephyr, ESP-IDF, Pico SDK, STM32Cube)**
+```cpp
+#include "I2CConnectionLinux.h"
+#include "MCP4XXX.h"
+
+int main() {
+    I2CConnectionLinux connection(1, 0x58);
+
+    MCP4XXXMinimal pot(connection, MCP4XXXPart::MCP4532, 10000.0f, 75.0f); // Create MCP4XXX driver, (connection, part, r_ab=10000 Ω, r_wiper=75 Ω)
+    pot.init();                                              // Bus check, () → void
+
+    pot.set_wiper(32, 0);                                    // Set wiper, (code 0-128, channel=0) → void
+    pot.set_resistance(2200.0f, 0);                          // Set W-B resistance, (ohms, channel=0) → void
+
+    while (true) {
+        uint16_t code = pot.get_wiper(0);                        // Read wiper, (channel=0) → uint16_t 0-128
+        float ohms = pot.get_resistance(0);                      // Read W-B resistance, (channel=0) → float Ω
+        printf("code=%d R_WB ohm=%.1f\n", (int)(code), (double)(ohms));
+        usleep((1000) * 1000);
+    }
+}
+```
+
+**Node.js**
+```js
+const { I2CConnection } = require('periph/src/connection/i2c');
+const { Mcp4xxxMinimal } = require('periph/src/chips/adc_dac/mcp4xxx');
+
+const I2C_BUS  = parseInt(process.env.I2C_BUS  || '1', 10);
+const I2C_ADDR = parseInt(process.env.I2C_ADDR  || '0x58', 16);
+
+const connection = new I2CConnection(I2C_BUS, I2C_ADDR);
+const pot = new Mcp4xxxMinimal(connection, 'MCP4532', 10000.0, 75.0);  // Create MCP4XXX driver, (connection, part='MCP4532', rAb=10000 Ω, rWiper=75 Ω) → Mcp4xxxMinimal
+
+(async () => {
+    await pot.init();                                       // Bus check, () → void
+    await pot.setWiper(32);                                 // Set wiper, (code 0-128, channel=0) → void
+    await pot.setResistance(2200.0);                        // Set W-B resistance, (ohms, channel=0) → void
+
+    setInterval(async () => {
+        const code = await pot.getWiper();                  // Read wiper, (channel=0) → int 0-128
+        const ohms = await pot.getResistance();             // Read W-B resistance, (channel=0) → float Ω
+        console.log('code=%d  R_WB=%s ohm', code, ohms.toFixed(0));
+    }, 1000);
+})();
+```
+
+**Rust**
+```rust
+use linux_embedded_hal::I2cdev;
+use periph::chips::adc_dac::{Mcp4xxxMinimal, Mcp4xxxPart};
+use std::thread::sleep;
+use std::time::Duration;
+
+let dev = I2cdev::new(format!("/dev/i2c-{}", 1)).expect("open i2c bus");
+let mut pot = Mcp4xxxMinimal::new(dev, 0x58, Mcp4xxxPart::Mcp4532, 10000.0, 75.0);  // Create MCP4XXX driver, (i2c, addr, part, r_ab 10000 Ω, r_wiper 75 Ω) → Mcp4xxxMinimal
+
+pot.init().unwrap();                                            // Bus check, () → ()
+pot.set_wiper(32, 0).unwrap();                                  // Set wiper, (code 0-128, channel) → ()
+pot.set_resistance(2200.0, 0).unwrap();                         // Set W-B resistance, (ohms, channel) → ()
+
+loop {
+    let code = pot.get_wiper(0).unwrap();                       // Read wiper, (channel) → u16 0-128
+    let ohms = pot.get_resistance(0).unwrap();                  // Read W-B resistance, (channel) → f32 Ω
+    println!("code={}  R_WB={:.0} ohm", code, ohms);
+    sleep(Duration::from_secs(1));
+}
+```
+
+**Go**
+```go
+import (
+	"github.com/tuhde/Periph/go/periph/connection"
+)
+
+conn, err := connection.NewI2CConnection(1, uint8(addr), nil, nil) // Create I2C connection, (bus=1, addr) → (*I2CConnection, error)
+if err != nil {
+	panic(err)
+}
+defer conn.Close()
+
+pot, err := adcdac.NewMCP4XXXMinimal(conn, part, 10000, 75) // Create MCP4XXX driver, (connection, part="MCP4532", rAB=10000 Ω, rWiper=75 Ω) → (*MCP4XXXMinimal, error)
+if err != nil {
+	panic(err)
+}
+if err := pot.Init(); err != nil { // Bus check, () → error
+	panic(err)
+}
+
+if err := pot.SetWiper(32, 0); err != nil { // Set wiper, (code 0-128, channel=0) → error
+	panic(err)
+}
+if err := pot.SetResistance(2200, 0); err != nil { // Set W-B resistance, (ohms, channel=0) → error
+	panic(err)
+}
+
+for {
+	code := must(pot.GetWiper(0))      // Read wiper, (channel=0) → (int 0-128, error)
+	ohms := must(pot.GetResistance(0)) // Read W-B resistance, (channel=0) → (float64 Ω, error)
+	fmt.Printf("code=%d  R_WB=%.0f ohm\n", code, ohms)
+	time.Sleep(time.Second)
+}
+```
+
+**Java (Kotlin and Groovy are analogous)**
+```java
+import it.uhde.periph.connection.I2CConnection;
+import it.uhde.periph.chips.adc_dac.MCP4XXXMinimal;
+
+try (var connection = new I2CConnection(1, 0x58)) {                 // open I²C bus 1, device 0x58, (bus, address) → I2CConnection
+    var pot = new MCP4XXXMinimal(connection, "MCP4532", 10000.0, 75.0); // construct driver, (connection, part="MCP4532", rAb=10000 Ω, rWiper=75 Ω) → MCP4XXXMinimal
+    pot.init();                                                     // bus check, () → void
+
+    pot.setWiper(32, 0);                                            // set wiper, (code 0-128, channel=0) → void
+    pot.setResistance(2200.0, 0);                                   // set W-B resistance, (ohms, channel=0) → void
+
+    for (int i = 0; i < 10; i++) {
+        int code = pot.getWiper(0);                                 // read wiper, (channel=0) → int 0-128
+        double ohms = pot.getResistance(0);                         // read W-B resistance, (channel=0) → double Ω
+        System.out.printf("code=%d  R_WB=%.0f ohm%n", code, ohms);
+        Thread.sleep(1000);
+    }
+}
+```
+
+**Node-RED** — node `mcp4xxx` in `node-red-contrib-periph-adc-dac`: place the node on a flow, set the bus and address (or pin) in its config, and inject a message to trigger it. Import `examples/mcp4xxx/demo.json` for a working flow.
+
 ## Notes
 
 - Command byte = address << 4 | operation << 2 | D8; reads return two bytes.
