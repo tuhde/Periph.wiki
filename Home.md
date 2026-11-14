@@ -120,6 +120,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[MCP23008]] | IO expander (8-bit) | I²C, SPI | — | — | — | — | — | — | — | — |
 | [[MCP23017]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MFRC522]] | RFID/NFC (MIFARE, NTAG) | SPI, I²C, UART | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[MLX90614]] | IR non-contact thermometer (SMBus) | I²C | — | — | — | — | — | — | — | — |
 | [[MMA8451Q]] | Accelerometer | I²C | — | — | — | — | — | — | — | — |
 | [[MPL115A2]] | Pressure (50–115 kPa) | I²C | — | — | — | — | — | — | — | — |
 | [[MPL3115A2]] | Pressure / altitude / temperature | I²C | — | — | — | — | — | — | — | — |
