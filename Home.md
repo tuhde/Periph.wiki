@@ -150,6 +150,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[SH1106]] | OLED display (132×64, monochrome) | I²C, SPI | — | — | — | — | — | — | — | — |
 | [[SHT31]] | Digital humidity + temperature sensor (SHT3x) | I²C | — | — | — | — | — | — | — | — |
 | [[SHTC3]] | Humidity / temperature (ultra-low power) | I²C | — | — | — | — | — | — | — | — |
+| [[Si7021]] | Humidity + temperature sensor (12-bit RH, heater) | I²C | — | — | — | — | — | — | — | — |
 | [[SK6812RGBW]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SSD1306]] | OLED display (128×64, monochrome) | I²C, SPI | — | — | — | — | — | — | — | — |
 | [[SSD1331]] | OLED display (96×64, RGB, hardware drawing engine) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
