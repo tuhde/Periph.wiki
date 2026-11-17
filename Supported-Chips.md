@@ -31,9 +31,11 @@
 | [[APDS-9930]] | `light` | I²C | Digital ambient light (dual-channel, IR-compensated) and proximity sensor, factory-calibrated to 100 mm, fixed 0x39 |
 | [[APDS9960]] | `light` | I²C | Digital proximity, 16-bit RGBC ambient light, and 4-directional gesture sensor, fixed 0x39 |
 | [[AS5600]] | `magnetometer` | I²C | 12-bit contactless magnetic rotary position sensor, 0.088°/LSB, fixed 0x36 |
+| [[AS7262]] | `color` | I²C | ams OSRAM AS7262 6-channel visible spectral-ID sensor (450/500/550/570/600/650 nm, 40 nm FWHM): 16-bit raw and calibrated float outputs, gain 1–64×, integration time, one-shot/continuous, LED drivers, virtual-register I²C interface, fixed address 0x49 |
 | [[AT24C02N]] | `memory` | I²C | Serial EEPROM 256 × 8: 8-byte page write, ACK polling, 5 ms write cycle, WP pin, I²C 0x50–0x57 |
 | [[AT24C64]] | `memory` | I²C | Serial EEPROM 8192 × 8: 32-byte page write, ACK polling, 10 ms write cycle (20 ms at 1.8 V), WP on upper quadrant, I²C 0x50–0x57 |
 | [[AXP2101]] | `power` | I²C | Single-cell Li-ion PMIC: 1.5 A switch charger, 4 DCDC + 9 LDO outputs, 14-bit ADC, E-Gauge fuel gauge, power key, watchdog, JEITA, 24-source interrupts |
+| [[BH1750FVI]] | `light` | I²C | ROHM BH1750FVI digital ambient light sensor: 16-bit lux output (raw / 1.2), continuous or one-time H (1 lx), H2 (0.5 lx) and L (4 lx) modes, adjustable measurement-time register (31–254), addresses 0x23 / 0x5C, no registers |
 | [[BMA150]] | `accelerometer` | I²C | Triaxial 10-bit MEMS accelerometer, ±2–±8 g, temperature output, low-g/high-g/any-motion interrupts |
 | [[BMA180]] | `accelerometer` | I²C | Triaxial 14-bit MEMS accelerometer, ±1–±16 g, selectable bandwidth, low-g/high-g/slope/tap interrupts, offset calibration |
 | [[BME280]] | `environmental` | I²C, SPI | Combined humidity + pressure + temperature; BMP280 + humidity front-end; ±3 %RH, ±1 hPa, ±1 °C; forced and normal modes; IIR filter |
@@ -66,7 +68,9 @@
 | [[HS30xx]] | `humidity` | I²C | Renesas HS3xxx (HS3001/3002/3003) relative humidity and temperature sensor, 8–14-bit programmable resolution, fixed address 0x44, no ID probe |
 | [[HS40xx]] | `humidity` | I²C | Renesas HS40xx (HS4001/4002/4003) humidity and temperature sensor: hold/no-hold measurements, periodic mode, programmable alert thresholds, CRC-8, sensor ID, fixed address 0x54 |
 | [[HT16K33]] | `led` | I²C | RAM-mapping 16×8 LED controller driver with 13×3 key scan, 16-step dimming, blink, interrupt output, addresses 0x70–0x77 (28-pin) |
+| [[HTS221]] | `humidity` | I²C | ST HTS221 capacitive relative humidity (±3.5 %rH) and temperature (±0.5 °C) sensor: 16-bit outputs with per-device linear calibration, one-shot or 1/7/12.5 Hz, averaging, heater, DRDY pin, fixed address 0x5F, WHO_AM_I 0xBC |
 | [[HTU21D-F]] | `humidity` | I²C | Humidity and temperature, 12/14-bit default (8/12, 10/13, 11/11 selectable), on-chip heater, CRC-8, hold/no-hold master, I²C 0x40 |
+| [[HTU31D]] | `humidity` | I²C | TE Connectivity HTU31D digital humidity (±2 %RH) and temperature (±0.2 °C) sensor: command-driven with OSR 0–3, CRC-8, heater, diagnostic byte, serial number, 3.0–5.5 V, addresses 0x40/0x41 (IC_Add) |
 | [[HX710A]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells with built-in temperature sensor, fixed gain 128, HX711 2-wire protocol |
 | [[HX710B]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells with DVDD−AVDD battery-voltage-difference detection, fixed gain 128, HX711 2-wire protocol |
 | [[HX711]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells, gain 128/64/32, custom 2-wire protocol |
@@ -77,6 +81,7 @@
 | [[INA226]] | `power` | I²C, SMBus | 36V 16-bit current/voltage/power monitor with hardware averaging |
 | [[INA260]] | `power` | I²C, SMBus | 36V 16-bit current/voltage/power monitor with integrated 2 mΩ shunt (±15 A), no calibration |
 | [[INA3221]] | `power` | I²C, SMBus | 26V 3-channel current/voltage monitor |
+| [[IS31FL3731]] | `led` | I²C | ISSI/Lumissil IS31FL3731 9×16 CharliePlex LED matrix driver: per-LED 8-bit PWM, blink, 8 frames with auto-play and breathing, audio modulation, paged registers (0xFD), INTB, addresses 0x74–0x77 |
 | [[IST8310]] | `magnetometer` | I²C | iSentek IST8310 3-axis AMR magnetometer: ±1600/±2500 µT, 0.3 µT/LSB, single measurement with DRDY, averaging, heading helper, soft reset; register map unverified (not in public datasheet), I²C 0x0C–0x0F |
 | [[ITG3200]] | `gyroscope` | I²C | InvenSense ITG-3200 3-axis gyroscope: ±2000 °/s (14.375 LSB/(°/s)), DLPF 256–5 Hz, sample rate up to 8 kHz, die temperature, clock source select, axis standby, data-ready interrupt, I²C 0x68/0x69 |
 | [[L3G4200D]] | `gyroscope` | I²C, SPI | 3-axis MEMS gyroscope, ±250/±500/±2000 dps, 100–800 Hz ODR, 32-slot FIFO per axis, 8-bit temperature sensor, low-/high-pass filters |
@@ -90,7 +95,9 @@
 | [[LPS28DFW]] | `pressure` | I²C | Dual full-scale digital barometer, 260–1260/4060 hPa, water-resistant, 128-sample FIFO |
 | [[LPS33HW]] | `pressure` | I²C, SPI | Water-resistant MEMS pressure + temperature, 260–1260 hPa, 24-bit, IPx8 sealed |
 | [[LSM303]] | `accelerometer` | I²C | 3-axis accelerometer (±2–±16 g, FIFO, inertial interrupts, click) + 3-axis magnetometer (±130–±810 µT) e-compass module, two I²C addresses |
+| [[LTC4151]] | `power` | I²C | Linear Technology LTC4151 high-side monitor: 7–80 V, 12-bit SENSE (81.92 mV FS, 20 µV/LSB), VIN (25 mV/LSB) and ADIN, continuous scan or snapshot, nine addresses 0x67–0x6F, no ID register |
 | [[MAG3110]] | `magnetometer` | I²C | Xtrinsic 3-axis digital magnetometer: 16-bit, 0.1 µT/LSB, ODR 0.08–80 Hz with oversampling, user offset registers, die temperature, data-ready INT1, address 0x0E |
+| [[MAX17048]] | `power` | I²C | Maxim MAX17048/MAX17049 ModelGauge fuel gauge: cell voltage (78.125 µV/LSb per cell) and SOC (1/256 %), charge rate, ALRT alerts (low SOC, SOC change, voltage window, reset), hibernate/sleep, fixed address 0x36 |
 | [[MAX44009]] | `light` | I²C | Ultra-low-power ambient light sensor, 0.045–188 000 lux, exponent + mantissa output, automatic / manual ranging, threshold interrupt with delay timer, addresses 0x4A / 0x4B |
 | [[MB85RC]] | `memory` | I²C | MB85RC256V 256 Kbit (32 KiB) FRAM: no write delay, ≥ 10¹² cycles, up to 8 per bus |
 | [[MCP2515]] | `comms` | SPI | Stand-alone CAN 2.0B controller; 3 TX + 2 RX buffers; 6 filters; up to 1 Mbit/s |
@@ -111,6 +118,8 @@
 | [[MPU-6050]] | `imu` | I²C, SPI | 6-axis IMU: 3-axis gyro (±250–2000 dps), 3-axis accel (±2–16 g), 1024-byte FIFO, DMP; MPU-6050 = I²C only, MPU-6000 adds SPI |
 | [[MPU-9250]] | `imu` | I²C, SPI | 9-axis IMU: 3-axis gyro (±250–2000 dps), 3-axis accel (±2–16 g), AK8963 magnetometer (±4800 µT), 512-byte FIFO, DMP |
 | [[MPU-9255]] | `imu` | I²C, SPI | 9-axis IMU, pin-compatible MPU-9250 successor: same register map, AK8963 magnetometer (±4800 µT), 512-byte FIFO, DMP, hardware wake-on-motion |
+| [[MS5607]] | `pressure` | I²C | TE MS5607-02BA03 barometric pressure (10–2000 mbar) and temperature sensor: 24-bit ADC, OSR 256–4096 (0.54–8.22 ms), PROM calibration (C1–C6, CRC-4), second-order compensation, addresses 0x76/0x77 (CSB) |
+| [[MS5611]] | `pressure` | I²C | TE MS5611-01BA03 barometric pressure (10–1200 mbar) and temperature sensor: 24-bit ADC, OSR 256–4096 (0.54–8.22 ms), PROM calibration (C1–C6, CRC-4), second-order compensation, addresses 0x76/0x77 (CSB) |
 | [[MX25L12845E]] | `memory` | SPI | 128-Mbit (16 MiB) serial NOR flash: 4 KiB sector erase, 256-byte page program, BlockDevice, protection, OTP serial number |
 | [[NEO-6]] | `gnss` | UART, I²C, SPI | u-blox 6 50-channel GPS receiver; 2.5 m accuracy; –162 dBm tracking; NMEA + UBX |
 | [[PCA6408A]] | `io_expander` | I²C, SMBus | Low-voltage 8-bit I/O expander with dual supply rails (level translation), polarity inversion, 25 mA outputs, open-drain INT, RESET pin; no internal pull-ups |
