@@ -85,7 +85,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[HMC5883L]] | Magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[HS30xx]] | Humidity / temperature (HS3xxx, 14-bit) | I²C | — | — | — | — | — | — | — | — |
 | [[HS40xx]] | Humidity / temperature (CRC, periodic, alerts) | I²C | — | — | — | — | — | — | — | — |
-| [[HT16K33]] | LED matrix driver (16×8) + key scan | I²C | — | — | — | — | — | — | — | — |
+| [[HT16K33]] | LED matrix driver (16×8) + key scan | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[HTS221]] | Humidity / temperature (16-bit, calibrated, heater, DRDY) | I²C | — | — | — | — | — | — | — | — |
 | [[HTU21D-F]] | Digital humidity + temperature sensor (PTFE filter) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[HTU31D]] | Humidity / temperature (16-bit, OSR, CRC, heater) | I²C | — | — | — | — | — | — | — | — |
