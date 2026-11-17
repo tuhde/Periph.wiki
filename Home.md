@@ -40,7 +40,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[ADXL345]] | Accelerometer | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ADXL362]] | Accelerometer | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AHT10]] | Temperature/humidity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[AHT20]] | Temperature/humidity | I²C | — | — | — | — | — | — | — | — |
+| [[AHT20]] | Temperature/humidity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AHT21]] | Temperature/humidity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AK8975]] | 3-axis electronic compass (Hall, 0.3 µT/LSB) | I²C | — | — | — | — | — | — | — | — |
 | [[AM2315]] | Temperature/humidity probe (AM2320 protocol) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

@@ -25,8 +25,88 @@ Fully calibrated digital temperature and humidity sensor in a 3×3×1.0 mm DFN-6
 
 `0x71` read status, `0xAC 0x33 0x00` trigger, `0xBA` soft reset, `0x1B/0x1C/0x1E` calibration init (only if uncalibrated); status byte: BUSY (bit 7), CAL (bit 3); ready when `(status & 0x18) == 0x18`.
 
+## Quick start
+
+**Python (Linux)**
+```python
+from periph.connection.i2c_auto import I2CConnection
+from periph.chips.environmental.aht20 import AHT20Minimal
+
+connection = I2CConnection(0x38)
+aht = AHT20Minimal(connection)
+r = aht.read()
+print(r['temperature_c'], r['humidity_pct'])
+```
+
+**C++ (Arduino)**
+```cpp
+#include <Wire.h>
+#include "I2CConnection.h"
+#include "AHT20.h"
+
+I2CConnection connection(Wire, 0x38);
+AHT20Minimal aht(connection);
+
+void setup() {
+    Wire.begin();
+}
+void loop() {
+    float t, h;
+    aht.read(t, h);
+    Serial.print(t); Serial.print(" C  "); Serial.print(h); Serial.println(" %RH");
+}
+```
+
+**Rust**
+```rust
+use linux_embedded_hal::{I2cdev, Delay};
+use periph::chips::environmental::Aht20Minimal;
+
+let dev = I2cdev::new("/dev/i2c-1").unwrap();
+let mut delay = Delay;
+let mut chip = Aht20Minimal::new(dev, 0x38, &mut delay).unwrap();
+let (t, h) = chip.read(&mut delay).unwrap();
+println!("T={:.2} C  H={:.2} %RH", t, h);
+```
+
+**Go**
+```go
+connection, _ := connection.NewI2CConnection(1, 0x38, nil, nil)
+chip, _ := environmental.NewAHT20Minimal(connection)
+t, h, _ := chip.Read()
+fmt.Printf("T=%.2f C  H=%.2f %%RH\n", t, h)
+```
+
+**JVM (Java)**
+```java
+//DEPS it.uhde:periph-java:1.0-SNAPSHOT
+import it.uhde.periph.connection.I2CConnection;
+import it.uhde.periph.chips.environmental.Aht20Minimal;
+
+try (var connection = new I2CConnection(1, 0x38)) {
+    var aht = new Aht20Minimal(connection);
+    double[] r = aht.read();
+    System.out.printf("T=%.2f °C  H=%.2f %%RH%n", r[0], r[1]);
+}
+```
+
+**Node.js**
+```js
+const { I2CConnection } = require('periph/src/connection/i2c');
+const { AHT20Minimal } = require('periph/src/chips/environmental/aht20');
+
+const connection = new I2CConnection(1, 0x38);
+const aht = new AHT20Minimal(connection);
+
+(async () => {
+    const r = await aht.read();
+    console.log(r.temperature_c, r.humidity_pct);
+    await connection.close();
+})();
+```
+
 ## Platform support
 
 | Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
 |:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
-| — | — | — | — | — | — | — | — |
+| ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
