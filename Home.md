@@ -81,7 +81,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[FXAS21002C]] | 3-axis digital gyroscope (±4000 dps max) | I²C, SPI | — | — | — | — | — | — | — | — |
 | [[FXOS8700]] | Accelerometer + magnetometer (6-axis e-compass) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[HDC1008]] | Humidity / temperature (14-bit, DRDYn) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[HDC1080]] | Humidity / temperature (14-bit) | I²C | — | — | — | — | — | — | — | — |
+| [[HDC1080]] | Humidity / temperature (14-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[HMC5883L]] | Magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[HS30xx]] | Humidity / temperature (HS3xxx, 14-bit) | I²C | — | — | — | — | — | — | — | — |
 | [[HS40xx]] | Humidity / temperature (CRC, periodic, alerts) | I²C | — | — | — | — | — | — | — | — |
