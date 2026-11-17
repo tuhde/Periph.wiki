@@ -104,7 +104,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[ITG3200]] | Gyroscope (3-axis, ±2000 °/s) | I²C | — | — | — | — | — | — | — | — |
 | [[L3G4200D]] | Gyroscope | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[L3GD20H]] | Gyroscope | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[LC709203F]] | Battery fuel gauge (1-cell Li-ion) | I²C | — | — | — | — | — | — | — | — |
+| [[LC709203F]] | Battery fuel gauge (1-cell Li-ion) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[LIS3DH]] | Accelerometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[LM25066]] | Hot-swap controller / power monitor (PMBus) | I²C, SMBus | — | — | — | — | — | — | — | — |
 | [[LM75B]] | Temperature (11-bit, thermal watchdog) | I²C | — | — | — | — | — | — | — | — |
