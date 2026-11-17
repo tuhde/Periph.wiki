@@ -49,9 +49,11 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[APDS-9930]] | Ambient light/proximity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[APDS9960]] | Proximity/ALS/gesture | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AS5600]] | Magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[AS7262]] | 6-channel visible spectral sensor (V/B/G/Y/O/R) | I²C | — | — | — | — | — | — | — | — |
 | [[AT24C02N]] | I²C EEPROM, 2 Kbit (256 B) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AT24C64]] | I²C EEPROM, 64 Kbit (8 KiB) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AXP2101]] | Power management IC | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[BH1750FVI]] | Ambient light sensor (16-bit, 0.5–4 lx resolution) | I²C | — | — | — | — | — | — | — | — |
 | [[BMA150]] | Accelerometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMA180]] | Accelerometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BME280]] | Environmental (T/P/H) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -84,7 +86,9 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[HS30xx]] | Humidity / temperature (HS3xxx, 14-bit) | I²C | — | — | — | — | — | — | — | — |
 | [[HS40xx]] | Humidity / temperature (CRC, periodic, alerts) | I²C | — | — | — | — | — | — | — | — |
 | [[HT16K33]] | LED matrix driver (16×8) + key scan | I²C | — | — | — | — | — | — | — | — |
+| [[HTS221]] | Humidity / temperature (16-bit, calibrated, heater, DRDY) | I²C | — | — | — | — | — | — | — | — |
 | [[HTU21D-F]] | Digital humidity + temperature sensor (PTFE filter) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[HTU31D]] | Humidity / temperature (16-bit, OSR, CRC, heater) | I²C | — | — | — | — | — | — | — | — |
 | [[HX710A]] | 24-bit ADC (load cell + temp) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |
 | [[HX710B]] | 24-bit ADC (load cell + battery-diff) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |
 | [[HX711]] | 24-bit ADC (load cell) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |
@@ -95,6 +99,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[INA226]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[INA260]] | Power monitor (integrated shunt) | I²C, SMBus | — | — | — | — | — | — | — | — |
 | [[INA3221]] | Power monitor (3-ch) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[IS31FL3731]] | 144-LED CharliePlex matrix driver (PWM, frames, auto-play) | I²C | — | — | — | — | — | — | — | — |
 | [[IST8310]] | 3-axis AMR magnetometer (±1600 µT, 200 Hz) | I²C | — | — | — | — | — | — | — | — |
 | [[ITG3200]] | Gyroscope (3-axis, ±2000 °/s) | I²C | — | — | — | — | — | — | — | — |
 | [[L3G4200D]] | Gyroscope | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -108,7 +113,9 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[LPS28DFW]] | Pressure | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[LPS33HW]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[LSM303]] | Accelerometer + magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[LTC4151]] | High-side power monitor (7–80 V, current/voltage) | I²C | — | — | — | — | — | — | — | — |
 | [[MAG3110]] | 3-axis magnetometer (±1000 µT) | I²C | — | — | — | — | — | — | — | — |
+| [[MAX17048]] | Li-ion fuel gauge (ModelGauge, 1-cell MAX17048 / 2-cell MAX17049) | I²C | — | — | — | — | — | — | — | — |
 | [[MAX44009]] | Ambient light sensor (ultra-low power) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MB85RC]] | FRAM (256 Kbit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP2515]] | CAN 2.0B controller | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -129,6 +136,8 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[MPU-6050]] | IMU (6-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MPU-9250]] | IMU (9-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MPU-9255]] | IMU (9-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[MS5607]] | Barometric pressure + temperature (10–2000 mbar, 24-bit) | I²C | — | — | — | — | — | — | — | — |
+| [[MS5611]] | Barometric pressure + temperature (10–1200 mbar, 24-bit) | I²C | — | — | — | — | — | — | — | — |
 | [[MX25L12845E]] | NOR flash (128 Mbit) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[NEO-6]] | GNSS / GPS | UART, I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCA6408A]] | IO expander (8-bit, low-voltage) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
