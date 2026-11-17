@@ -44,7 +44,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[AHT21]] | Temperature/humidity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AK8975]] | 3-axis electronic compass (Hall, 0.3 µT/LSB) | I²C | — | — | — | — | — | — | — | — |
 | [[AM2315]] | Temperature/humidity probe (AM2320 protocol) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[AM2320]] | Temperature/humidity | I²C | — | — | — | — | — | — | — | — |
+| [[AM2320]] | Temperature/humidity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[APA102]] | LED (RGB) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[APDS-9930]] | Ambient light/proximity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[APDS9960]] | Proximity/ALS/gesture | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
