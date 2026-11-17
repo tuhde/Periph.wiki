@@ -145,6 +145,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[PCA9536]] | IO expander (4-bit) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCA9539]] | IO expander (16-bit) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCA9541]] | I²C master selector (2-to-1) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[PCA9685]] | PWM LED / servo controller (16-ch, 12-bit) | I²C | — | — | — | — | — | — | — | — |
 | [[PCF2116]] | LCD character controller/driver (PCF2116 family) | I²C | — | — | — | — | — | — | — | — |
 | [[PCF8523]] | RTC (alarm, dual timers, calibration) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF85063A]] | RTC (alarm, timer, offset trim) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -158,20 +159,28 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[PCF8578]] | LCD dot-matrix row/column driver | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8579]] | LCD dot-matrix column driver | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8591]] | ADC/DAC (8-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[PN532]] | NFC/RFID reader (ISO 14443, MIFARE, NTAG) | I²C | — | — | — | — | — | — | — | — |
 | [[QMI8658A]] | IMU (6-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[RDA5807M]] | FM radio tuner | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[RFM9x]] | LoRa transceiver | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[RRH46410]] | Indoor air quality / TVOC sensor module (IAQ, eCO₂) | I²C | — | — | — | — | — | — | — | — |
 | [[SAA1064]] | 4-digit 7-segment LED driver | I²C | — | — | — | — | — | — | — | — |
+| [[SCD30]] | CO₂ + humidity + temperature sensor module (NDIR) | I²C | — | — | — | — | — | — | — | — |
 | [[SD-SPI]] | SD card (SPI mode) | SPI | ✓ | STM32Cube only | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SH1106]] | OLED display (132×64, monochrome) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SHT31]] | Digital humidity + temperature sensor (SHT3x) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SHTC3]] | Humidity / temperature (ultra-low power) | I²C | — | — | — | — | — | — | — | — |
+| [[Si1132]] | UV index + ambient light sensor | I²C | — | — | — | — | — | — | — | — |
+| [[Si1133]] | UV index + ambient light sensor (6-channel) | I²C | — | — | — | — | — | — | — | — |
+| [[Si1145]] | Proximity + UV index + ambient light sensor | I²C | — | — | — | — | — | — | — | — |
 | [[Si7021]] | Humidity + temperature sensor (12-bit RH, heater) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SK6812RGBW]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[SPL06-007]] | Barometric pressure + temperature (300–1100 hPa, 24-bit) | I²C | — | — | — | — | — | — | — | — |
 | [[SSD1305]] | OLED display (132×64, monochrome, external VCC) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SSD1306]] | OLED display (128×64, monochrome) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SSD1331]] | OLED display (96×64, RGB, hardware drawing engine) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SSD1683]] | E-paper display controller (400×300, B/W/R) | SPI | — | — | — | — | — | — | — | — |
+| [[ST25DV]] | Dynamic NFC tag (4/16/64 Kbit EEPROM, mailbox, GPO) | I²C | — | — | — | — | — | — | — | — |
 | [[ST7036]] | LCD character display controller (16×2, DOG series) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[STDS75]] | Digital temperature sensor (9–12-bit, OS/INT) | I²C | — | — | — | — | — | — | — | — |
 | [[TCA9554]] | IO expander (8-bit, internal pull-ups) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -184,6 +193,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[TMP117]] | Temperature (±0.1°C accuracy, RTD replacement) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[TPIC6B595]] | IO expander (8-bit, power/shift register) | SiPo | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[TSL2561]] | Ambient light (visible + IR, lux) | I²C | — | — | — | — | — | — | — | — |
+| [[TSL2591]] | Ambient light sensor (600M:1 dynamic range) | I²C | — | — | — | — | — | — | — | — |
 | [[UC1611s]] | LCD graphic display controller (240×128, B/W, EA DOGXL240-7) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[UC8159]] | E-paper display controller (600×448, 7-colour) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[UC8276C]] | E-paper display controller (400×300, B/W/R) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

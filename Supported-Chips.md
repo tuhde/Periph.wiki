@@ -127,6 +127,7 @@
 | [[PCA9536]] | `io_expander` | I²C, SMBus | 4-bit I/O expander in 8 pins, fixed address 0x41, polarity inversion, 25 mA outputs, always-on weak pull-up, no interrupt/reset pins |
 | [[PCA9539]] | `io_expander` | I²C, SMBus | 16-bit I/O expander (2 × 8-bit ports), polarity inversion, 25 mA outputs, open-drain INT, RESET pin, addresses 0x74–0x77, no internal pull-ups |
 | [[PCA9541]] | `other` | I²C, SMBus | 2-to-1 I²C-bus master selector for dual-master systems: switchable pass gates, bus recovery / initialization, bus sensor, INT0 / INT1 / INT_IN interrupt logic, RESET, addresses 0x70–0x77 |
+| [[PCA9685]] | `led` | I²C | 16-channel 12-bit PWM LED/servo controller: 24–1526 Hz, per-channel ON/OFF phase shift, all-call and sub addresses, 1 MHz I²C, no ID register |
 | [[PCF2116]] | `display` | I²C | Character LCD controller/driver (1×24, 2×24, 4×12), HD44780-style instruction set, on-chip LCD voltage and bias generation, I²C control bytes, addresses 0x3A–0x3B |
 | [[PCF8523]] | `rtc` | I²C | RTC with battery switch-over, 1 alarm (minute/hour/day/weekday), 2 timers (watchdog/countdown), programmable clock output, offset calibration, fixed 0x68 |
 | [[PCF85063A]] | `rtc` | I²C | RTC with 5-field alarm, countdown timer, minute / half-minute interrupts, programmable CLKOUT, offset trim, RAM byte, no battery switch-over, fixed 0x51 |
@@ -140,19 +141,27 @@
 | [[PCF8578]] | `display` | I²C | LCD row/column driver for dot-matrix graphic displays: 40 outputs, 1:8–1:32 multiplex, 32×40-bit RAM with bank switching, cascadable with PCF8579 |
 | [[PCF8579]] | `display` | I²C | LCD column driver for dot-matrix graphic displays (companion of the PCF8578): 40 columns, 1:8–1:32 multiplex, 32×40-bit RAM with bank switching, 4-bit hardware subaddress, cascadable |
 | [[PCF8591]] | `adc_dac` | I²C | 8-bit ADC (4-channel, single-ended/differential/mixed) + 8-bit DAC in one package |
+| [[PN532]] | `rfid` | I²C | NXP PN532 NFC controller: ISO 14443 A/B, FeliCa, NFC P2P and card emulation; I²C frame protocol with status byte and IRQ pin, UID read and MIFARE/NTAG access, address 0x24 |
 | [[QMI8658A]] | `imu` | I²C, SPI | 6-axis IMU: 3-axis gyro (±16–±2048 dps), 3-axis accel (±2–±16 g), 1536-byte FIFO, motion / tap / pedometer / wake-on-motion engines, calibration-on-demand |
 | [[RDA5807M]] | `comms` | I²C | Single-chip FM stereo radio tuner with RDS/RBDS; 50–115 MHz; fixed-pointer I²C protocol |
 | [[RFM9x]] | `comms` | SPI | RFM95/96/97/98W LoRa transceivers (SX1276); 868/915 or 433/470 MHz, up to +20 dBm, −148 dBm sensitivity |
+| [[RRH46410]] | `gas` | I²C | Renesas RRH46410 indoor air quality sensor module: IAQ index, TVOC (mg/m³), ethanol equivalent, eCO₂, command protocol with checksum, INT pin, address 0x38 |
 | [[SAA1064]] | `led` | I²C | Four-digit LED driver with I²C interface: static/dynamic multiplex, 16 current sink outputs up to 21 mA, segment test, power-reset flag, four addresses 0x38–0x3B via ADR voltage |
+| [[SCD30]] | `gas` | I²C | Sensirion SCD30 NDIR CO₂ sensor module with humidity and temperature: float32 results with CRC-8, 2–1800 s interval, ASC/FRC calibration, address 0x61 |
 | [[SD-SPI]] | `memory` | SPI | SD / SDHC / SDXC / microSD card in SPI mode: 512-byte block storage, CRC7/CRC16, multi-block transfers, implements `BlockDevice` |
 | [[SH1106]] | `display` | I²C, SPI | 132×64 monochrome OLED driver/controller: page-addressed RAM, internal charge pump, 256-step contrast, hardware vertical scroll, I²C and 4-wire SPI |
 | [[SHT31]] | `humidity` | I²C | Sensirion SHT3x-DIS humidity and temperature sensor: single-shot (3 repeatability, stretching on/off) and periodic (0.5–10 mps, ART), CRC-8, heater, status register, I²C 0x44/0x45 |
 | [[SHTC3]] | `humidity` | I²C | Humidity and temperature sensor IC: normal and low-power measurements, sleep/wake commands, CRC-8, ID register, fixed address 0x70 |
+| [[Si1132]] | `light` | I²C | Silicon Labs Si1132 UV index and ambient light sensor: visible/IR counts, UV index, parameter-RAM command interface, interrupt, address 0x60 |
+| [[Si1133]] | `light` | I²C | Silicon Labs Si1133 UV index and ambient light sensor: six configurable channels, 24-bit results, forced/autonomous/burst, interrupt, addresses 0x55 / 0x52 (preliminary datasheet) |
+| [[Si1145]] | `light` | I²C | Silicon Labs Si1145/46/47 proximity, UV index and ambient light sensor: IR LED driver with 15 current levels, raw ALS counts, UV index, interrupt, address 0x60 |
 | [[Si7021]] | `humidity` | I²C | Silicon Labs Si7021 humidity and temperature sensor: RH 8–12 bit and temperature 11–14 bit, hold/no-hold master, on-chip heater, VDD-low flag, electronic serial number and CRC-8, I²C 0x40 |
 | [[SK6812RGBW]] | `led` | NeoPixel | Addressable RGBW LED, 32-bit per pixel, single-wire cascade |
+| [[SPL06-007]] | `pressure` | I²C | Goertek SPL06-007 barometric pressure (300–1100 hPa) and temperature sensor: 24-bit, factory coefficients, 1–128 Hz, 32-entry FIFO, interrupt, addresses 0x76 / 0x77 |
 | [[SSD1306]] | `display` | I²C, SPI | 128×64 monochrome OLED driver/controller: internal charge pump, page/horizontal/vertical addressing, hardware scrolling, 256-step contrast, sleep |
 | [[SSD1331]] | `display` | SPI | 96×64 RGB OLED controller (Waveshare 0.95inch RGB OLED): DisplayConnection without BUSY, 65k-colour framebuffer, hardware line/rectangle/copy/dim/clear, scrolling, parameters sent with D/C# low |
 | [[SSD1683]] | `display` | SPI | 400×300 black/white/red e-paper controller (Waveshare 4.2inch e-Paper (B) V2): DisplayConnection (SPI + D/C#, RES#, BUSY active high), write-only, ~14 s refresh, internal temperature sensor, user LUT (specified, not implemented yet) |
+| [[ST25DV]] | `rfid` | I²C | STMicroelectronics ST25DV04K/16K/64K dynamic NFC Type 5 tag: 512 B–8 KiB EEPROM shared with an RF reader, I²C addresses 0x53/0x57, 256-byte mailbox, GPO interrupts, password sessions |
 | [[ST7036]] | `display` | SPI | Character LCD controller/driver (1×8 / 2×16 / 3×16 DOG-series modules, e.g. EA DOGM162W-A): HD44780-compatible plus extension table, booster/contrast on chip, 8 custom characters, write-only 4-wire serial |
 | [[STDS75]] | `temperature` | I²C | ST STDS75: 9–12-bit temperature (0.5–0.0625 °C), thermostat OS/INT with TOS/THYS, fault tolerance, comparator/interrupt mode, shutdown, I²C 0x48–0x4F |
 | [[TCA9554]] | `io_expander` | I²C, SMBus | 8-bit I/O expander, push-pull outputs, polarity inversion, open-drain INT, fixed 100 kΩ input pull-ups, 8 addresses 0x20–0x27 |
@@ -165,6 +174,7 @@
 | [[TMP117]] | `temperature` | I²C, SMBus | ±0.1°C max accuracy RTD-replacement digital temperature sensor, 16-bit/0.0078125°C resolution, EEPROM-persisted config/limits, 4 selectable addresses |
 | [[TPIC6B595]] | `io_expander` | SiPo | Power logic 8-bit shift register, 50V/150mA open-drain outputs, cascadable, avalanche-clamped |
 | [[TSL2561]] | `light` | I²C | Light-to-digital converter with two photodiodes (visible+IR and IR), 1×/16× gain, 13.7/101/402 ms integration, threshold interrupt, addresses 0x29/0x39/0x49 |
+| [[TSL2591]] | `light` | I²C | ams OSRAM TSL2591 high-dynamic-range ambient light sensor (600M:1): dual 16-bit channels, 4 gains, 100–600 ms integration, lux via the ams formula, interrupt, address 0x29 |
 | [[UC1611s]] | `display` | I²C, SPI | 240×128 black/white STN/FSTN LCD controller-driver (EA DOGXL240-7): charge pump and software contrast on chip, command/data in the I²C address (two connections), 1-bit framebuffer, hardware scroll, partial display |
 | [[UC8159]] | `display` | SPI | 600×448 seven-colour (ACeP) e-paper controller (Waveshare 5.65inch e-Paper (F)): DisplayConnection, 4 bpp frame, ~30 s refresh, half-duplex reads (status, temperature, low power, VCOM) |
 | [[UC8276C]] | `display` | SPI | 400×300 black/white/red e-paper controller: DisplayConnection (SPI + D/C#, RES#, BUSY_N), ~17 s refresh, half-duplex reads (status, temperature, revision, VCOM, OTP) |
