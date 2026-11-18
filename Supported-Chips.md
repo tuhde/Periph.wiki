@@ -28,6 +28,7 @@
 | [[AM2315]] | `environmental` | I²C | Cabled temperature + humidity probe, same Modbus-style I²C protocol as the AM2320 (CRC-16, wake-up required, ≥ 2 s between reads), 3.5–5.5 V, fixed address 0x5C |
 | [[AM2320]] | `environmental` | I²C | Temperature + humidity, 3.1–5.5 V, fixed 0x5C, Modbus-style frames with CRC-16, sleeps between reads (wake-up required) |
 | [[APA102]] | `led` | SPI | Addressable RGB LED, 32-bit per pixel, 5-bit hardware brightness, BGR wire order, 2-wire synchronous SPI |
+| [[APDS-9250]] | `light` | I²C | Broadcom APDS-9250 digital RGB/IR/ALS sensor: 20-bit channels, five gains, 3.125–400 ms integration, threshold/variation interrupt, address 0x52 |
 | [[APDS-9930]] | `light` | I²C | Digital ambient light (dual-channel, IR-compensated) and proximity sensor, factory-calibrated to 100 mm, fixed 0x39 |
 | [[APDS9960]] | `light` | I²C | Digital proximity, 16-bit RGBC ambient light, and 4-directional gesture sensor, fixed 0x39 |
 | [[AS5600]] | `magnetometer` | I²C | 12-bit contactless magnetic rotary position sensor, 0.088°/LSB, fixed 0x36 |
@@ -55,6 +56,8 @@
 | [[DHT11]] | `humidity` | DHTxx | Low-cost temperature + humidity, single-wire protocol, ±2 °C / ±5 %RH, 2 s min sampling interval |
 | [[DRV2605]] | `motor` | I²C | Haptic driver for ERM/LRA actuators: 123-effect ROM library, waveform sequencer, RTP, smart-loop auto-calibration |
 | [[DRV8830]] | `motor` | I²C | Brushed DC H-bridge with PWM output-voltage regulation, current limit, fault reporting, 9 selectable addresses |
+| [[DS1307]] | `rtc` | I²C | Maxim DS1307 BCD real-time clock: 56-byte battery-backed RAM, square-wave output, 100 kHz I²C, fixed 0x68 |
+| [[DS1371]] | `rtc` | I²C | Maxim DS1371 32-bit binary counter clock: 24-bit alarm/watchdog counter, SQW/INT output, WDS strobe input, fixed 0x68 |
 | [[DS1881]] | `adc_dac` | I²C | Dual nonvolatile audio log-taper digital potentiometer: 1 dB steps 0 to −62 dB + mute (or DS1808-compatible 33 positions), zero-crossing detection, EEPROM storage, eight addresses |
 | [[DS3502]] | `adc_dac` | I²C | 7-bit (128-position) nonvolatile digital potentiometer, 10 kΩ, wiper bias up to 15.5 V, SRAM wiper + EEPROM power-up value, four addresses 0x28–0x2B |
 | [[DS3231]] | `rtc` | I²C | Extremely accurate RTC with integrated TCXO/crystal, ±2 ppm (±3.5 ppm industrial), 2 alarms, digital temp sensor, fixed 0x68 |
@@ -98,6 +101,7 @@
 | [[LTC4151]] | `power` | I²C | Linear Technology LTC4151 high-side monitor: 7–80 V, 12-bit SENSE (81.92 mV FS, 20 µV/LSB), VIN (25 mV/LSB) and ADIN, continuous scan or snapshot, nine addresses 0x67–0x6F, no ID register |
 | [[MAG3110]] | `magnetometer` | I²C | Xtrinsic 3-axis digital magnetometer: 16-bit, 0.1 µT/LSB, ODR 0.08–80 Hz with oversampling, user offset registers, die temperature, data-ready INT1, address 0x0E |
 | [[MAX17048]] | `power` | I²C | Maxim MAX17048/MAX17049 ModelGauge fuel gauge: cell voltage (78.125 µV/LSb per cell) and SOC (1/256 %), charge rate, ALRT alerts (low SOC, SOC change, voltage window, reset), hibernate/sleep, fixed address 0x36 |
+| [[MAX31341]] | `rtc` | I²C | Maxim MAX31341B/C low-current RTC: 180 nA, two alarms, countdown timer, AIN comparator + trickle charger, external clock sync, 64-byte RAM, address 0x69 |
 | [[MAX44009]] | `light` | I²C | Ultra-low-power ambient light sensor, 0.045–188 000 lux, exponent + mantissa output, automatic / manual ranging, threshold interrupt with delay timer, addresses 0x4A / 0x4B |
 | [[MB85RC]] | `memory` | I²C | MB85RC256V 256 Kbit (32 KiB) FRAM: no write delay, ≥ 10¹² cycles, up to 8 per bus |
 | [[MCP2515]] | `comms` | SPI | Stand-alone CAN 2.0B controller; 3 TX + 2 RX buffers; 6 filters; up to 1 Mbit/s |
@@ -146,9 +150,13 @@
 | [[RDA5807M]] | `comms` | I²C | Single-chip FM stereo radio tuner with RDS/RBDS; 50–115 MHz; fixed-pointer I²C protocol |
 | [[RFM9x]] | `comms` | SPI | RFM95/96/97/98W LoRa transceivers (SX1276); 868/915 or 433/470 MHz, up to +20 dBm, −148 dBm sensitivity |
 | [[RRH46410]] | `gas` | I²C | Renesas RRH46410 indoor air quality sensor module: IAQ index, TVOC (mg/m³), ethanol equivalent, eCO₂, command protocol with checksum, INT pin, address 0x38 |
+| [[RRH62000]] | `gas` | I²C (UART) | Renesas RRH62000 air quality module: PM1/2.5/10, number bins, TVOC, IAQ, eCO₂, temperature, humidity; 37-byte block with CRC-8, address 0x69, ≥ 1 s access interval |
 | [[SAA1064]] | `led` | I²C | Four-digit LED driver with I²C interface: static/dynamic multiplex, 16 current sink outputs up to 21 mA, segment test, power-reset flag, four addresses 0x38–0x3B via ADR voltage |
 | [[SCD30]] | `gas` | I²C | Sensirion SCD30 NDIR CO₂ sensor module with humidity and temperature: float32 results with CRC-8, 2–1800 s interval, ASC/FRC calibration, address 0x61 |
+| [[SCD40]] | `gas` | I²C | Sensirion SCD40 photoacoustic CO₂ sensor with humidity and temperature: 5 s periodic / 30 s low-power modes, ASC/FRC, 16-bit words with CRC-8, address 0x62 |
+| [[SCD41]] | `gas` | I²C | Sensirion SCD41 photoacoustic CO₂ sensor with humidity and temperature: periodic, low-power and single-shot modes, ASC/FRC, address 0x62 |
 | [[SD-SPI]] | `memory` | SPI | SD / SDHC / SDXC / microSD card in SPI mode: 512-byte block storage, CRC7/CRC16, multi-block transfers, implements `BlockDevice` |
+| [[SGP40]] | `gas` | I²C | Sensirion SGP40 MOx VOC sensor: raw signal with humidity compensation, VOC Index via Gas Index Algorithm, self-test, address 0x59 |
 | [[SH1106]] | `display` | I²C, SPI | 132×64 monochrome OLED driver/controller: page-addressed RAM, internal charge pump, 256-step contrast, hardware vertical scroll, I²C and 4-wire SPI |
 | [[SHT31]] | `humidity` | I²C | Sensirion SHT3x-DIS humidity and temperature sensor: single-shot (3 repeatability, stretching on/off) and periodic (0.5–10 mps, ART), CRC-8, heater, status register, I²C 0x44/0x45 |
 | [[SHTC3]] | `humidity` | I²C | Humidity and temperature sensor IC: normal and low-power measurements, sleep/wake commands, CRC-8, ID register, fixed address 0x70 |
@@ -178,6 +186,8 @@
 | [[UC1611s]] | `display` | I²C, SPI | 240×128 black/white STN/FSTN LCD controller-driver (EA DOGXL240-7): charge pump and software contrast on chip, command/data in the I²C address (two connections), 1-bit framebuffer, hardware scroll, partial display |
 | [[UC8159]] | `display` | SPI | 600×448 seven-colour (ACeP) e-paper controller (Waveshare 5.65inch e-Paper (F)): DisplayConnection, 4 bpp frame, ~30 s refresh, half-duplex reads (status, temperature, low power, VCOM) |
 | [[UC8276C]] | `display` | SPI | 400×300 black/white/red e-paper controller: DisplayConnection (SPI + D/C#, RES#, BUSY_N), ~17 s refresh, half-duplex reads (status, temperature, revision, VCOM, OTP) |
+| [[VCNL4200]] | `light` | I²C | Vishay VCNL4200 proximity (up to 1.5 m) and 16-bit ambient light sensor: white channel, shared interrupt, sunlight cancellation, address 0x51 |
+| [[VEML6075]] | `light` | I²C | Vishay VEML6075 UVA/UVB sensor with visible/IR compensation channels for the UV index: 16-bit, 50–800 ms integration, address 0x10 |
 | [[VEML7700]] | `light` | I²C | High-accuracy 16-bit ambient light sensor with white channel, programmable gain/integration time, threshold window, power saving modes, fixed address 0x10 |
 | [[VL53L0X]] | `tof` | I²C | 940 nm Time-of-Flight laser ranging, up to 2 m, 20–200 ms timing budget, 4 ranging profiles, threshold interrupts, programmable (volatile) address, default 0x29 |
 | [[VL53L1X]] | `tof` | I²C | 940 nm long-distance Time-of-Flight laser ranging, up to 4 m / 50 Hz, short/long distance modes, 15–500 ms timing budget, programmable 4×4–16×16 ROI, threshold interrupts, programmable (volatile) address, default 0x29; shares `VL53Base` with the VL53L0X |

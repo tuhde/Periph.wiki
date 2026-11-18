@@ -46,6 +46,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[AM2315]] | Temperature/humidity probe (AM2320 protocol) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AM2320]] | Temperature/humidity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[APA102]] | LED (RGB) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[APDS-9250]] | Digital RGB + IR + ambient light sensor | I²C | — | — | — | — | — | — | — | — |
 | [[APDS-9930]] | Ambient light/proximity | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[APDS9960]] | Proximity/ALS/gesture | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AS5600]] | Magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -73,6 +74,8 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[DHT11]] | Temperature/humidity (single-wire) | DHTxx | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[DRV2605]] | Haptic driver (ERM/LRA) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[DRV8830]] | Motor driver (brushed DC, PWM voltage regulation) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[DS1307]] | Real-time clock (I²C, 56-byte RAM, 5 V) | I²C | — | — | — | — | — | — | — | — |
+| [[DS1371]] | 32-bit binary counter clock (alarm / watchdog) | I²C | — | — | — | — | — | — | — | — |
 | [[DS1881]] | Digital potentiometer (dual, audio taper, NV) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[DS3502]] | Digital potentiometer (7-bit, nonvolatile, high-voltage) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[DS3231]] | RTC (extremely accurate, TCXO) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -116,6 +119,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[LTC4151]] | High-side power monitor (7–80 V, current/voltage) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MAG3110]] | 3-axis magnetometer (±1000 µT) | I²C | — | — | — | — | — | — | — | — |
 | [[MAX17048]] | Li-ion fuel gauge (ModelGauge, 1-cell MAX17048 / 2-cell MAX17049) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[MAX31341]] | Low-current RTC (180 nA, 2 alarms, timer, trickle charger) | I²C | — | — | — | — | — | — | — | — |
 | [[MAX44009]] | Ambient light sensor (ultra-low power) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MB85RC]] | FRAM (256 Kbit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP2515]] | CAN 2.0B controller | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -164,9 +168,13 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[RDA5807M]] | FM radio tuner | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[RFM9x]] | LoRa transceiver | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[RRH46410]] | Indoor air quality / TVOC sensor module (IAQ, eCO₂) | I²C | — | — | — | — | — | — | — | — |
+| [[RRH62000]] | All-in-one air quality module (PM, TVOC, IAQ, eCO₂, T/RH) | I²C | — | — | — | — | — | — | — | — |
 | [[SAA1064]] | 4-digit 7-segment LED driver | I²C | — | — | — | — | — | — | — | — |
 | [[SCD30]] | CO₂ + humidity + temperature sensor module (NDIR) | I²C | — | — | — | — | — | — | — | — |
+| [[SCD40]] | CO₂ + humidity + temperature sensor (photoacoustic, 400–2000 ppm) | I²C | — | — | — | — | — | — | — | — |
+| [[SCD41]] | CO₂ + humidity + temperature sensor (photoacoustic, 400–5000 ppm, single shot) | I²C | — | — | — | — | — | — | — | — |
 | [[SD-SPI]] | SD card (SPI mode) | SPI | ✓ | STM32Cube only | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[SGP40]] | VOC sensor (MOx, raw signal + VOC Index) | I²C | — | — | — | — | — | — | — | — |
 | [[SH1106]] | OLED display (132×64, monochrome) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SHT31]] | Digital humidity + temperature sensor (SHT3x) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SHTC3]] | Humidity / temperature (ultra-low power) | I²C | — | — | — | — | — | — | — | — |
@@ -197,6 +205,8 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[UC1611s]] | LCD graphic display controller (240×128, B/W, EA DOGXL240-7) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[UC8159]] | E-paper display controller (600×448, 7-colour) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[UC8276C]] | E-paper display controller (400×300, B/W/R) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[VCNL4200]] | Long-distance proximity (1.5 m) + ambient light sensor | I²C | — | — | — | — | — | — | — | — |
+| [[VEML6075]] | UVA/UVB light sensor (UV index) | I²C | — | — | — | — | — | — | — | — |
 | [[VEML7700]] | Ambient light (16-bit, up to ~140 klx) | I²C | — | — | — | — | — | — | — | — |
 | [[VL53L0X]] | Time-of-flight distance (laser, up to 2 m) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[VL53L1X]] | Time-of-flight distance (laser, up to 4 m, programmable ROI) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
