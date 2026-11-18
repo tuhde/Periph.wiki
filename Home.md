@@ -70,6 +70,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[BU9796]] | LCD segment driver (1/8 or 1/4 duty, 120 seg) | I²C | — | — | — | — | — | — | — | — |
 | [[CAT24C512]] | I²C EEPROM, 512 Kbit (64 KiB) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[CAT5171]] | Digital potentiometer (single, 256-position) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[CCS811]] | Indoor air quality gas sensor (eCO₂, TVOC) | I²C | — | — | — | — | — | — | — | — |
 | [[CS43L22]] | Audio DAC (stereo, headphone + speaker amps) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[DHT11]] | Temperature/humidity (single-wire) | DHTxx | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[DRV2605]] | Haptic driver (ERM/LRA) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -103,6 +104,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[INA260]] | Power monitor (integrated shunt) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[INA3221]] | Power monitor (3-ch) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[IS31FL3731]] | 144-LED CharliePlex matrix driver (PWM, frames, auto-play) | I²C | — | — | — | — | — | — | — | — |
+| [[ISL29125]] | RGB colour light sensor (16-bit, IR blocking) | I²C | — | — | — | — | — | — | — | — |
 | [[IST8310]] | 3-axis AMR magnetometer (±1600 µT, 200 Hz) | I²C | — | — | — | — | — | — | — | — |
 | [[ITG3200]] | Gyroscope (3-axis, ±2000 °/s) | I²C | — | — | — | — | — | — | — | — |
 | [[L3G4200D]] | Gyroscope | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -133,6 +135,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[MCP23017]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MFRC522]] | RFID/NFC (MIFARE, NTAG) | SPI, I²C, UART | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MLX90614]] | IR non-contact thermometer (SMBus) | I²C | — | — | — | — | — | — | — | — |
+| [[MLX90632]] | Contactless FIR thermometer (object + ambient) | I²C | — | — | — | — | — | — | — | — |
 | [[MMA8451Q]] | Accelerometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MPL115A2]] | Pressure (50–115 kPa) | I²C | — | — | — | — | — | — | — | — |
 | [[MPL3115A2]] | Pressure / altitude / temperature | I²C | — | — | — | — | — | — | — | — |
@@ -174,6 +177,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[SCD40]] | CO₂ + humidity + temperature sensor (photoacoustic, 400–2000 ppm) | I²C | — | — | — | — | — | — | — | — |
 | [[SCD41]] | CO₂ + humidity + temperature sensor (photoacoustic, 400–5000 ppm, single shot) | I²C | — | — | — | — | — | — | — | — |
 | [[SD-SPI]] | SD card (SPI mode) | SPI | ✓ | STM32Cube only | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[SGP30]] | MOx gas sensor (TVOC, CO₂eq) | I²C | — | — | — | — | — | — | — | — |
 | [[SGP40]] | VOC sensor (MOx, raw signal + VOC Index) | I²C | — | — | — | — | — | — | — | — |
 | [[SH1106]] | OLED display (132×64, monochrome) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SHT31]] | Digital humidity + temperature sensor (SHT3x) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -184,6 +188,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[Si7021]] | Humidity + temperature sensor (12-bit RH, heater) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SK6812RGBW]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SPL06-007]] | Barometric pressure + temperature (300–1100 hPa, 24-bit) | I²C | — | — | — | — | — | — | — | — |
+| [[SPS30]] | Laser particulate matter sensor (PM1–PM10) | I²C | — | — | — | — | — | — | — | — |
 | [[SSD1305]] | OLED display (132×64, monochrome, external VCC) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SSD1306]] | OLED display (128×64, monochrome) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SSD1331]] | OLED display (96×64, RGB, hardware drawing engine) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
@@ -205,7 +210,9 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[UC1611s]] | LCD graphic display controller (240×128, B/W, EA DOGXL240-7) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[UC8159]] | E-paper display controller (600×448, 7-colour) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[UC8276C]] | E-paper display controller (400×300, B/W/R) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[VCNL4040]] | Proximity (200 mm) + ambient light sensor | I²C | — | — | — | — | — | — | — | — |
 | [[VCNL4200]] | Long-distance proximity (1.5 m) + ambient light sensor | I²C | — | — | — | — | — | — | — | — |
+| [[VEML6070]] | UVA light sensor (16-bit, ACK alert) | I²C | — | — | — | — | — | — | — | — |
 | [[VEML6075]] | UVA/UVB light sensor (UV index) | I²C | — | — | — | — | — | — | — | — |
 | [[VEML7700]] | Ambient light (16-bit, up to ~140 klx) | I²C | — | — | — | — | — | — | — | — |
 | [[VL53L0X]] | Time-of-flight distance (laser, up to 2 m) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

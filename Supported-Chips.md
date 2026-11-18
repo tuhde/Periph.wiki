@@ -52,6 +52,7 @@
 | [[BU9796]] | `display` | I²C | Low duty LCD segment driver (BU97960MUV datasheet): 1/8 duty up to 120 segments or 1/4 duty, 32-step EVR contrast, frame inversion, fixed address 0x3E |
 | [[CAT24C512]] | `memory` | I²C | Serial EEPROM 65536 × 8: 128-byte page write, ECC, ACK polling, 5 ms write cycle, 1 MHz, WP pin, I²C 0x50–0x57 |
 | [[CAT5171]] | `adc_dac` | I²C | Single 256-position I²C digital potentiometer (3-terminal), RAB 50/100 kΩ, volatile wiper with midscale preset, shutdown, two addresses (0x2C/0x2D) |
+| [[CCS811]] | `gas` | I²C | ScioSense CCS811 MOx gas sensor: eCO₂ and TVOC, drive modes 1–4, nINT, baseline/environment registers, bootloader + application mode, address 0x5A/0x5B |
 | [[CS43L22]] | `adc_dac` | I²C | Low-power stereo audio DAC with headphone and Class-D speaker amplifiers, DSP (tone, limiter, beep), analog passthrough; I²C control port, I²S audio, ID-register probe |
 | [[DHT11]] | `humidity` | DHTxx | Low-cost temperature + humidity, single-wire protocol, ±2 °C / ±5 %RH, 2 s min sampling interval |
 | [[DRV2605]] | `motor` | I²C | Haptic driver for ERM/LRA actuators: 123-effect ROM library, waveform sequencer, RTP, smart-loop auto-calibration |
@@ -85,6 +86,7 @@
 | [[INA260]] | `power` | I²C, SMBus | 36V 16-bit current/voltage/power monitor with integrated 2 mΩ shunt (±15 A), no calibration |
 | [[INA3221]] | `power` | I²C, SMBus | 26V 3-channel current/voltage monitor |
 | [[IS31FL3731]] | `led` | I²C | ISSI/Lumissil IS31FL3731 9×16 CharliePlex LED matrix driver: per-LED 8-bit PWM, blink, 8 frames with auto-play and breathing, audio modulation, paged registers (0xFD), INTB, addresses 0x74–0x77 |
+| [[ISL29125]] | `color` | I²C | Renesas ISL29125 RGB colour light sensor: 16/12-bit ADC, 375/10000 lux ranges, IR compensation, threshold interrupt, address 0x44 |
 | [[IST8310]] | `magnetometer` | I²C | iSentek IST8310 3-axis AMR magnetometer: ±1600/±2500 µT, 0.3 µT/LSB, single measurement with DRDY, averaging, heading helper, soft reset; register map unverified (not in public datasheet), I²C 0x0C–0x0F |
 | [[ITG3200]] | `gyroscope` | I²C | InvenSense ITG-3200 3-axis gyroscope: ±2000 °/s (14.375 LSB/(°/s)), DLPF 256–5 Hz, sample rate up to 8 kHz, die temperature, clock source select, axis standby, data-ready interrupt, I²C 0x68/0x69 |
 | [[L3G4200D]] | `gyroscope` | I²C, SPI | 3-axis MEMS gyroscope, ±250/±500/±2000 dps, 100–800 Hz ODR, 32-slot FIFO per axis, 8-bit temperature sensor, low-/high-pass filters |
@@ -115,6 +117,7 @@
 | [[MCP23017]] | `io_expander` | I²C | 16-bit bidirectional IO expander, dual-port, per-pin pull-ups and interrupts |
 | [[MFRC522]] | `rfid` | SPI, I²C, UART | 13.56 MHz ISO/IEC 14443 A reader/writer; MIFARE Classic/Ultralight + NTAG; 64-byte FIFO; up to 848 kBd |
 | [[MLX90614]] | `temperature` | I²C | Melexis MLX90614 IR thermometer: object (−70…+380 °C) and ambient temperature at 0.02 °C, emissivity, FIR/IIR filters, gain, EEPROM slave address, sleep mode, SMBus PEC, I²C 0x5A |
+| [[MLX90632]] | `temperature` | I²C | Melexis MLX90632 FIR thermometer: object and ambient temperature from RAM + EEPROM calibration, medical/extended range, 16-bit register addresses, address 0x3A |
 | [[MMA8451Q]] | `accelerometer` | I²C | 14-bit 3-axis accelerometer ±2/±4/±8 g, 32-sample FIFO, freefall/motion, transient, tap, orientation, Auto-SLEEP |
 | [[MPL115A2]] | `pressure` | I²C | Miniature I²C digital barometer 50–115 kPa with factory coefficients (a0, b1, b2, c12) and host-side compensation, shutdown and reset pins, address 0x60 |
 | [[MPL3115A2]] | `pressure` | I²C | I²C precision pressure sensor with altimetry: 20-bit pressure (0.25 Pa) or altitude, 12-bit temperature, oversampling 1–128, 32-sample FIFO, thresholds/windows and two interrupt pins, address 0x60 |
@@ -156,6 +159,7 @@
 | [[SCD40]] | `gas` | I²C | Sensirion SCD40 photoacoustic CO₂ sensor with humidity and temperature: 5 s periodic / 30 s low-power modes, ASC/FRC, 16-bit words with CRC-8, address 0x62 |
 | [[SCD41]] | `gas` | I²C | Sensirion SCD41 photoacoustic CO₂ sensor with humidity and temperature: periodic, low-power and single-shot modes, ASC/FRC, address 0x62 |
 | [[SD-SPI]] | `memory` | SPI | SD / SDHC / SDXC / microSD card in SPI mode: 512-byte block storage, CRC7/CRC16, multi-block transfers, implements `BlockDevice` |
+| [[SGP30]] | `gas` | I²C | Sensirion SGP30 MOx gas sensor: TVOC and CO₂eq at 1 Hz, baseline get/set, absolute-humidity compensation, 1.8 V supply, address 0x58 |
 | [[SGP40]] | `gas` | I²C | Sensirion SGP40 MOx VOC sensor: raw signal with humidity compensation, VOC Index via Gas Index Algorithm, self-test, address 0x59 |
 | [[SH1106]] | `display` | I²C, SPI | 132×64 monochrome OLED driver/controller: page-addressed RAM, internal charge pump, 256-step contrast, hardware vertical scroll, I²C and 4-wire SPI |
 | [[SHT31]] | `humidity` | I²C | Sensirion SHT3x-DIS humidity and temperature sensor: single-shot (3 repeatability, stretching on/off) and periodic (0.5–10 mps, ART), CRC-8, heater, status register, I²C 0x44/0x45 |
@@ -166,6 +170,7 @@
 | [[Si7021]] | `humidity` | I²C | Silicon Labs Si7021 humidity and temperature sensor: RH 8–12 bit and temperature 11–14 bit, hold/no-hold master, on-chip heater, VDD-low flag, electronic serial number and CRC-8, I²C 0x40 |
 | [[SK6812RGBW]] | `led` | NeoPixel | Addressable RGBW LED, 32-bit per pixel, single-wire cascade |
 | [[SPL06-007]] | `pressure` | I²C | Goertek SPL06-007 barometric pressure (300–1100 hPa) and temperature sensor: 24-bit, factory coefficients, 1–128 Hz, 32-entry FIFO, interrupt, addresses 0x76 / 0x77 |
+| [[SPS30]] | `gas` | I²C (UART) | Sensirion SPS30 particulate matter sensor: PM1/2.5/4/10 mass and number concentration, float32 with CRC-8, fan auto-cleaning, address 0x69 |
 | [[SSD1306]] | `display` | I²C, SPI | 128×64 monochrome OLED driver/controller: internal charge pump, page/horizontal/vertical addressing, hardware scrolling, 256-step contrast, sleep |
 | [[SSD1331]] | `display` | SPI | 96×64 RGB OLED controller (Waveshare 0.95inch RGB OLED): DisplayConnection without BUSY, 65k-colour framebuffer, hardware line/rectangle/copy/dim/clear, scrolling, parameters sent with D/C# low |
 | [[SSD1683]] | `display` | SPI | 400×300 black/white/red e-paper controller (Waveshare 4.2inch e-Paper (B) V2): DisplayConnection (SPI + D/C#, RES#, BUSY active high), write-only, ~14 s refresh, internal temperature sensor, user LUT (specified, not implemented yet) |
@@ -186,7 +191,9 @@
 | [[UC1611s]] | `display` | I²C, SPI | 240×128 black/white STN/FSTN LCD controller-driver (EA DOGXL240-7): charge pump and software contrast on chip, command/data in the I²C address (two connections), 1-bit framebuffer, hardware scroll, partial display |
 | [[UC8159]] | `display` | SPI | 600×448 seven-colour (ACeP) e-paper controller (Waveshare 5.65inch e-Paper (F)): DisplayConnection, 4 bpp frame, ~30 s refresh, half-duplex reads (status, temperature, low power, VCOM) |
 | [[UC8276C]] | `display` | SPI | 400×300 black/white/red e-paper controller: DisplayConnection (SPI + D/C#, RES#, BUSY_N), ~17 s refresh, half-duplex reads (status, temperature, revision, VCOM, OTP) |
+| [[VCNL4040]] | `light` | I²C | Vishay VCNL4040 proximity and ambient light sensor: 16-bit ALS, white channel, shared interrupt, active force mode, address 0x60 |
 | [[VCNL4200]] | `light` | I²C | Vishay VCNL4200 proximity (up to 1.5 m) and 16-bit ambient light sensor: white channel, shared interrupt, sunlight cancellation, address 0x51 |
+| [[VEML6070]] | `light` | I²C | Vishay VEML6070 UVA sensor: 16-bit result read from addresses 0x38/0x39, RSET-defined refresh time, ACK alert via ARA |
 | [[VEML6075]] | `light` | I²C | Vishay VEML6075 UVA/UVB sensor with visible/IR compensation channels for the UV index: 16-bit, 50–800 ms integration, address 0x10 |
 | [[VEML7700]] | `light` | I²C | High-accuracy 16-bit ambient light sensor with white channel, programmable gain/integration time, threshold window, power saving modes, fixed address 0x10 |
 | [[VL53L0X]] | `tof` | I²C | 940 nm Time-of-Flight laser ranging, up to 2 m, 20–200 ms timing budget, 4 ranging profiles, threshold interrupts, programmable (volatile) address, default 0x29 |
