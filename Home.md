@@ -197,6 +197,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[SPS30]] | Laser particulate matter sensor (PM1–PM10) | I²C | — | — | — | — | — | — | — | — |
 | [[SSD1305]] | OLED display (132×64, monochrome, external VCC) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SSD1306]] | OLED display (128×64, monochrome) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[SSD1309]] | OLED display (128×64, monochrome, external VCC; SSD1306 alias) | I²C, SPI | — | — | — | — | — | — | — | — |
 | [[SSD1315]] | OLED display (128×64, monochrome; SSD1306 alias) | I²C, SPI | — | — | — | — | — | — | — | — |
 | [[SSD1327]] | OLED display (128×128, 16 gray levels) | I²C, SPI | — | — | — | — | — | — | — | — |
 | [[SSD1331]] | OLED display (96×64, RGB, hardware drawing engine) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
