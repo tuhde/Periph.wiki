@@ -118,6 +118,7 @@
 | [[MFRC522]] | `rfid` | SPI, I²C, UART | 13.56 MHz ISO/IEC 14443 A reader/writer; MIFARE Classic/Ultralight + NTAG; 64-byte FIFO; up to 848 kBd |
 | [[MLX90614]] | `temperature` | I²C | Melexis MLX90614 IR thermometer: object (−70…+380 °C) and ambient temperature at 0.02 °C, emissivity, FIR/IIR filters, gain, EEPROM slave address, sleep mode, SMBus PEC, I²C 0x5A |
 | [[MLX90632]] | `temperature` | I²C | Melexis MLX90632 FIR thermometer: object and ambient temperature from RAM + EEPROM calibration, medical/extended range, 16-bit register addresses, address 0x3A |
+| [[MLX90640]] | `temperature` | I²C | Melexis MLX90640 32×24 thermal IR array: chess-pattern subpages, 0.5–64 Hz, 16-bit register addresses, host-side temperature calculation from EEPROM calibration, address 0x33 |
 | [[MMA8451Q]] | `accelerometer` | I²C | 14-bit 3-axis accelerometer ±2/±4/±8 g, 32-sample FIFO, freefall/motion, transient, tap, orientation, Auto-SLEEP |
 | [[MPL115A2]] | `pressure` | I²C | Miniature I²C digital barometer 50–115 kPa with factory coefficients (a0, b1, b2, c12) and host-side compensation, shutdown and reset pins, address 0x60 |
 | [[MPL3115A2]] | `pressure` | I²C | I²C precision pressure sensor with altimetry: 20-bit pressure (0.25 Pa) or altitude, 12-bit temperature, oversampling 1–128, 32-sample FIFO, thresholds/windows and two interrupt pins, address 0x60 |
