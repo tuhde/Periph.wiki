@@ -81,6 +81,7 @@
 | [[HY3131]] | `adc_dac` | SPI | 24-bit DMM analog front end: 24-bit AD1, 19-bit AD2/AD3, LPF, true-RMS, peak hold, frequency counter, 1.2 V reference, temperature sensor |
 | [[ICM-20948]] | `imu` | I²C | 9-axis IMU: 3-axis gyro (±250–±2000 dps), 3-axis accel (±2–±16 g), AK09916 magnetometer, 4 KiB FIFO, four register banks, wake-on-motion |
 | [[IL0373]] | `display` | SPI | 104×212 black/white e-paper controller (Waveshare 2.13inch e-Paper (D)): DisplayConnection (SPI + D/C#, RES#, BUSY), vendor power flow, half-duplex reads (status, temperature, revision, VCOM, OTP) |
+| [[IL0398]] | `display` | SPI | 400×300 black/white e-paper controller, also written IL0389 (Waveshare 4.2inch e-Paper V1, unverified): DisplayConnection (SPI + D/C#, RES#, BUSY_N), UC8276C-family command set without `AUTO`, half-duplex reads (specified, not implemented yet) |
 | [[INA219]] | `power` | I²C, SMBus | 26V 12-bit current/voltage/power monitor |
 | [[INA226]] | `power` | I²C, SMBus | 36V 16-bit current/voltage/power monitor with hardware averaging |
 | [[INA260]] | `power` | I²C, SMBus | 36V 16-bit current/voltage/power monitor with integrated 2 mΩ shunt (±15 A), no calibration |
