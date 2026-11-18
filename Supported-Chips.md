@@ -167,6 +167,7 @@
 | [[SGP30]] | `gas` | I²C | Sensirion SGP30 MOx gas sensor: TVOC and CO₂eq at 1 Hz, baseline get/set, absolute-humidity compensation, 1.8 V supply, address 0x58 |
 | [[SGP40]] | `gas` | I²C | Sensirion SGP40 MOx VOC sensor: raw signal with humidity compensation, VOC Index via Gas Index Algorithm, self-test, address 0x59 |
 | [[SH1106]] | `display` | I²C, SPI | 132×64 monochrome OLED driver/controller: page-addressed RAM, internal charge pump, 256-step contrast, hardware vertical scroll, I²C and 4-wire SPI |
+| [[SH1107]] | `display` | I²C, SPI | 128×128 monochrome OLED controller (Waveshare 1.5inch OLED Module (B), unverified): 16 pages × 128 columns, page and vertical addressing, I²C `0x3C`/`0x3D` and 4-wire SPI (DisplayConnection; double-byte commands sent with D/C low) (specified, not implemented yet) |
 | [[SHT31]] | `humidity` | I²C | Sensirion SHT3x-DIS humidity and temperature sensor: single-shot (3 repeatability, stretching on/off) and periodic (0.5–10 mps, ART), CRC-8, heater, status register, I²C 0x44/0x45 |
 | [[SHTC3]] | `humidity` | I²C | Humidity and temperature sensor IC: normal and low-power measurements, sleep/wake commands, CRC-8, ID register, fixed address 0x70 |
 | [[Si1132]] | `light` | I²C | Silicon Labs Si1132 UV index and ambient light sensor: visible/IR counts, UV index, parameter-RAM command interface, interrupt, address 0x60 |
