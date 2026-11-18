@@ -103,7 +103,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[INA226]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[INA260]] | Power monitor (integrated shunt) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[INA3221]] | Power monitor (3-ch) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[IS31FL3731]] | 144-LED CharliePlex matrix driver (PWM, frames, auto-play) | I²C | — | — | — | — | — | — | — | — |
+| [[IS31FL3731]] | 144-LED CharliePlex matrix driver (PWM, frames, auto-play) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ISL29125]] | RGB colour light sensor (16-bit, IR blocking) | I²C | — | — | — | — | — | — | — | — |
 | [[IST8310]] | 3-axis AMR magnetometer (±1600 µT, 200 Hz) | I²C | — | — | — | — | — | — | — | — |
 | [[ITG3200]] | Gyroscope (3-axis, ±2000 °/s) | I²C | — | — | — | — | — | — | — | — |
