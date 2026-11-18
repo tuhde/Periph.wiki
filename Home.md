@@ -194,6 +194,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[SSD1305]] | OLED display (132×64, monochrome, external VCC) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SSD1306]] | OLED display (128×64, monochrome) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SSD1331]] | OLED display (96×64, RGB, hardware drawing engine) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[SSD1675A]] | E-paper display controller (160×296, B/W/R; IL3897) | SPI | — | — | — | — | — | — | — | — |
 | [[SSD1677]] | E-paper display controller (960×680, B/W/R) | SPI | — | — | — | — | — | — | — | — |
 | [[SSD1680]] | E-paper display controller (176×296, B/W/R) | SPI | — | — | — | — | — | — | — | — |
 | [[SSD1681]] | E-paper display controller (200×200, B/W/R) | SPI | — | — | — | — | — | — | — | — |
