@@ -174,6 +174,7 @@
 | [[SPS30]] | `gas` | I²C (UART) | Sensirion SPS30 particulate matter sensor: PM1/2.5/4/10 mass and number concentration, float32 with CRC-8, fan auto-cleaning, address 0x69 |
 | [[SSD1306]] | `display` | I²C, SPI | 128×64 monochrome OLED driver/controller: internal charge pump, page/horizontal/vertical addressing, hardware scrolling, 256-step contrast, sleep |
 | [[SSD1331]] | `display` | SPI | 96×64 RGB OLED controller (Waveshare 0.95inch RGB OLED): DisplayConnection without BUSY, 65k-colour framebuffer, hardware line/rectangle/copy/dim/clear, scrolling, parameters sent with D/C# low |
+| [[SSD1680]] | `display` | SPI | 176×296 black/white/red e-paper controller (Waveshare 2.7inch e-Paper (B) V2): SPI + D/C#, RES#, BUSY active high, write-only, internal temperature sensor, user LUT (specified, not implemented yet) |
 | [[SSD1683]] | `display` | SPI | 400×300 black/white/red e-paper controller (Waveshare 4.2inch e-Paper (B) V2): DisplayConnection (SPI + D/C#, RES#, BUSY active high), write-only, ~14 s refresh, internal temperature sensor, user LUT (specified, not implemented yet) |
 | [[ST25DV]] | `rfid` | I²C | STMicroelectronics ST25DV04K/16K/64K dynamic NFC Type 5 tag: 512 B–8 KiB EEPROM shared with an RF reader, I²C addresses 0x53/0x57, 256-byte mailbox, GPO interrupts, password sessions |
 | [[ST7036]] | `display` | SPI | Character LCD controller/driver (1×8 / 2×16 / 3×16 DOG-series modules, e.g. EA DOGM162W-A): HD44780-compatible plus extension table, booster/contrast on chip, 8 custom characters, write-only 4-wire serial |
