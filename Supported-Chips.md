@@ -70,7 +70,7 @@
 | [[HDC1080]] | `humidity` | I²C | Low-power digital humidity and temperature sensor, 14/11/8-bit results, integrated heater, battery-low flag, manufacturer/device ID registers, fixed address 0x40 |
 | [[HMC5883L]] | `magnetometer` | I²C | 3-axis AMR magnetometer, 12-bit ADC, ±0.88–±8.1 Ga in 8 gain ranges, averaging 1–8, up to 75 Hz continuous, fixed address 0x1E |
 | [[HS30xx]] | `humidity` | I²C | Renesas HS3xxx (HS3001/3002/3003) relative humidity and temperature sensor, 8–14-bit programmable resolution, fixed address 0x44, no ID probe |
-| [[HS40xx]] | `humidity` | I²C | Renesas HS40xx (HS4001/4002/4003) humidity and temperature sensor: hold/no-hold measurements, periodic mode, programmable alert thresholds, CRC-8, sensor ID, fixed address 0x54 |
+| [[HS40xx]] | `humidity` | I²C | Renesas HS40xx (HS4001/HS4003; HS4002 and HS401x are physical variants without a separate alias) humidity and temperature sensor: hold/no-hold measurements, periodic mode, programmable alert thresholds, CRC-8, sensor ID, fixed address 0x54 |
 | [[HT16K33]] | `led` | I²C | RAM-mapping 16×8 LED controller driver with 13×3 key scan, 16-step dimming, blink, interrupt output, addresses 0x70–0x77 (28-pin) |
 | [[HTS221]] | `humidity` | I²C | ST HTS221 capacitive relative humidity (±3.5 %rH) and temperature (±0.5 °C) sensor: 16-bit outputs with per-device linear calibration, one-shot or 1/7/12.5 Hz, averaging, heater, DRDY pin, fixed address 0x5F, WHO_AM_I 0xBC |
 | [[HTU21D-F]] | `humidity` | I²C | Humidity and temperature, 12/14-bit default (8/12, 10/13, 11/11 selectable), on-chip heater, CRC-8, hold/no-hold master, I²C 0x40 |
