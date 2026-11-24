@@ -54,7 +54,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[AT24C02N]] | I²C EEPROM, 2 Kbit (256 B) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AT24C64]] | I²C EEPROM, 64 Kbit (8 KiB) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[AXP2101]] | Power management IC | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[BH1750FVI]] | Ambient light sensor (16-bit, 0.5–4 lx resolution) | I²C | — | — | — | — | — | — | — | — |
+| [[BH1750FVI]] | Ambient light sensor (16-bit, 0.5–4 lx resolution) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMA150]] | Accelerometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BMA180]] | Accelerometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[BME280]] | Environmental (T/P/H) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
