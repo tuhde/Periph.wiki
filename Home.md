@@ -149,7 +149,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[MPU-9250]] | IMU (9-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MPU-9255]] | IMU (9-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MS5607]] | Barometric pressure + temperature (10–2000 mbar, 24-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[MS5611]] | Barometric pressure + temperature (10–1200 mbar, 24-bit) | I²C | — | — | — | — | — | — | — | — |
+| [[MS5611]] | Barometric pressure + temperature (10–1200 mbar, 24-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MX25L12845E]] | NOR flash (128 Mbit) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[NEO-6]] | GNSS / GPS | UART, I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCA6408A]] | IO expander (8-bit, low-voltage) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
