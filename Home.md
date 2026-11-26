@@ -70,7 +70,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[BU9796]] | LCD segment driver (1/8 or 1/4 duty, 120 seg) | I²C | — | — | — | — | — | — | — | — |
 | [[CAT24C512]] | I²C EEPROM, 512 Kbit (64 KiB) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[CAT5171]] | Digital potentiometer (single, 256-position) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[CCS811]] | Indoor air quality gas sensor (eCO₂, TVOC) | I²C | — | — | — | — | — | — | — | — |
+| [[CCS811]] | Indoor air quality gas sensor (eCO₂, TVOC) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[CS43L22]] | Audio DAC (stereo, headphone + speaker amps) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[DHT11]] | Temperature/humidity (single-wire) | DHTxx | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[DRV2605]] | Haptic driver (ERM/LRA) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
