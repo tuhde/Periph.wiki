@@ -189,7 +189,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[SHT31]] | Digital humidity + temperature sensor (SHT3x) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SHTC3]] | Humidity / temperature (ultra-low power) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[Si1132]] | UV index + ambient light sensor | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[Si1133]] | UV index + ambient light sensor (6-channel) | I²C | — | — | — | — | — | — | — | — |
+| [[Si1133]] | UV index + ambient light sensor (6-channel) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[Si1145]] | Proximity + UV index + ambient light sensor | I²C | — | — | — | — | — | — | — | — |
 | [[Si7021]] | Humidity + temperature sensor (12-bit RH, heater) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SK6812RGBW]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
