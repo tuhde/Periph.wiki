@@ -208,7 +208,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[SSD1680]] | E-paper display controller (176×296, B/W/R) | SPI | — | — | — | — | — | — | — | — |
 | [[SSD1681]] | E-paper display controller (200×200, B/W/R) | SPI | — | — | — | — | — | — | — | — |
 | [[SSD1683]] | E-paper display controller (400×300, B/W/R) | SPI | — | — | — | — | — | — | — | — |
-| [[ST25DV]] | Dynamic NFC tag (4/16/64 Kbit EEPROM, mailbox, GPO) | I²C | — | — | — | — | — | — | — | — |
+| [[ST25DV]] | Dynamic NFC tag (4/16/64 Kbit EEPROM, mailbox, GPO) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ST7036]] | LCD character display controller (16×2, DOG series) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[STDS75]] | Digital temperature sensor (9–12-bit, OS/INT) | I²C | — | — | — | — | — | — | — | — |
 | [[TCA9554]] | IO expander (8-bit, internal pull-ups) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
