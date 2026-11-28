@@ -176,7 +176,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[RDA5807M]] | FM radio tuner | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[RFM9x]] | LoRa transceiver | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[RRH46410]] | Indoor air quality / TVOC sensor module (IAQ, eCO₂) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[RRH62000]] | All-in-one air quality module (PM, TVOC, IAQ, eCO₂, T/RH) | I²C | — | — | — | — | — | — | — | — |
+| [[RRH62000]] | All-in-one air quality module (PM, TVOC, IAQ, eCO₂, T/RH) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SAA1064]] | 4-digit 7-segment LED driver | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SCD30]] | CO₂ + humidity + temperature sensor module (NDIR) | I²C | — | — | — | — | — | — | — | — |
 | [[SCD40]] | CO₂ + humidity + temperature sensor (photoacoustic, 400–2000 ppm) | I²C | — | — | — | — | — | — | — | — |
