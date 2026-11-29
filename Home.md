@@ -228,7 +228,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[UC8179]] | E-paper display controller (800×600, B/W/R) | SPI | — | — | — | — | — | — | — | — |
 | [[UC8276C]] | E-paper display controller (400×300, B/W/R) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[VCNL4040]] | Proximity (200 mm) + ambient light sensor | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[VCNL4200]] | Long-distance proximity (1.5 m) + ambient light sensor | I²C | — | — | — | — | — | — | — | — |
+| [[VCNL4200]] | Long-distance proximity (1.5 m) + ambient light sensor | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[VEML6070]] | UVA light sensor (16-bit, ACK alert) | I²C | — | — | — | — | — | — | — | — |
 | [[VEML6075]] | UVA/UVB light sensor (UV index) | I²C | — | — | — | — | — | — | — | — |
 | [[VEML7700]] | Ambient light (16-bit, up to ~140 klx) | I²C | — | — | — | — | — | — | — | — |
