@@ -212,7 +212,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[ST7036]] | LCD character display controller (16×2, DOG series) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[STDS75]] | Digital temperature sensor (9–12-bit, OS/INT) | I²C | — | — | — | — | — | — | — | — |
 | [[TCA9554]] | IO expander (8-bit, internal pull-ups) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[TEA5767]] | FM radio tuner | I²C | — | — | — | — | — | — | — | — |
+| [[TEA5767]] | FM radio tuner | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[TMC2130]] | Stepper motor driver (Step/Dir, SPI, StallGuard2, StealthChop) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[TMC2208]] | Stepper motor driver (Step/Dir, UART, StealthChop; TMC2202/2208/2224) | UART | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[TMC2209]] | Stepper motor driver (Step/Dir, UART, StallGuard4) | UART | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
