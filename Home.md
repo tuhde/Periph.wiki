@@ -179,7 +179,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[RRH62000]] | All-in-one air quality module (PM, TVOC, IAQ, eCO₂, T/RH) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SAA1064]] | 4-digit 7-segment LED driver | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SCD30]] | CO₂ + humidity + temperature sensor module (NDIR) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[SCD40]] | CO₂ + humidity + temperature sensor (photoacoustic, 400–2000 ppm) | I²C | — | — | — | — | — | — | — | — |
+| [[SCD40]] | CO₂ + humidity + temperature sensor (photoacoustic, 400–2000 ppm) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SCD41]] | CO₂ + humidity + temperature sensor (photoacoustic, 400–5000 ppm, single shot) | I²C | — | — | — | — | — | — | — | — |
 | [[SD-SPI]] | SD card (SPI mode) | SPI | ✓ | STM32Cube only | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SGP30]] | MOx gas sensor (TVOC, CO₂eq) | I²C | — | — | — | — | — | — | — | — |
