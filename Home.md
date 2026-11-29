@@ -221,7 +221,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[TMP117]] | Temperature (±0.1°C accuracy, RTD replacement) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[TPIC6B595]] | IO expander (8-bit, power/shift register) | SiPo | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[TSL2561]] | Ambient light (visible + IR, lux) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[TSL2591]] | Ambient light sensor (600M:1 dynamic range) | I²C | — | — | — | — | — | — | — | — |
+| [[TSL2591]] | Ambient light sensor (600M:1 dynamic range) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[UC1611s]] | LCD graphic display controller (240×128, B/W, EA DOGXL240-7) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[UC8159]] | E-paper display controller (600×448, 7-colour) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[UC8176]] | E-paper display controller (400×300, B/W/R) | SPI | — | — | — | — | — | — | — | — |
