@@ -125,7 +125,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[LTC4151]] | High-side power monitor (7–80 V, current/voltage) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MAG3110]] | 3-axis magnetometer (±1000 µT) | I²C | — | — | — | — | — | — | — | — |
 | [[MAX17048]] | Li-ion fuel gauge (ModelGauge, 1-cell MAX17048 / 2-cell MAX17049) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[MAX31341]] | Low-current RTC (180 nA, 2 alarms, timer, trickle charger) | I²C | — | — | — | — | — | — | — | — |
+| [[MAX31341]] | Low-current RTC (180 nA, 2 alarms, timer, trickle charger) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MAX44009]] | Ambient light sensor (ultra-low power) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MB85RC]] | FRAM (256 Kbit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MCP2515]] | CAN 2.0B controller | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
