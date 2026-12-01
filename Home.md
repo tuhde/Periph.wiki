@@ -232,7 +232,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[VCNL4200]] | Long-distance proximity (1.5 m) + ambient light sensor | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[VEML6070]] | UVA light sensor (16-bit, ACK alert) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[VEML6075]] | UVA/UVB light sensor (UV index) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[VEML7700]] | Ambient light (16-bit, up to ~140 klx) | I²C | — | — | — | — | — | — | — | — |
+| [[VEML7700]] | Ambient light (16-bit, up to ~140 klx) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[VL53L0X]] | Time-of-flight distance (laser, up to 2 m) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[VL53L1X]] | Time-of-flight distance (laser, up to 4 m, programmable ROI) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[VL6180X]] | Time-of-flight proximity (0–100 mm) + ALS | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
