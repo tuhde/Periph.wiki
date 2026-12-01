@@ -182,7 +182,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[SCD40]] | CO₂ + humidity + temperature sensor (photoacoustic, 400–2000 ppm) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SCD41]] | CO₂ + humidity + temperature sensor (photoacoustic, 400–5000 ppm, single shot) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SD-SPI]] | SD card (SPI mode) | SPI | ✓ | STM32Cube only | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[SGP30]] | MOx gas sensor (TVOC, CO₂eq) | I²C | — | — | — | — | — | — | — | — |
+| [[SGP30]] | MOx gas sensor (TVOC, CO₂eq) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SGP40]] | VOC sensor (MOx, raw signal + VOC Index) | I²C | — | — | — | — | — | — | — | — |
 | [[SH1106]] | OLED display (132×64, monochrome) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SH1107]] | OLED display (128×128, monochrome) | I²C, SPI | — | — | — | — | — | — | — | — |
