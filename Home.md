@@ -158,7 +158,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[PCA9539]] | IO expander (16-bit) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCA9541]] | I²C master selector (2-to-1) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCA9685]] | PWM LED / servo controller (16-ch, 12-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[PCF2116]] | LCD character controller/driver (PCF2116 family) | I²C | — | — | — | — | — | — | — | — |
+| [[PCF2116]] | LCD character controller/driver (PCF2116 family) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8523]] | RTC (alarm, dual timers, calibration) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF85063A]] | RTC (alarm, timer, offset trim) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8563]] | RTC (alarm, timer, CLKOUT) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
