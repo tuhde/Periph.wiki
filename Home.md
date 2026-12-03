@@ -162,7 +162,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[PCF8523]] | RTC (alarm, dual timers, calibration) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF85063A]] | RTC (alarm, timer, offset trim) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8563]] | RTC (alarm, timer, CLKOUT) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[PCF8566]] | LCD segment driver (24 seg × 4 BP) | I²C | — | — | — | — | — | — | — | — |
+| [[PCF8566]] | LCD segment driver (24 seg × 4 BP) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8573]] | Clock/calendar with power-fail detector | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8574]] | IO expander (8-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[PCF8575]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
