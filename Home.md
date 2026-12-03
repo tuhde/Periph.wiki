@@ -194,7 +194,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[Si7021]] | Humidity + temperature sensor (12-bit RH, heater) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SK6812RGBW]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SPL06-007]] | Barometric pressure + temperature (300–1100 hPa, 24-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[SPS30]] | Laser particulate matter sensor (PM1–PM10) | I²C | — | — | — | — | — | — | — | — |
+| [[SPS30]] | Laser particulate matter sensor (PM1–PM10) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SSD1305]] | OLED display (132×64, monochrome, external VCC) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SSD1306]] | OLED display (128×64, monochrome) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SSD1309]] | OLED display (128×64, monochrome, external VCC; SSD1306 alias) | I²C, SPI | — | — | — | — | — | — | — | — |
