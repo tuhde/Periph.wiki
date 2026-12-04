@@ -139,7 +139,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[MCP23017]] | IO expander (16-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MFRC522]] | RFID/NFC (MIFARE, NTAG) | SPI, I²C, UART | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MLX90614]] | IR non-contact thermometer (SMBus) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[MLX90632]] | Contactless FIR thermometer (object + ambient) | I²C | — | — | — | — | — | — | — | — |
+| [[MLX90632]] | Contactless FIR thermometer (object + ambient) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MLX90640]] | 32×24 IR thermal array (768 pixels) | I²C | — | — | — | — | — | — | — | — |
 | [[MMA8451Q]] | Accelerometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MPL115A2]] | Pressure (50–115 kPa) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
