@@ -110,7 +110,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[IS31FL3731]] | 144-LED CharliePlex matrix driver (PWM, frames, auto-play) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ISL29125]] | RGB colour light sensor (16-bit, IR blocking) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[IST8310]] | 3-axis AMR magnetometer (±1600 µT, 200 Hz) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[ITG3200]] | Gyroscope (3-axis, ±2000 °/s) | I²C | — | — | — | — | — | — | — | — |
+| [[ITG3200]] | Gyroscope (3-axis, ±2000 °/s) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[L3G4200D]] | Gyroscope | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[L3GD20H]] | Gyroscope | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[LC709203F]] | Battery fuel gauge (1-cell Li-ion) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
