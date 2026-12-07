@@ -255,7 +255,7 @@ More chips are tracked in the [open issues](https://github.com/tuhde/Periph/issu
 | UART (+ RS-485 variant) | Implemented |
 | HX711 (2-wire bit-bang) | Implemented |
 | DHTxx (single-wire bit-bang) | Implemented |
-| HUB75 (RGB LED matrix panels) | Specified, not implemented |
+| HUB75 (RGB LED matrix panels) | Implemented; hardware-tested with C++ on the Pico 2 only |
 | SiPo (serial-in, parallel-out shift register) | Implemented |
 
 ## Quick start

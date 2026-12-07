@@ -23,6 +23,9 @@ Most decoders in this repo stack directly on the built-in `i2c` or `spi` decoder
 - **`neo6`** stacks on the built-in `uart` decoder (the NEO-6 speaks NMEA/UBX over a serial line).
 - **`hx710a`, `hx710b`, `hx711`, `dhtxx`** decode raw `logic` channels directly — each uses a custom
   clock/data or single-wire bit-timing protocol, not I²C or SPI.
+- **`hub75`** decodes the raw `logic` lines of an RGB LED matrix panel (`clk`, `lat`, `oe`, optionally the six
+  data and five address lines) and reconstructs the pixel levels from the on-times; it is a transport decoder
+  for [[HUB75-Panel]].
 - **`neopixel`** also decodes raw `logic` channels (single-wire NZR bit timing) and outputs a `neopixel`
   byte stream. `ws2812b`, `sk6812rgbw`, and `ws2814` then stack on top of *that* — a three-level stack for
   LED captures.
@@ -56,6 +59,7 @@ Most decoders in this repo stack directly on the built-in `i2c` or `spi` decoder
 | `dhtxx` | `logic` (raw) | shared single-wire decoder used by [[DHT11]]; not chip-specific by itself |
 | `ens160` | `i2c` | [[ENS160]] |
 | `hmc5883l` | `i2c` | [[HMC5883L]] |
+| `hub75` | `logic` (raw) | HUB75 transport, used by [[HUB75-Panel]] |
 | `hx710a` | `logic` (raw) | [[HX710A]] |
 | `hx710b` | `logic` (raw) | [[HX710B]] |
 | `hx711` | `logic` (raw) | [[HX711]] |

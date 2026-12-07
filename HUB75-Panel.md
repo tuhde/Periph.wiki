@@ -61,7 +61,8 @@ panel.off()
 
 Empty means not implemented yet, — means not planned.
 
-- **Planned:** MicroPython (RP2 only), CircuitPython, C++ (Pico SDK; ESP-IDF and Arduino on ESP32 / ESP32-S3), Rust (ESP32-S3), sigrok decoder `hub75`.
+- **Panel driver planned:** MicroPython (RP2 only), CircuitPython, C++ (Pico SDK; ESP-IDF and Arduino on ESP32 / ESP32-S3), Rust (ESP32-S3).
+- **Already implemented:** the HUB75 connection on those targets and the sigrok decoder `hub75` (see [[Sigrok]]). Only the C++ Pico SDK connection has been tested on hardware (Pico 2, 64×64 panel, 1/32 scan).
 - **Deferred:** Go (TinyGo), C++ Zephyr, STM32Cube and Linux.
 - **Not planned:** Node.js, Node-RED, JVM, and other Linux userspace targets, which cannot produce the required timing.
 - **No UIFlow blocks:** M5Stack devices use ESP32, which the MicroPython connection does not support.
