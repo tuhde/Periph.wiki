@@ -6,7 +6,7 @@
 **Datasheet:** none (no common datasheet for these modules)  
 **Spec:** `specs/led/hub75_panel.md`, `specs/transport_hub75.md`
 
-> **Status: specified, not implemented.** The code below shows the planned API and does not run yet.
+> **Status: implemented, panel driver not yet tested on hardware.** The mapping of chained and rotated panels is checked by unit tests only; run the demo's orientation pattern on your arrangement.
 
 Generic driver for RGB LED matrix panels with a HUB75 connector, single or chained. A panel has no frame buffer: the controller refreshes it continuously and creates the shades by binary code modulation. The connection holds the wiring and the refresh engine; the panel driver holds the panel geometry, the arrangement of chained panels and the drawing operations.
 
@@ -40,29 +40,47 @@ Generic driver for RGB LED matrix panels with a HUB75 connector, single or chain
 
 Some 1/32 scan panels carry E on pin 4. Panel inputs are 5 V logic: use a 74HCT245 or 74AHCT245 buffer. Power the panel from its own 5 V supply and connect all grounds.
 
-## Quick start (planned API)
+## Quick start
 
 **Python (MicroPython on RP2)**
 ```python
+from periph.connection.hub75_base import HUB75Pins
 from periph.connection.hub75_micropython import HUB75Connection
 from periph.chips.led.hub75_panel import HUB75PanelMinimal
 
-connection = HUB75Connection(pins, clock_hz=10_000_000)  # pins: see the transport spec
-panel = HUB75PanelMinimal(connection)                    # one 64x32 panel
-panel.fill(255, 0, 0)                                    # all red
+pins = HUB75Pins(r1=0, g1=1, b1=2, r2=3, g2=4, b2=5, a=6, b=7, c=8, d=9,
+                 clk=11, lat=12, oe=13)
+panel = HUB75PanelMinimal(HUB75Connection(pins))   # one 64x32 panel
+panel.fill(255, 0, 0)                              # all red
 panel.off()
+```
+
+**C++ (Pico SDK)**
+```cpp
+HUB75Pins pins;  // set r1..b2, a..d, clk, lat, oe
+static HUB75ConnectionPicoSDK connection(pins);
+static HUB75PanelMinimal panel(connection);        // one 64x32 panel
+panel.fill(255, 0, 0);
+```
+
+**Rust (ESP32-S3)**
+```rust
+// connection: a Hub75Connection with an Esp32S3Engine; buffer: [u8; 64 * 32 * 3]
+let mut panel = Hub75PanelMinimal::new(connection, &mut buffer, 64, 32)?;
+panel.fill(255, 0, 0)?;
 ```
 
 ## Platform support
 
 | Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |
 |:------:|:---:|:-------:|:--------:|:----:|:--:|:---:|:------:|
-|  |  | — | — |  |  | — |  |
+| ✓ | ✓ | — | — | ✓ |  | — | — |
 
 Empty means not implemented yet, — means not planned.
 
-- **Panel driver planned:** MicroPython (RP2 only), CircuitPython, C++ (Pico SDK; ESP-IDF and Arduino on ESP32 / ESP32-S3), Rust (ESP32-S3).
-- **Already implemented:** the HUB75 connection on those targets and the sigrok decoder `hub75` (see [[Sigrok]]). Only the C++ Pico SDK connection has been tested on hardware (Pico 2, 64×64 panel, 1/32 scan).
+- **Implemented:** MicroPython (RP2 only), CircuitPython, C++ (Pico SDK; ESP-IDF and Arduino on ESP32 / ESP32-S3), Rust (ESP32-S3).
+- **Hardware testing:** only the C++ Pico SDK *connection* has been tested on hardware (Pico 2, 64×64 panel, 1/32 scan).
+- **Sigrok:** there is no chip-level decoder; the transport decoder `hub75` (see [[Sigrok]]) covers the signals.
 - **Deferred:** Go (TinyGo), C++ Zephyr, STM32Cube and Linux.
 - **Not planned:** Node.js, Node-RED, JVM, and other Linux userspace targets, which cannot produce the required timing.
 - **No UIFlow blocks:** M5Stack devices use ESP32, which the MicroPython connection does not support.

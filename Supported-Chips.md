@@ -75,7 +75,7 @@
 | [[HTS221]] | `humidity` | I²C | ST HTS221 capacitive relative humidity (±3.5 %rH) and temperature (±0.5 °C) sensor: 16-bit outputs with per-device linear calibration, one-shot or 1/7/12.5 Hz, averaging, heater, DRDY pin, fixed address 0x5F, WHO_AM_I 0xBC |
 | [[HTU21D-F]] | `humidity` | I²C | Humidity and temperature, 12/14-bit default (8/12, 10/13, 11/11 selectable), on-chip heater, CRC-8, hold/no-hold master, I²C 0x40 |
 | [[HTU31D]] | `humidity` | I²C | TE Connectivity HTU31D digital humidity (±2 %RH) and temperature (±0.2 °C) sensor: command-driven with OSR 0–3, CRC-8, heater, diagnostic byte, serial number, 3.0–5.5 V, addresses 0x40/0x41 (IC_Add) |
-| [[HUB75-Panel]] | `led` | HUB75 | HUB75 / HUB75E RGB LED matrix panels, single or chained grids, binary code modulation, ordered dithering, per-colour and per-panel correction (specified, not implemented) |
+| [[HUB75-Panel]] | `led` | HUB75 | HUB75 / HUB75E RGB LED matrix panels, single or chained grids, binary code modulation, ordered dithering, per-colour and per-panel correction |
 | [[HX710A]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells with built-in temperature sensor, fixed gain 128, HX711 2-wire protocol |
 | [[HX710B]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells with DVDD−AVDD battery-voltage-difference detection, fixed gain 128, HX711 2-wire protocol |
 | [[HX711]] | `adc_dac` | GPIO bit-bang | 24-bit ADC for load cells, gain 128/64/32, custom 2-wire protocol |
