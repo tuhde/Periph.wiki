@@ -93,6 +93,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[HTS221]] | Humidity / temperature (16-bit, calibrated, heater, DRDY) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[HTU21D-F]] | Digital humidity + temperature sensor (PTFE filter) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[HTU31D]] | Humidity / temperature (16-bit, OSR, CRC, heater) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[HUB75-Panel]] | RGB LED matrix panels (HUB75 / HUB75E, chainable) | HUB75 |  |  | — | — |  |  | — |  |
 | [[HX710A]] | 24-bit ADC (load cell + temp) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |
 | [[HX710B]] | 24-bit ADC (load cell + battery-diff) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |
 | [[HX711]] | 24-bit ADC (load cell) | GPIO bit-bang | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | † | ✓ |
@@ -254,6 +255,7 @@ More chips are tracked in the [open issues](https://github.com/tuhde/Periph/issu
 | UART (+ RS-485 variant) | Implemented |
 | HX711 (2-wire bit-bang) | Implemented |
 | DHTxx (single-wire bit-bang) | Implemented |
+| HUB75 (RGB LED matrix panels) | Specified, not implemented |
 | SiPo (serial-in, parallel-out shift register) | Implemented |
 
 ## Quick start
