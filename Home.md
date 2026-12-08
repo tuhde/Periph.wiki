@@ -206,7 +206,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[SSD1351]] | OLED display (128×128, RGB565) | SPI | — | — | — | — | — | — | — | — |
 | [[SSD1675A]] | E-paper display controller (160×296, B/W/R; IL3897) | SPI | — | — | — | — | — | — | — | — |
 | [[SSD1677]] | E-paper display controller (960×680, B/W/R) | SPI | — | — | — | — | — | — | — | — |
-| [[SSD1680]] | E-paper display controller (176×296, B/W/R) | SPI | — | — | — | — | — | — | — | — |
+| [[SSD1680]] | E-paper display controller (176×296, B/W/R) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SSD1681]] | E-paper display controller (200×200, B/W/R) | SPI | — | — | — | — | — | — | — | — |
 | [[SSD1683]] | E-paper display controller (400×300, B/W/R) | SPI | — | — | — | — | — | — | — | — |
 | [[ST25DV]] | Dynamic NFC tag (4/16/64 Kbit EEPROM, mailbox, GPO) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
