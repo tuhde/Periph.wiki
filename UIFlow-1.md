@@ -80,6 +80,7 @@ real arguments. Every wrapped method already exists on the underlying driver in
 | [[PCF8576]] | `display` | init, clear, set_digit |
 | [[SSD1331]] | `display` | init, clear, set_pixel, draw_line, draw_rect, show, display |
 | [[SSD1680]] | `display` | init, clear, set_pixel, get_pixel, draw_line, draw_rect, show, show_region, refresh, set_update_mode, set_flip, sleep, wake |
+| [[SSD1681]] | `display` | init, clear, set_pixel, get_pixel, draw_line, draw_rect, show, show_region, refresh, set_update_mode, set_flip, sleep, wake |
 | [[ST7036]] | `display` | init, clear, home, set_cursor, write, print_at, set_contrast, cursor, display |
 | [[UC1611s]] | `display` | init, clear, fill, set_pixel, draw_line, draw_rect, show, show_page, set_contrast, set_display, set_invert, set_flip, set_scroll_line, sleep, wake |
 | [[UC8159]] | `display` | init, clear, set_pixel, draw_line, draw_rect, show, sleep |
