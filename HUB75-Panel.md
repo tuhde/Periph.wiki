@@ -6,7 +6,7 @@
 **Datasheet:** none (no common datasheet for these modules)  
 **Spec:** `specs/led/hub75_panel.md`, `specs/transport_hub75.md`
 
-> **Status: implemented, panel driver not yet tested on hardware.** The mapping of chained and rotated panels is checked by unit tests only; run the demo's orientation pattern on your arrangement.
+> **Status: implemented, tested on hardware with a single upright panel (C++, Pico SDK).** The mapping of chained and rotated panels is checked by unit tests only; run the demo's orientation pattern on your arrangement.
 
 Generic driver for RGB LED matrix panels with a HUB75 connector, single or chained. A panel has no frame buffer: the controller refreshes it continuously and creates the shades by binary code modulation. The connection holds the wiring and the refresh engine; the panel driver holds the panel geometry, the arrangement of chained panels and the drawing operations.
 
@@ -79,7 +79,7 @@ panel.fill(255, 0, 0)?;
 Empty means not implemented yet, — means not planned.
 
 - **Implemented:** MicroPython (RP2 only), CircuitPython, C++ (Pico SDK; ESP-IDF and Arduino on ESP32 / ESP32-S3), Rust (ESP32-S3).
-- **Hardware testing:** only the C++ Pico SDK *connection* has been tested on hardware (Pico 2, 64×64 panel, 1/32 scan).
+- **Hardware testing:** C++ Pico SDK only (Pico 2, one 64×64 panel, 1/32 scan): connection and panel driver, including the mounting rule for a single upright panel. Chained panels, rotation and the other languages and platforms are untested on hardware.
 - **Sigrok:** there is no chip-level decoder; the transport decoder `hub75` (see [[Sigrok]]) covers the signals.
 - **Deferred:** Go (TinyGo), C++ Zephyr, STM32Cube and Linux.
 - **Not planned:** Node.js, Node-RED, JVM, and other Linux userspace targets, which cannot produce the required timing.
