@@ -77,6 +77,7 @@ real arguments. Every wrapped method already exists on the underlying driver in
 | [[RDA5807M]] | `comms` | init, frequency, mute, seek, set_frequency, set_volume |
 | [[RFM9x]] | `comms` | init, configure, last_packet_rssi, last_packet_snr, receive, send, set_tx_power, sleep |
 | [[IL0373]] | `display` | init, clear, set_pixel, draw_line, draw_rect, show, sleep |
+| [[IL0376F]] | `display` | init, clear, set_pixel, draw_line, draw_rect, set_mode, show, sleep |
 | [[IL0398]] | `display` | init, clear, set_pixel, draw_line, draw_rect, show, sleep |
 | [[IL3820]] | `display` | init, clear, set_pixel, get_pixel, draw_line, draw_rect, show, show_region, refresh, set_temperature, set_flip, sleep, wake |
 | [[IL91874]] | `display` | init, clear, set_pixel, draw_line, draw_rect, show, sleep |
