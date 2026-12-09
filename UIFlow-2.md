@@ -78,6 +78,7 @@ give a chip its own category the way UIFlow 1's manifests do (see `UIFLOW2_BLOCK
 | [[ST7036]] | `display` | init, clear, home, set_cursor, write, print_at, set_contrast, cursor, display |
 | [[UC1611s]] | `display` | init, clear, fill, set_pixel, draw_line, draw_rect, show, show_page, set_contrast, set_display, set_invert, set_flip, set_scroll_line, sleep, wake |
 | [[UC8159]] | `display` | init, clear, set_pixel, draw_line, draw_rect, show, sleep |
+| [[UC8179]] | `display` | init, clear, set_pixel, draw_line, draw_rect, show, sleep |
 | [[UC8276C]] | `display` | init, clear, set_pixel, draw_line, draw_rect, show, sleep |
 | [[AHT21]] | `environmental` | init, read_temperature, read_humidity |
 | [[BME280]] | `environmental` | init, temperature, pressure, humidity |
