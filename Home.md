@@ -101,7 +101,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[ICM-20948]] | IMU (9-axis) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[IL0373]] | E-paper display controller (104×212, B/W) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[IL0376F]] | E-paper display controller (200×300, B/W/R, 4 gray) | SPI | — | — | — | — | — | — | — | — |
-| [[IL0398]] | E-paper display controller (400×300, B/W) | SPI | — | — | — | — | — | — | — | — |
+| [[IL0398]] | E-paper display controller (400×300, B/W) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[IL3820]] | E-paper display controller (240×320, B/W) | SPI | — | — | — | — | — | — | — | — |
 | [[IL91874]] | E-paper display controller (320×300, B/W/R) | SPI | — | — | — | — | — | — | — | — |
 | [[INA219]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

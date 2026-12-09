@@ -71,6 +71,7 @@ give a chip its own category the way UIFlow 1's manifests do (see `UIFLOW2_BLOCK
 | [[RDA5807M]] | `comms` | init, set_frequency, frequency, set_volume, mute, seek |
 | [[RFM9x]] | `comms` | init, send, receive, configure, set_tx_power, last_packet_rssi, last_packet_snr, sleep |
 | [[IL0373]] | `display` | init, clear, set_pixel, draw_line, draw_rect, show, sleep |
+| [[IL0398]] | `display` | init, clear, set_pixel, draw_line, draw_rect, show, sleep |
 | [[PCF8576]] | `display` | init, clear, set_digit |
 | [[SSD1331]] | `display` | init, clear, set_pixel, draw_line, draw_rect, show, display |
 | [[SSD1677]] | `display` | init, clear, set_pixel, get_pixel, draw_line, draw_rect, show, show_region, refresh, set_update_mode, set_flip, sleep, wake |
