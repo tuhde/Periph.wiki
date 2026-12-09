@@ -79,6 +79,7 @@ real arguments. Every wrapped method already exists on the underlying driver in
 | [[IL0373]] | `display` | init, clear, set_pixel, draw_line, draw_rect, show, sleep |
 | [[PCF8576]] | `display` | init, clear, set_digit |
 | [[SSD1331]] | `display` | init, clear, set_pixel, draw_line, draw_rect, show, display |
+| [[SSD1677]] | `display` | init, clear, set_pixel, get_pixel, draw_line, draw_rect, show, show_region, refresh, set_update_mode, set_flip, sleep, wake |
 | [[SSD1680]] | `display` | init, clear, set_pixel, get_pixel, draw_line, draw_rect, show, show_region, refresh, set_update_mode, set_flip, sleep, wake |
 | [[SSD1681]] | `display` | init, clear, set_pixel, get_pixel, draw_line, draw_rect, show, show_region, refresh, set_update_mode, set_flip, sleep, wake |
 | [[ST7036]] | `display` | init, clear, home, set_cursor, write, print_at, set_contrast, cursor, display |
