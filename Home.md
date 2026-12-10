@@ -123,7 +123,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[LPS28DFW]] | Pressure | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[LPS33HW]] | Pressure | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[LSM303]] | Accelerometer + magnetometer | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[LSM6DSL]] | IMU (6-axis) | I²C, SPI | — | — | — | — | — | — | — | — |
+| [[LSM6DSL]] | IMU (6-axis) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[LTC4151]] | High-side power monitor (7–80 V, current/voltage) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MAG3110]] | 3-axis magnetometer (±1000 µT) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[MAX17048]] | Li-ion fuel gauge (ModelGauge, 1-cell MAX17048 / 2-cell MAX17049) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
