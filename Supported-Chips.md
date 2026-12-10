@@ -105,6 +105,7 @@
 | [[LPS28DFW]] | `pressure` | I²C | Dual full-scale digital barometer, 260–1260/4060 hPa, water-resistant, 128-sample FIFO |
 | [[LPS33HW]] | `pressure` | I²C, SPI | Water-resistant MEMS pressure + temperature, 260–1260 hPa, 24-bit, IPx8 sealed |
 | [[LSM303]] | `accelerometer` | I²C | 3-axis accelerometer (±2–±16 g, FIFO, inertial interrupts, click) + 3-axis magnetometer (±130–±810 µT) e-compass module, two I²C addresses |
+| [[LSM6DSL]] | `imu` | I²C, SPI | 6-axis IMU: 3-axis accel (±2–±16 g) + 3-axis gyro (±125–±2000 dps), 4 kB FIFO, wake-up / free-fall / tap / 6D / pedometer / tilt / significant-motion engines |
 | [[LTC4151]] | `power` | I²C | Linear Technology LTC4151 high-side monitor: 7–80 V, 12-bit SENSE (81.92 mV FS, 20 µV/LSB), VIN (25 mV/LSB) and ADIN, continuous scan or snapshot, nine addresses 0x67–0x6F, no ID register |
 | [[MAG3110]] | `magnetometer` | I²C | Xtrinsic 3-axis digital magnetometer: 16-bit, 0.1 µT/LSB, ODR 0.08–80 Hz with oversampling, user offset registers, die temperature, data-ready INT1, address 0x0E |
 | [[MAX17048]] | `power` | I²C | Maxim MAX17048/MAX17049 ModelGauge fuel gauge: cell voltage (78.125 µV/LSb per cell) and SOC (1/256 %), charge rate, ALRT alerts (low SOC, SOC change, voltage window, reset), hibernate/sleep, fixed address 0x36 |
