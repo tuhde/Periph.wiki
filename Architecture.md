@@ -138,6 +138,18 @@ Every chip is implemented in two stages:
 
 `<Chip>Full` inherits `<Chip>Minimal` and adds the remaining methods. A user who only needs the primary measurement constructs `<Chip>Minimal`; a user who needs full configuration constructs `<Chip>Full`.
 
+## Sharing code between sibling chips
+
+Chips whose silicon differs only in constants or tables share one driver implementation, in all languages. Each chip still has its own module, class names, spec, wiki page, registry entry, UIFlow blocks, Node-RED node and examples; only the implementation is shared, and the public API is the same as if it were written out.
+
+| Mechanism | Used for |
+|-----------|----------|
+| Subclass, type alias or const-generic struct in the larger sibling's module | LPS33HW → LPS22HB, MS5611 → MS5607, BMP180 → BMP085, AD5251 → AD5252, AD7705 → AD7706, VCNL4040 → VCNL4200, HDC1080 → HDC1008, HX710A/B → HX711 |
+| Shared base parametrised on tables (result shift, rate table, limits) | ADS1013 / ADS1014 → ADS111x base (`_ads111x_base`) |
+| Shared CRC module in `connection/` (`crc.py`, `crc.js`, `Crc.h`, `crc.go`, `crc.rs`, `Crc.java`) | Sensirion CRC-8 (0x31 / 0xFF), the 0x31 / 0x00 variant (Si7021, HTU21D-F, HTU31D), SMBus PEC, Trinamic UART CRC, Modbus CRC-16 |
+
+A chip's public CRC helper (for example `crc8` in `sps30`) stays available under its old name.
+
 ## Connection abstraction
 
 Every driver depends only on a connection interface — never on a concrete bus class. The interface exposes three operations:
