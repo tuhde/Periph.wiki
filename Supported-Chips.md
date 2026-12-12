@@ -142,6 +142,7 @@
 | [[PCA9539]] | `io_expander` | I²C, SMBus | 16-bit I/O expander (2 × 8-bit ports), polarity inversion, 25 mA outputs, open-drain INT, RESET pin, addresses 0x74–0x77, no internal pull-ups |
 | [[PCA9541]] | `other` | I²C, SMBus | 2-to-1 I²C-bus master selector for dual-master systems: switchable pass gates, bus recovery / initialization, bus sensor, INT0 / INT1 / INT_IN interrupt logic, RESET, addresses 0x70–0x77 |
 | [[PCA9685]] | `led` | I²C | 16-channel 12-bit PWM LED/servo controller: 24–1526 Hz, per-channel ON/OFF phase shift, all-call and sub addresses, 1 MHz I²C, no ID register |
+| [[PCD8544]] | `display` | SPI | 84×48 monochrome LCD controller/driver (Nokia 5110 / 3310 modules): bank-addressed RAM, on-chip LCD voltage generator, software contrast, bias and temperature compensation |
 | [[PCF2116]] | `display` | I²C | Character LCD controller/driver (1×24, 2×24, 4×12), HD44780-style instruction set, on-chip LCD voltage and bias generation, I²C control bytes, addresses 0x3A–0x3B |
 | [[PCF8523]] | `rtc` | I²C | RTC with battery switch-over, 1 alarm (minute/hour/day/weekday), 2 timers (watchdog/countdown), programmable clock output, offset calibration, fixed 0x68 |
 | [[PCF85063A]] | `rtc` | I²C | RTC with 5-field alarm, countdown timer, minute / half-minute interrupts, programmable CLKOUT, offset trim, RAM byte, no battery switch-over, fixed 0x51 |
