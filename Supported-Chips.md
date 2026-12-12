@@ -193,6 +193,8 @@
 | [[SSD1683]] | `display` | SPI | 400×300 black/white/red e-paper controller (Waveshare 4.2inch e-Paper (B) V2): DisplayConnection (SPI + D/C#, RES#, BUSY active high), write-only, ~14 s refresh, internal temperature sensor, user LUT |
 | [[ST25DV]] | `rfid` | I²C | STMicroelectronics ST25DV04K/16K/64K dynamic NFC Type 5 tag: 512 B–8 KiB EEPROM shared with an RF reader, I²C addresses 0x53/0x57, 256-byte mailbox, GPO interrupts, password sessions |
 | [[ST7036]] | `display` | SPI | Character LCD controller/driver (1×8 / 2×16 / 3×16 DOG-series modules, e.g. EA DOGM162W-A): HD44780-compatible plus extension table, booster/contrast on chip, 8 custom characters, write-only 4-wire serial |
+| [[ST7565]] | `display` | SPI | 132×64 monochrome graphic LCD controller/driver (EA DOGM128, Adafruit ST7565 breakouts): page-addressed RAM, on-chip booster/regulator, 64-step contrast |
+| [[ST7567]] | `display` | I²C, SPI | ST7565-compatible LCD controller with built-in booster capacitors (Mini12864); I²C on the ST7567A/S variants only |
 | [[STDS75]] | `temperature` | I²C | ST STDS75: 9–12-bit temperature (0.5–0.0625 °C), thermostat OS/INT with TOS/THYS, fault tolerance, comparator/interrupt mode, shutdown, I²C 0x48–0x4F |
 | [[TCA9554]] | `io_expander` | I²C, SMBus | 8-bit I/O expander, push-pull outputs, polarity inversion, open-drain INT, fixed 100 kΩ input pull-ups, 8 addresses 0x20–0x27 |
 | [[TEA5767]] | `comms` | I²C | NXP TEA5767 single-chip FM stereo radio: 76–108 MHz, PLL tuning with autonomous search, stereo/level/IF-count status, soft mute, HCC, SNC; fixed 5-byte read/write protocol with no registers, address 0x60 |
