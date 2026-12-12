@@ -136,6 +136,7 @@
 | [[MS5611]] | `pressure` | I²C | TE MS5611-01BA03 barometric pressure (10–1200 mbar) and temperature sensor: 24-bit ADC, OSR 256–4096 (0.54–8.22 ms), PROM calibration (C1–C6, CRC-4), second-order compensation, addresses 0x76/0x77 (CSB) |
 | [[MX25L12845E]] | `memory` | SPI | 128-Mbit (16 MiB) serial NOR flash: 4 KiB sector erase, 256-byte page program, BlockDevice, protection, OTP serial number |
 | [[NEO-6]] | `gnss` | UART, I²C, SPI | u-blox 6 50-channel GPS receiver; 2.5 m accuracy; –162 dBm tracking; NMEA + UBX |
+| [[NT7534]] | `display` | SPI | 132×64 monochrome graphic LCD controller/driver, ST7565 command set, 64-step contrast, external booster capacitors |
 | [[PCA6408A]] | `io_expander` | I²C, SMBus | Low-voltage 8-bit I/O expander with dual supply rails (level translation), polarity inversion, 25 mA outputs, open-drain INT, RESET pin; no internal pull-ups |
 | [[PCA6416A]] | `io_expander` | I²C, SMBus | Low-voltage 16-bit I/O expander (2 × 8-bit ports) with dual supply rails (level translation), polarity inversion, 25 mA outputs, open-drain INT, RESET pin, addresses 0x20–0x21; no internal pull-ups |
 | [[PCA9536]] | `io_expander` | I²C, SMBus | 4-bit I/O expander in 8 pins, fixed address 0x41, polarity inversion, 25 mA outputs, always-on weak pull-up, no interrupt/reset pins |
@@ -210,6 +211,7 @@
 | [[TSL2561]] | `light` | I²C | Light-to-digital converter with two photodiodes (visible+IR and IR), 1×/16× gain, 13.7/101/402 ms integration, threshold interrupt, addresses 0x29/0x39/0x49 |
 | [[TSL2591]] | `light` | I²C | ams OSRAM TSL2591 high-dynamic-range ambient light sensor (600M:1): dual 16-bit channels, 4 gains, 100–600 ms integration, lux via the ams formula, interrupt, address 0x29 |
 | [[UC1611s]] | `display` | I²C, SPI | 240×128 black/white STN/FSTN LCD controller-driver (EA DOGXL240-7): charge pump and software contrast on chip, command/data in the I²C address (two connections), 1-bit framebuffer, hardware scroll, partial display |
+| [[UC1701]] | `display` | SPI | 132×64 monochrome graphic LCD controller/driver (EA DOGS102), ST7565 command set, built-in booster, temperature compensation |
 | [[UC8159]] | `display` | SPI | 600×448 seven-colour (ACeP) e-paper controller (Waveshare 5.65inch e-Paper (F)): DisplayConnection, 4 bpp frame, ~30 s refresh, half-duplex reads (status, temperature, low power, VCOM) |
 | [[UC8176]] | `display` | SPI | 400×300 white/black/red e-paper controller (same silicon as [[IL0398]]; no Waveshare module confirmed, 4.2inch V2 mapping unresolved): DisplayConnection (SPI + D/C#, RES#, BUSY_N), UC8276C-family command set without `AUTO`, half-duplex reads (implemented in all languages, not yet tested on hardware) |
 | [[UC8179]] | `display` | SPI | 800×600 black/white/red e-paper controller (Waveshare 7.5inch V2 / (B) V2, 5.83inch V2 — unverified): DisplayConnection (SPI + D/C#, RES#, BUSY_N), PON/DRF/POF update, half-duplex reads (not yet tested on hardware) |
