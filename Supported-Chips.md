@@ -146,6 +146,7 @@
 | [[PCA9685]] | `led` | I²C | 16-channel 12-bit PWM LED/servo controller: 24–1526 Hz, per-channel ON/OFF phase shift, all-call and sub addresses, 1 MHz I²C, no ID register |
 | [[PCD8544]] | `display` | SPI | 84×48 monochrome LCD controller/driver (Nokia 5110 / 3310 modules): bank-addressed RAM, on-chip LCD voltage generator, software contrast, bias and temperature compensation |
 | [[PCF2116]] | `display` | I²C | Character LCD controller/driver (1×24, 2×24, 4×12), HD44780-style instruction set, on-chip LCD voltage and bias generation, I²C control bytes, addresses 0x3A–0x3B |
+| [[PCF2119]] | `display` | I²C | PCF2119 / PCF2113 character LCD controller/driver with icons (2×16 / 1×32 or 2×12 / 1×24), software-set LCD voltage, temperature compensation, mirroring, 16 user characters, addresses 0x3A–0x3B |
 | [[PCF8523]] | `rtc` | I²C | RTC with battery switch-over, 1 alarm (minute/hour/day/weekday), 2 timers (watchdog/countdown), programmable clock output, offset calibration, fixed 0x68 |
 | [[PCF85063A]] | `rtc` | I²C | RTC with 5-field alarm, countdown timer, minute / half-minute interrupts, programmable CLKOUT, offset trim, RAM byte, no battery switch-over, fixed 0x51 |
 | [[PCF8563]] | `rtc` | I²C | Low-power real-time clock/calendar: BCD time and date, alarm, 8-bit countdown timer, programmable CLKOUT, INT pin, voltage-low detector, fixed address 0x51 |
