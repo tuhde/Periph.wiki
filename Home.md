@@ -105,6 +105,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[IL0398]] | E-paper display controller (400×300, B/W) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[IL3820]] | E-paper display controller (240×320, B/W) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[IL91874]] | E-paper display controller (320×300, B/W/R) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[ILI9341]] | TFT LCD display (240×320, RGB565) | SPI | — | — | — | — | — | — | — | — |
 | [[INA219]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[INA226]] | Power monitor | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[INA260]] | Power monitor (integrated shunt) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
