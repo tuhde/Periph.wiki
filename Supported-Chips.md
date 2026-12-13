@@ -204,6 +204,7 @@
 | [[ST7567]] | `display` | I²C, SPI | ST7565-compatible LCD controller with built-in booster capacitors (Mini12864); I²C on the ST7567A/S variants only |
 | [[ST7735]] | `display` | SPI | 128×160 colour TFT LCD controller/driver (0.96"–1.8" modules): frame memory on chip, no framebuffer needed, RGB565, panel presets for the common variants; shares the MIPI DCS base with other colour TFT controllers |
 | [[ST7789]] | `display` | SPI | 240×320 colour TFT LCD controller/driver (1.14"–2.4" IPS modules): frame memory on chip, no framebuffer needed, RGB565, rotation and panel offsets, hardware scroll; shares the MIPI DCS base with other colour TFT controllers |
+| [[ST7796S]] | `display` | SPI | 320×480 colour TFT LCD controller/driver (3.5" and 4.0" modules): frame memory on chip, no framebuffer needed, RGB565, rotation, hardware scroll; shares the MIPI DCS base with other colour TFT controllers |
 | [[STDS75]] | `temperature` | I²C | ST STDS75: 9–12-bit temperature (0.5–0.0625 °C), thermostat OS/INT with TOS/THYS, fault tolerance, comparator/interrupt mode, shutdown, I²C 0x48–0x4F |
 | [[SX1272]] | `comms` | SPI | Semtech SX1272/SX1273 LoRa transceivers: 860–1020 MHz, 125/250/500 kHz, SF6–12 (SX1273: SF6–9), up to +20 dBm, −137 dBm sensitivity |
 | [[TCA9554]] | `io_expander` | I²C, SMBus | 8-bit I/O expander, push-pull outputs, polarity inversion, open-drain INT, fixed 100 kΩ input pull-ups, 8 addresses 0x20–0x27 |

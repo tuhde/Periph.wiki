@@ -223,6 +223,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[ST7567]] | LCD graphic display (128×64, monochrome) | I²C, SPI | — | — | — | — | — | — | — | — |
 | [[ST7735]] | TFT LCD display (128×160, RGB565) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ST7789]] | TFT LCD display (240×320, RGB565) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[ST7796S]] | TFT LCD display (320×480, RGB565) | SPI | — | — | — | — | — | — | — | — |
 | [[STDS75]] | Digital temperature sensor (9–12-bit, OS/INT) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SX1272]] | LoRa transceiver (860–1020 MHz) | SPI | — | — | — | — | — | — | — | — |
 | [[TCA9554]] | IO expander (8-bit, internal pull-ups) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
