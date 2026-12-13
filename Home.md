@@ -84,6 +84,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[ES8311]] | ADC/DAC (mono audio codec) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[FXAS21002C]] | 3-axis digital gyroscope (±4000 dps max) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[FXOS8700]] | Accelerometer + magnetometer (6-axis e-compass) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[GC9A01]] | TFT LCD display (round 240×240, RGB565) | SPI | — | — | — | — | — | — | — | — |
 | [[HD44780]] | LCD character display controller (16×2 / 20×4; AIP31068, SPLC780D, RW1063) | I²C, GPIO 4-bit | — | — | — | — | — | — | — | — |
 | [[HDC1008]] | Humidity / temperature (14-bit, DRDYn) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[HDC1080]] | Humidity / temperature (14-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |

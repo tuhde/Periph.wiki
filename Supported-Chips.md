@@ -66,6 +66,7 @@
 | [[ES8311]] | `adc_dac` | I²C | Low-power mono audio codec: ADC with PGA / ALC / EQ, DAC with DRC / EQ, differential output, PDM mic input, I²S port (control port only) |
 | [[FXAS21002C]] | `gyroscope` | I²C, SPI | 3-axis gyroscope: ±250/500/1000/2000 dps (doubled to ±4000), ODR 12.5–800 Hz, LPF/HPF, 32-sample FIFO, rate-threshold interrupt, temperature, I²C 0x20/0x21 and SPI |
 | [[FXOS8700]] | `accelerometer` | I²C | 14-bit accelerometer + 16-bit magnetometer e-compass, hybrid-mode 12-byte burst, 32-sample FIFO, freefall/motion, tap, orientation, mag auto-calibration |
+| [[GC9A01]] | `display` | SPI | 240×240 colour TFT LCD controller/driver (round 1.28" modules): frame memory on chip, no framebuffer needed, RGB565, rotation, hardware scroll; shares the MIPI DCS base with other colour TFT controllers |
 | [[HD44780]] | `display` | I²C, GPIO 4-bit | Character LCD controller/driver (8×1 to 40×2 / 20×4) via PCF8574 backpack, 4-bit parallel or native I²C (AiP31068, RW1063); A00 / A02 character ROM, 8 custom characters; compatible: SPLC780D |
 | [[HDC1008]] | `humidity` | I²C | Low-power digital humidity and temperature sensor, 14/11/8-bit results, integrated heater, battery-low flag, data-ready pin, addresses 0x40–0x43 |
 | [[HDC1080]] | `humidity` | I²C | Low-power digital humidity and temperature sensor, 14/11/8-bit results, integrated heater, battery-low flag, manufacturer/device ID registers, fixed address 0x40 |
