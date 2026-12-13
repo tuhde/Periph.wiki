@@ -200,6 +200,7 @@
 | [[ST7036]] | `display` | SPI | Character LCD controller/driver (1×8 / 2×16 / 3×16 DOG-series modules, e.g. EA DOGM162W-A): HD44780-compatible plus extension table, booster/contrast on chip, 8 custom characters, write-only 4-wire serial |
 | [[ST7565]] | `display` | SPI | 132×64 monochrome graphic LCD controller/driver (EA DOGM128, Adafruit ST7565 breakouts): page-addressed RAM, on-chip booster/regulator, 64-step contrast |
 | [[ST7567]] | `display` | I²C, SPI | ST7565-compatible LCD controller with built-in booster capacitors (Mini12864); I²C on the ST7567A/S variants only |
+| [[ST7735]] | `display` | SPI | 128×160 colour TFT LCD controller/driver (0.96"–1.8" modules): frame memory on chip, no framebuffer needed, RGB565, panel presets for the common variants; shares the MIPI DCS base with other colour TFT controllers |
 | [[ST7789]] | `display` | SPI | 240×320 colour TFT LCD controller/driver (1.14"–2.4" IPS modules): frame memory on chip, no framebuffer needed, RGB565, rotation and panel offsets, hardware scroll; shares the MIPI DCS base with other colour TFT controllers |
 | [[STDS75]] | `temperature` | I²C | ST STDS75: 9–12-bit temperature (0.5–0.0625 °C), thermostat OS/INT with TOS/THYS, fault tolerance, comparator/interrupt mode, shutdown, I²C 0x48–0x4F |
 | [[TCA9554]] | `io_expander` | I²C, SMBus | 8-bit I/O expander, push-pull outputs, polarity inversion, open-drain INT, fixed 100 kΩ input pull-ups, 8 addresses 0x20–0x27 |
