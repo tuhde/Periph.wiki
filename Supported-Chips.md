@@ -183,6 +183,7 @@
 | [[Si1133]] | `light` | I²C | Silicon Labs Si1133 UV index and ambient light sensor: six configurable channels, 24-bit results, forced/autonomous/burst, interrupt, addresses 0x55 / 0x52 (preliminary datasheet) |
 | [[Si1145]] | `light` | I²C | Silicon Labs Si1145/46/47 proximity, UV index and ambient light sensor: IR LED driver with 15 current levels, raw ALS counts, UV index, interrupt, address 0x60 |
 | [[Si7021]] | `humidity` | I²C | Silicon Labs Si7021 humidity and temperature sensor: RH 8–12 bit and temperature 11–14 bit, hold/no-hold master, on-chip heater, VDD-low flag, electronic serial number and CRC-8, I²C 0x40 |
+| [[Si4703]] | `comms` | I²C | Silicon Labs Si4702/Si4703 FM stereo tuners: 76–108 MHz, seek, volume, soft mute, RDS/RBDS (Si4703), I²C 0x10 |
 | [[SK6812RGBW]] | `led` | NeoPixel | Addressable RGBW LED, 32-bit per pixel, single-wire cascade |
 | [[SPL06-007]] | `pressure` | I²C | Goertek SPL06-007 barometric pressure (300–1100 hPa) and temperature sensor: 24-bit, factory coefficients, 1–128 Hz, 32-entry FIFO, interrupt, addresses 0x76 / 0x77 |
 | [[SPS30]] | `gas` | I²C (UART) | Sensirion SPS30 particulate matter sensor: PM1/2.5/4/10 mass and number concentration, float32 with CRC-8, fan auto-cleaning, address 0x69 |
