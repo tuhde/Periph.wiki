@@ -89,6 +89,7 @@
 | [[IL3820]] | `display` | SPI | up to 240×320 black/white e-paper controller (Waveshare 2.9inch e-Paper V1, unverified; legacy): DisplayConnection (SPI + D/C#, RES#, BUSY active high, write-only, ≤ 4 MHz), single RAM plane, 30-byte user LUT, host-supplied temperature (implemented in all languages, not yet tested on hardware) |
 | [[IL91874]] | `display` | SPI | up to 320×300 black/white(/red) e-paper controller (Waveshare 2.7inch e-Paper V1 and (B) V1, unverified; legacy): DisplayConnection (SPI + D/C, RES#, BUSY_N), UC8151-family command set with partial-window update, half-duplex reads |
 | [[ILI9341]] | `display` | SPI | 240×320 colour TFT LCD controller/driver (2.2"–3.2" modules): frame memory on chip, no framebuffer needed, RGB565, rotation, hardware scroll; shares the MIPI DCS base with other colour TFT controllers |
+| [[ILI9488]] | `display` | SPI | 320×480 colour TFT LCD controller/driver (3.5" modules): frame memory on chip, no framebuffer needed, 18-bit colour over SPI (RGB565 API), rotation, hardware scroll; shares the MIPI DCS base with other colour TFT controllers |
 | [[INA219]] | `power` | I²C, SMBus | 26V 12-bit current/voltage/power monitor |
 | [[INA226]] | `power` | I²C, SMBus | 36V 16-bit current/voltage/power monitor with hardware averaging |
 | [[INA260]] | `power` | I²C, SMBus | 36V 16-bit current/voltage/power monitor with integrated 2 mΩ shunt (±15 A), no calibration |
