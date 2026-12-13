@@ -203,6 +203,7 @@
 | [[ST7735]] | `display` | SPI | 128×160 colour TFT LCD controller/driver (0.96"–1.8" modules): frame memory on chip, no framebuffer needed, RGB565, panel presets for the common variants; shares the MIPI DCS base with other colour TFT controllers |
 | [[ST7789]] | `display` | SPI | 240×320 colour TFT LCD controller/driver (1.14"–2.4" IPS modules): frame memory on chip, no framebuffer needed, RGB565, rotation and panel offsets, hardware scroll; shares the MIPI DCS base with other colour TFT controllers |
 | [[STDS75]] | `temperature` | I²C | ST STDS75: 9–12-bit temperature (0.5–0.0625 °C), thermostat OS/INT with TOS/THYS, fault tolerance, comparator/interrupt mode, shutdown, I²C 0x48–0x4F |
+| [[SX1272]] | `comms` | SPI | Semtech SX1272/SX1273 LoRa transceivers: 860–1020 MHz, 125/250/500 kHz, SF6–12 (SX1273: SF6–9), up to +20 dBm, −137 dBm sensitivity |
 | [[TCA9554]] | `io_expander` | I²C, SMBus | 8-bit I/O expander, push-pull outputs, polarity inversion, open-drain INT, fixed 100 kΩ input pull-ups, 8 addresses 0x20–0x27 |
 | [[TEA5767]] | `comms` | I²C | NXP TEA5767 single-chip FM stereo radio: 76–108 MHz, PLL tuning with autonomous search, stereo/level/IF-count status, soft mute, HCC, SNC; fixed 5-byte read/write protocol with no registers, address 0x60 |
 | [[TMC2130]] | `motor` | SPI | Step/Dir two-phase stepper driver, 256 microsteps, StealthChop/SpreadCycle, StallGuard2 sensorless stall detection, CoolStep, DcStep, direct coil-current mode (`XDIRECT`); no internal step generator |
