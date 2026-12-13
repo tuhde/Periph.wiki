@@ -219,7 +219,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[ST7036]] | LCD character display controller (16×2, DOG series) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ST7565]] | LCD graphic display (128×64, monochrome) | SPI | — | — | — | — | — | — | — | — |
 | [[ST7567]] | LCD graphic display (128×64, monochrome) | I²C, SPI | — | — | — | — | — | — | — | — |
-| [[ST7735]] | TFT LCD display (128×160, RGB565) | SPI |  |  |  |  |  |  |  |  |
+| [[ST7735]] | TFT LCD display (128×160, RGB565) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ST7789]] | TFT LCD display (240×320, RGB565) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[STDS75]] | Digital temperature sensor (9–12-bit, OS/INT) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[TCA9554]] | IO expander (8-bit, internal pull-ups) | I²C, SMBus | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
