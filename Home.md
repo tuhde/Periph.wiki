@@ -221,8 +221,8 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[ST25DV]] | Dynamic NFC tag (4/16/64 Kbit EEPROM, mailbox, GPO) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ST7032]] | LCD character display controller (16×2 / 8×2, I²C COG modules) | I²C | — | — | — | — | — | — | — | — |
 | [[ST7036]] | LCD character display controller (16×2, DOG series) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[ST7565]] | LCD graphic display (128×64, monochrome) | SPI | — | — | — | — | — | — | — | — |
-| [[ST7567]] | LCD graphic display (128×64, monochrome) | I²C, SPI | — | — | — | — | — | — | — | — |
+| [[ST7565]] | LCD graphic display (128×64, monochrome) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| [[ST7567]] | LCD graphic display (128×64, monochrome) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ST7735]] | TFT LCD display (128×160, RGB565) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ST7789]] | TFT LCD display (240×320, RGB565) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ST7796S]] | TFT LCD display (320×480, RGB565) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
