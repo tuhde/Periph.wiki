@@ -324,6 +324,38 @@ For embedded platforms (MicroPython, CircuitPython, Arduino, Zephyr, Rust), the 
 | Read timeout | Raise `OSError` / throw `IOException` / return error |
 | Write failure | Raise `OSError` / throw `IOException` / return error |
 
+## Character LCD (CharLcdConnection)
+
+The link to HD44780-style character LCD controllers ([[HD44780]]). Unlike the other connections it does not move byte strings: it delivers **one instruction or data byte** (selected by RS) and owns nibble splitting, E strobes, I²C control bytes, the 4-bit reset sequence, the backlight and the delays. It is write-only.
+
+**Spec:** `specs/transport_charlcd.md`
+
+| Operation | Parameters | Notes |
+|-----------|------------|-------|
+| `write` | `value, rs` | `rs` false = instruction, true = data; does not wait for execution |
+| `reset_interface` | — | power-up wait and interface-width synchronisation |
+| `interface_bits` | — | 4 or 8 |
+| `set_backlight` | `on` | ignored without a backlight line |
+| `delay_us` / `delay_ms` | `n` | used by the chip driver for execution times |
+
+| Link | Python | C++ / JVM | Node.js | Rust | Go |
+|------|--------|-----------|---------|------|----|
+| PCF8574 I²C backpack | `charlcd_pcf8574.PCF8574CharLcdConnection` | `PCF8574CharLcdConnection` | `charlcd_pcf8574` | `Pcf8574CharLcd` | `NewPCF8574CharLcdConnection` |
+| 4-bit parallel GPIO | `charlcd_parallel.ParallelCharLcdConnection` | `ParallelCharLcdConnection` | `charlcd_parallel` | `ParallelCharLcd` | `NewParallelCharLcdConnection` |
+| Native I²C (AiP31068, RW1063) | `charlcd_i2c.I2CCharLcdConnection` | `I2CCharLcdConnection` | `charlcd_i2c` | `I2cCharLcd` | `NewI2CCharLcdConnection` |
+| Unit-test mock | `charlcd_mock.CharLcdConnectionMock` | `CharLcdConnectionMock` | `charlcd_mock` | `CharLcdMock` | `NewCharLcdMock` |
+
+The backpack and native links wrap an ordinary I²C connection; the parallel link takes output pins. Tie R/W to GND on parallel wiring.
+
+```python
+from periph.connection.i2c_linux import I2CConnection
+from periph.connection.charlcd_pcf8574 import PCF8574CharLcdConnection
+
+connection = PCF8574CharLcdConnection(I2CConnection(1, 0x27))
+```
+
+---
+
 ## Hardware enable (EN) pin and polarity
 
 Every connection can own an optional enable pin (`en_pin` / `enPin`): `conn.enable()` asserts it and resumes bus access, `conn.disable()` de-asserts it and gates all reads and writes. Chips differ in the pin's polarity — VL53L0X `XSHUT` and DRV2605 `EN` are active-high, DS1881 `CE` is active-low — so the polarity is configurable. The default is active-high.
