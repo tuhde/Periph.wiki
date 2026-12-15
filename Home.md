@@ -201,7 +201,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[Si1133]] | UV index + ambient light sensor (6-channel) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[Si1145]] | Proximity + UV index + ambient light sensor | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[Si7021]] | Humidity + temperature sensor (12-bit RH, heater) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[Si4703]] | FM radio tuner (RDS on Si4703) | I²C | — | — | — | — | — | — | — | — |
+| [[Si4703]] | FM radio tuner (RDS on Si4703) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SK6812RGBW]] | LED (RGBW) | NeoPixel | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SPL06-007]] | Barometric pressure + temperature (300–1100 hPa, 24-bit) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SPS30]] | Laser particulate matter sensor (PM1–PM10) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
