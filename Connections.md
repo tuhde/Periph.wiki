@@ -326,7 +326,7 @@ For embedded platforms (MicroPython, CircuitPython, Arduino, Zephyr, Rust), the 
 
 ## Character LCD (CharLcdConnection)
 
-The link to HD44780-style character LCD controllers ([[HD44780]]). Unlike the other connections it does not move byte strings: it delivers **one instruction or data byte** (selected by RS) and owns nibble splitting, E strobes, I²C control bytes, the 4-bit reset sequence, the backlight and the delays. It is write-only.
+The link to HD44780-style character LCD controllers ([[HD44780]], and [[ST7032]] over its I²C link). Unlike the other connections it does not move byte strings: it delivers **one instruction or data byte** (selected by RS) and owns nibble splitting, E strobes, I²C control bytes, the 4-bit reset sequence, the backlight and the delays. It is write-only.
 
 **Spec:** `specs/transport_charlcd.md`
 

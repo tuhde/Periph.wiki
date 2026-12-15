@@ -219,7 +219,7 @@ Not sure what is on your bus? [[I2C-Discovery]] scans it and names the supported
 | [[SSD1681]] | E-paper display controller (200×200, B/W/R) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[SSD1683]] | E-paper display controller (400×300, B/W/R) | SPI | — | — | — | — | — | — | — | — |
 | [[ST25DV]] | Dynamic NFC tag (4/16/64 Kbit EEPROM, mailbox, GPO) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
-| [[ST7032]] | LCD character display controller (16×2 / 8×2, I²C COG modules) | I²C | — | — | — | — | — | — | — | — |
+| [[ST7032]] | LCD character display controller (16×2 / 8×2, I²C COG modules) | I²C | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ST7036]] | LCD character display controller (16×2, DOG series) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ST7565]] | LCD graphic display (128×64, monochrome) | SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
 | [[ST7567]] | LCD graphic display (128×64, monochrome) | I²C, SPI | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
