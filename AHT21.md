@@ -104,6 +104,10 @@ const aht = new AHT21Minimal(connection);
 })();
 ```
 
+## Failed reads
+
+A failed transfer is reported as an exception or error. In C++, `read()` returns `false`; check it before using the values.
+
 ## Sigrok decoder
 
 Decoder `aht21` (`sigrok/aht21/`) stacks on the `i2c` decoder and recognizes the fixed address `0x38`. See [[Sigrok]] for installing and running decoders in PulseView / sigrok-cli.

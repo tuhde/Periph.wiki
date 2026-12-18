@@ -121,6 +121,10 @@ const lps = new LPS22DFMinimal(connection);
 })();
 ```
 
+## Timeouts
+
+Waiting for a new sample is bounded to about 2 s (2000 polls, 1 ms apart). After that the driver reports a timeout: an exception or error, or in C++ NaN from `pressure()` / `temperature()` and `false` from `oneshot()`.
+
 ## Sigrok decoder
 
 Decoder `lps22df` (`sigrok/lps22df/`) stacks on the `i2c` decoder. See [[Sigrok]] for installing and running decoders in PulseView / sigrok-cli.

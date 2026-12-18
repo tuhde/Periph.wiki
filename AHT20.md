@@ -105,6 +105,10 @@ const aht = new AHT20Minimal(connection);
 })();
 ```
 
+## Failed reads
+
+A failed transfer is reported as an exception or error. In C++, `read()` returns `false`; check it before using the values.
+
 ## Platform support
 
 | Python | C++ | Node.js | Node-RED | Rust | Go | JVM | Sigrok |

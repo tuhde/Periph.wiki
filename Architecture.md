@@ -215,6 +215,28 @@ try { ... } finally { connection.close() }
 The JVM connection library is a Java library (`periph-connection`) shared by all three languages. It accesses `/dev/i2c-N` directly via the Java FFM API (no native libraries required). All methods throw `IOException` on bus error.
 
 
+## Errors and failures
+
+A failed bus transfer, a missing chip or a chip that does not finish in time is reported to the caller, never by terminating the program. Each language does it its own way:
+
+| Language | How a failure is reported |
+|----------|---------------------------|
+| Python | Exception |
+| C++ | NaN, `0` or `false`, depending on the signature. Drivers whose init can fail have `initialized()`; measurement reads fail while it is `false` |
+| Node.js | Rejected promise. A failed init in the constructor rejects the next async method call. Timeouts have `err.code === 'ETIMEDOUT'` |
+| Rust | `Err`. Drivers that can fail for reasons other than the bus use `periph::error::ChipError` or a driver error type |
+| Go | `error`. Timeouts match `errors.Is(err, periph.ErrTimeout)` |
+| Java / Kotlin / Groovy | Exception |
+
+### Background failures in Node.js
+
+Interrupt poll timers, edge handlers and `asGpio()` facades have no caller to reject to. A bus failure there is stored in `chip.lastError`, and `chip.onError` is called if you assign it (at most once per second). Polling continues. The Node-RED nodes pass these errors on with `node.error()`.
+
+```javascript
+chip.onError = (err) => console.error('background error:', err.message);
+await chip.onInterrupt((status) => console.log(status));
+```
+
 ## Examples
 
 Three tiers per chip per language:
